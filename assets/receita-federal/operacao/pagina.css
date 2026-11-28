@@ -68,6 +68,7 @@ html.tem-video .palco .video{display:block}
 html.tem-video .palco .video{aspect-ratio:9/16}
 html.tem-video .video img{object-position:50% 50%}
 html.tem-video .video .play{top:68%}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media (min-width:921px){
   html.op.tem-video .palco{height:520px}
   html.op.tem-video .palco .arte{left:0;top:40px;width:330px;rotate:-6deg}
