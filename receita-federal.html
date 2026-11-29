@@ -211,7 +211,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .preco{margin-top:26px;font-family:Montserrat,sans-serif}
   .preco .parc{font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--dourado)}
   .preco .vista{margin-top:4px;font-size:15px;color:var(--branco-2)}
-  .venda-jd{margin-top:34px;padding-top:26px;border-top:1px solid var(--linha)}
+  .venda-oferta{margin-top:30px}
+  .venda-jd .jd-selo img{width:min(300px,72vw);height:auto;margin:0 auto 14px}
+  .venda-rot{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,22px);color:var(--branco)}
+  .venda-jd .sub{margin-top:6px}
+  .so-com-jd{display:none}
+  html.com-jd .so-com-jd{display:block}
+  html.com-jd .venda-so{margin-top:38px;padding-top:26px;border-top:1px solid var(--linha)}
+  html.com-jd .venda-so .venda-rot{font-size:17px;color:var(--branco-2)}
+  html.com-jd .venda-so .preco .parc{font-size:clamp(22px,2.6vw,28px)}
+  html.com-jd #venda-checkout{background:transparent;color:var(--dourado);border:1.5px solid var(--dourado);box-shadow:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
   @media (max-width:920px){
@@ -298,9 +307,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Estado de VENDA: estrutura pronta, travada por VENDA_LIBERADA (config.js). RASCUNHO de 29/11/2026
      (lançamento com o Auditor-Fiscal como foco), esperando o aprovado dele. Números conferidos no banco de
      produção em 29/11/2026: 38 aulas de conteúdo (30 em vídeo, 2 em PDF, 6 a liberar de 09/12 a 13/01),
-     24 listas FGV com 365 questões, simulado de 10, prova de 2023, roteiro; 6 meses de acesso contados da
-     compra; R$ 337. A parcela sai de config.js (PARCELA_337), lida no checkout. A oferta de R$ 397 com a
-     Jurisprudência Descomplicada fica escondida até OFERTA_JD = true. Funil: receita-federal-2026.html. -->
+     listas FGV, simulado, prova de 2023, roteiro; 6 meses de acesso contados da compra. Ordem dele (29/11):
+     a oferta PRINCIPAL é Fluente em FGV + Jurisprudência Descomplicada (R$ 397); só o Fluente em FGV
+     (R$ 337) é a alternativa. OFERTA_JD = false em config.js derruba para a versão só-337. Parcelas de
+     config.js, lidas no checkout. Sem número de questões (ordem dele). Funil: receita-federal-2026.html. -->
 <div class="st" id="st-venda">
   <section class="st-hero">
     <div class="wrap">
@@ -309,21 +319,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="sub">Para Auditor-Fiscal e Analista-Tributário. Montado sobre as versões provisórias dos conteúdos programáticos que a <span class="nw">Receita Federal</span> divulgou em 27/11/2026, e ajustado se o edital vier diferente.</p>
       <ul class="venda-grade">
         <li><b>38 aulas, do básico ao avançado</b>Teoria em vídeo e PDF, do patrimônio à consolidação e ao hedge. As seis últimas saem uma por quarta, de 09/12 a 13/01.</li>
-        <li><b>Listas só com questões da FGV</b>365 questões em 24 listas, separadas por assunto, com resolução comentada.</li>
+        <li><b>Listas só com questões da FGV</b>Separadas por assunto, com resolução comentada.</li>
         <li><b>A prova da Receita de 2023 resolvida</b>Analista e Auditor, comentada questão a questão.</li>
         <li><b>Simulado e roteiro de estudo</b>Simulado no formato da prova e um roteiro que diz o que fazer em cada etapa.</li>
       </ul>
-      <div class="preco"><div class="parc">12x de <span id="venda-parcela">{{PARCELA_337}}</span></div><div class="vista">ou R$ 337,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
-      <div class="st-acoes">
-        <a class="btn" id="venda-checkout" href="#" target="_blank" rel="noopener">Quero o Fluente em FGV</a>
-        <a class="btn btn-contorno" id="venda-funil" href="#" hidden>Montar meu plano de estudo</a>
-      </div>
-      <!-- Oferta com a Jurisprudência Descomplicada (R$ 397): escondida até OFERTA_JD = true e CHECKOUT_URL_JD
-           preenchido em config.js. Depende do aprovado do Thiago ao texto e ao selo. RASCUNHO. -->
-      <div class="venda-jd" id="venda-jd" hidden>
-        <p class="sub">Ou leve junto a <b>Jurisprudência Descomplicada</b>, parceira da Fluência: o mesmo Fluente em FGV, mais {{O_QUE_VEM_DA_JD}}.</p>
+      <!-- Oferta PRINCIPAL: Fluente em FGV + Jurisprudência Descomplicada (R$ 397). Some com OFERTA_JD = false. RASCUNHO. -->
+      <div class="venda-oferta venda-jd" id="venda-jd">
+        <picture class="jd-selo"><source srcset="assets/receita-federal/operacao/jd-selo-o10.webp" type="image/webp"><img src="assets/receita-federal/operacao/jd-selo-o10.png" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada" loading="lazy" decoding="async"></picture>
+        <p class="venda-rot">Fluente em FGV + <span class="nw">Jurisprudência Descomplicada</span></p>
+        <p class="sub">O curso inteiro de Contabilidade, mais {{O_QUE_VEM_DA_JD}}.</p>
         <div class="preco"><div class="parc">12x de <span id="venda-parcela-jd">{{PARCELA_397}}</span></div><div class="vista">ou R$ 397,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
-        <div class="st-acoes"><a class="btn btn-contorno" id="venda-checkout-jd" href="#" target="_blank" rel="noopener">Quero o Fluente em FGV com a jD</a></div>
+        <div class="st-acoes"><a class="btn" id="venda-checkout-jd" href="#" target="_blank" rel="noopener">Quero o Fluente em FGV + jD</a></div>
+      </div>
+      <!-- Alternativa: só o Fluente em FGV (R$ 337). Sem a jD, vira a oferta única. -->
+      <div class="venda-oferta venda-so" id="venda-so">
+        <p class="venda-rot so-com-jd">Ou só o Fluente em FGV</p>
+        <div class="preco"><div class="parc">12x de <span id="venda-parcela">{{PARCELA_337}}</span></div><div class="vista">ou R$ 337,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
+        <div class="st-acoes">
+          <a class="btn" id="venda-checkout" href="#" target="_blank" rel="noopener">Quero só o Fluente em FGV</a>
+          <a class="btn btn-contorno" id="venda-funil" href="#" hidden>Montar meu plano de estudo</a>
+        </div>
       </div>
     </div>
   </section>
@@ -565,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="cargo foco">
         <span class="eyebrow">O foco · 30 vagas</span>
         <h3>Auditor-Fiscal</h3>
-        <p>Nas versões provisórias de 27/11, a Contabilidade do Auditor virou Contabilidade Geral e Avançada: instrumentos financeiros, combinação de negócios, consolidação, hedge. O curso cobre essa parte, menos Análise das Demonstrações. Auditoria fica fora.</p>
+        <p>Nas versões provisórias de 27/11, a Contabilidade do Auditor virou Contabilidade Geral e Avançada: instrumentos financeiros, combinação de negócios, consolidação, hedge. O curso cobre essa parte, menos Análise das Demonstrações.</p>
       </div>
       <div class="cargo">
         <span class="eyebrow">116 vagas</span>
@@ -671,7 +686,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="faq">
       <details><summary>A live e o Raio-X são gratuitos?</summary><p>Sim. A live é aberta no YouTube e o Raio-X FGV é liberado no grupo para quem se inscreve.</p></details>
       <details><summary>Preciso já saber Contabilidade?</summary><p>Não. A live serve para quem está começando e para quem já estudou: o foco é como a FGV cobra e por onde começar.</p></details>
-      <details><summary>Serve para o Auditor-Fiscal?</summary><p>Serve, e é o foco: a Contabilidade Geral e Avançada do Auditor, menos Análise das Demonstrações. Auditoria não entra.</p></details>
+      <details><summary>Serve para o Auditor-Fiscal?</summary><p>Serve, e é o foco: a Contabilidade Geral e Avançada do Auditor, menos Análise das Demonstrações.</p></details>
       <details><summary>E se o edital vier diferente das versões provisórias?</summary><p>O curso é montado sobre as versões provisórias dos conteúdos programáticos que a <span class="nw">Receita Federal</span> divulgou em 27/11/2026. Se o edital mudar a Contabilidade, o material é ajustado.</p></details>
       <details><summary>O que é o grupo do WhatsApp?</summary><p>O grupo da Operação Receita: o link da live, o Raio-X FGV e as novidades do edital chegam por lá. Você sai quando quiser.</p></details>
     </div>
@@ -739,11 +754,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   if (C.CHECKOUT_URL) el('venda-checkout').href = C.CHECKOUT_URL + (C.CHECKOUT_URL.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026';
   if (C.FUNIL_URL) { el('venda-funil').href = C.FUNIL_URL; el('venda-funil').hidden = false; }
   if (C.PARCELA_337) el('venda-parcela').textContent = C.PARCELA_337;
-  /* Oferta de R$ 397 com a jD: só com OFERTA_JD e o checkout próprio preenchidos. */
-  if (C.OFERTA_JD && C.CHECKOUT_URL_JD) {
-    el('venda-checkout-jd').href = C.CHECKOUT_URL_JD + (C.CHECKOUT_URL_JD.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026&utm_content=oferta-jd';
+  /* A oferta principal é a com a jD (R$ 397); OFERTA_JD = false derruba para só o Fluente em FGV (R$ 337). */
+  if (C.OFERTA_JD) {
+    document.documentElement.classList.add('com-jd');
+    if (C.CHECKOUT_URL_JD) el('venda-checkout-jd').href = C.CHECKOUT_URL_JD + (C.CHECKOUT_URL_JD.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026&utm_content=oferta-jd';
     if (C.PARCELA_397) el('venda-parcela-jd').textContent = C.PARCELA_397;
-    el('venda-jd').hidden = false;
+  } else {
+    el('venda-jd').hidden = true;
+    el('venda-checkout').textContent = 'Quero o Fluente em FGV';
   }
   var atual = null;
   function aplicarEstado(){

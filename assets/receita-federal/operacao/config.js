@@ -16,9 +16,10 @@
    CHECKOUT_URL    checkout da Kiwify do Fluente em FGV (R$ 337, até 12x). Mesmo produto de antes, preço novo.
    PARCELA_337     parcela de 12x de R$ 337 e TOTAL_12X_337 o total das 12, LIDOS no checkout da Kiwify
                    (o juro é dela). Enquanto estiver {{…}}, a venda não pode ser liberada (o teste barra).
-   OFERTA_JD       false = a oferta de R$ 397 (Fluente em FGV + Jurisprudência Descomplicada) e a marca da jD
-                   ficam escondidas na página e no funil. Só vira true com o aprovado do Thiago (selo, texto)
-                   e o checkout próprio criado, com a coprodução aceita.
+   OFERTA_JD       true (padrão, ordem dele em 29/11) = a oferta PRINCIPAL é Fluente em FGV + Jurisprudência
+                   Descomplicada (R$ 397), com o selo FC + jD, e só o Fluente em FGV (R$ 337) é a alternativa.
+                   false = cai para a versão só-337 (se a parceria não se confirmar). Para LIBERAR a venda com
+                   true, o teste exige o checkout próprio e as parcelas de 397 lidas.
    CHECKOUT_URL_JD checkout da Kiwify da oferta de R$ 397 (produto separado, por causa da coprodução).
    PARCELA_397 / TOTAL_12X_397  como os de 337, lidos no checkout de 397.
    FUNIL_URL       página do funil de venda (perguntas → plano). Vazio = botão some.
@@ -35,7 +36,7 @@ window.__OR = {
   VENDA_LIBERADA: false,
   CHECKOUT_URL: 'https://pay.kiwify.com.br/oDn2naU',
   PARCELA_337: '{{PARCELA_337}}', TOTAL_12X_337: '{{TOTAL_12X_337}}',
-  OFERTA_JD: false,
+  OFERTA_JD: true,
   CHECKOUT_URL_JD: '',
   PARCELA_397: '{{PARCELA_397}}', TOTAL_12X_397: '{{TOTAL_12X_397}}',
   FUNIL_URL: '',
