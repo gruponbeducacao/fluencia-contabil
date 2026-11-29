@@ -41,6 +41,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   A `url` também pode ser uma página do site (ex.: receita-federal.html, a captação de um
   lançamento): aí vale `cta` para o texto do botão antes do início, e a `img` faz falta,
   porque não há miniatura do YouTube.
+  O `destaque` pode ser uma lista: vale a live que começa primeiro entre as que ainda
+  não acabaram (a de quarta e, quando ela termina, a do lançamento, sem novo PR).
+  O campo `campanha` (id, kicker, titulo, cta, url de página do site, img quadrada e
+  fim opcional) põe o cartão de um lançamento ACIMA do destaque, como o da Black
+  fazia. Ele some sozinho quando o próprio destaque já leva à mesma página.
 
   Sem os dois arquivos a página continua de pé: o destaque cai no texto fixo
   ("Toda quarta, 20h"), com o símbolo da marca na faixa, e a lista de novidades
@@ -121,6 +126,13 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.005em}
 .dest strong{display:block;font-size:17px;font-weight:900;line-height:1.15;letter-spacing:-.01em;margin:6px 0 9px}
 .go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
 .go svg{width:15px;height:15px}
+
+/* campanha: o cartão de um lançamento, acima do destaque (campo `campanha` do links.json) */
+.camp{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:14px 16px;background:#0B1F3A;border:1.5px solid var(--dourado);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.camp img{width:76px;height:76px;border-radius:10px;object-fit:cover}
+.camp small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado)}
+.camp strong{display:block;margin-top:4px;font-size:17px;font-weight:900;line-height:1.25}
+.camp em{display:inline-block;margin-top:10px;font-style:normal;background:var(--dourado);color:#0B1F3A;font-size:11.5px;font-weight:900;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;padding:8px 10px;border-radius:6px}
 
 /* atalhos */
 .grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -367,7 +379,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     // Live avulsa (a da Black, por exemplo), fora da agenda das quartas: o links.json
     // a põe no topo até a hora de fim, e depois a página volta sozinha ao de sempre.
-    var av = links && links.destaque, ini = av && quando(av.inicio), fim = av && quando(av.fim);
+    // Pode ser uma só ou uma lista: vale a que começa primeiro entre as que ainda não acabaram.
+    var avs = links && links.destaque;
+    avs = (Array.isArray(avs) ? avs : (avs ? [avs] : [])).filter(function (x) {
+      var i = x && quando(x.inicio), f = x && quando(x.fim);
+      return i && f && i.hora && f.hora && f.d > i.d && agora < f.d;
+    }).sort(function (a, b) { return quando(a.inicio).d - quando(b.inicio).d; });
+    var av = avs[0], ini = av && quando(av.inicio), fim = av && quando(av.fim);
     // O endereço é a live no YouTube ou uma página do próprio site (a de captação de um lançamento,
     // que vira a sala da live na hora): aí o texto do botão vem de "cta" até o início.
     var pagina = av && !video(av.url) && /^[a-z0-9][a-z0-9_-]*\.html$/i.test(texto(av.url));
@@ -411,7 +429,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       visto[n.tipo] = (visto[n.tipo] || 0) + 1;
       if (visto[n.tipo] <= 2) itens.push(n);
     });
-    return { destaque: destaque, novidades: itens.sort(recente).slice(0, 5) };
+    var saida = { destaque: destaque, novidades: itens.sort(recente).slice(0, 5) };
+    // Cartão de campanha (o lançamento em curso), acima do destaque. Só página do site, com arte.
+    // Não repete o destaque: quando o topo já leva à mesma página, o cartão não aparece.
+    var c = links && links.campanha, cfim = c && quando(c.fim);
+    if (c && /^[a-z0-9][a-z0-9_-]*\.html$/i.test(texto(c.url)) && NOME.test(texto(c.id)) && limpo(c.titulo) && imagemOk(c.img) &&
+        (!texto(c.fim) || (cfim && agora < cfim.d)) && !(destaque && caminho(destaque.url) === caminho(c.url))) {
+      saida.campanha = { botao: c.id, kicker: limpo(c.kicker), titulo: limpo(c.titulo), cta: limpo(c.cta) || 'Saiba mais', url: c.url, img: c.img };
+    }
+    return saida;
   }
 
   window.FC_LINKS = { etiqueta: etiqueta, marcar: marcar, montar: montar, video: video, feed: feed };
@@ -487,6 +513,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var fontes = d.img ? [d.img] : [];
       if (d.video) fontes.push(YT + 'vi_webp/' + d.video + '/maxresdefault.webp', YT + 'vi/' + d.video + '/hqdefault.jpg');
       if (fontes.length) carregar(el('dest-img'), fontes, function () {});
+    }
+    var c = m.campanha, topo = el('dest');
+    if (c && topo && !el('camp')) {
+      var camp = document.createElement('a'), arte = document.createElement('img'), cx = document.createElement('span');
+      camp.className = 'camp'; camp.id = 'camp'; camp.href = c.url; camp.setAttribute('data-bio', c.botao);
+      arte.src = c.img; arte.alt = ''; arte.width = 76; arte.height = 76; arte.decoding = 'async';
+      [['small', c.kicker], ['strong', c.titulo], ['em', c.cta + ' →']].forEach(function (p) {
+        if (!p[1]) return;
+        var e = document.createElement(p[0]); e.textContent = p[1]; cx.appendChild(e);
+      });
+      camp.appendChild(arte); camp.appendChild(cx);
+      topo.parentNode.insertBefore(camp, topo);
     }
     var lista = el('nov-lista');
     m.novidades.forEach(function (n) {

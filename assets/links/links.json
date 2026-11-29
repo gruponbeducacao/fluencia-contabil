@@ -1,15 +1,33 @@
 {
   "versao": 1,
-  "leiame": "Vídeos da página links.html (o link da bio). Quem escreve aqui é scripts/links_video.py; a rotina está em scripts/LINKS.md. Um item por vídeo: id (minúsculas, números e hífen; vira o nome do botão no rastreamento), tipo (video), data (AAAA-MM-DD, ou AAAA-MM-DDTHH:MM quando o vídeo está agendado), titulo e url do YouTube. Item com data futura só aparece na hora marcada; com \"estreia\": true aparece antes, como estreia. A miniatura vem do YouTube. A página mostra os dois vídeos mais recentes, então o histórico pode ficar. NÃO entram aqui: a aula ao vivo e a gravação (vêm de assets/aulas/agenda.json) e os artigos (vêm de blog/feed.xml). Um artigo só entra aqui, com tipo artigo e img em assets/links/, para trocar o título ou a imagem que o feed traria. Live fora da agenda das quartas (a da Black, por exemplo) entra em \"destaque\": id, titulo, url do YouTube, inicio e fim (AAAA-MM-DDTHH:MM); ela ocupa o topo da página até o fim e depois sai sozinha. Live de outro canal (o podcast de parceiro, por exemplo) pode levar \"img\": a arte 16:9 em assets/links/, que vai na faixa no lugar da miniatura do YouTube. A url do destaque também pode ser uma página do site (receita-federal.html), com \"cta\" para o texto do botão até o início. Conferir com: node --test scripts/links.test.mjs",
-  "destaque": {
-    "id": "operacao-receita",
-    "titulo": "Operação Receita: como a FGV cobra Contabilidade na Receita Federal",
-    "url": "receita-federal.html",
+  "leiame": "Vídeos da página links.html (o link da bio). Quem escreve aqui é scripts/links_video.py; a rotina está em scripts/LINKS.md. Um item por vídeo: id (minúsculas, números e hífen; vira o nome do botão no rastreamento), tipo (video), data (AAAA-MM-DD, ou AAAA-MM-DDTHH:MM quando o vídeo está agendado), titulo e url do YouTube. Item com data futura só aparece na hora marcada; com \"estreia\": true aparece antes, como estreia. A miniatura vem do YouTube. A página mostra os dois vídeos mais recentes, então o histórico pode ficar. NÃO entram aqui: a aula ao vivo e a gravação (vêm de assets/aulas/agenda.json) e os artigos (vêm de blog/feed.xml). Um artigo só entra aqui, com tipo artigo e img em assets/links/, para trocar o título ou a imagem que o feed traria. Live fora da agenda das quartas (a da Black, por exemplo) entra em \"destaque\": id, titulo, url do YouTube, inicio e fim (AAAA-MM-DDTHH:MM); ela ocupa o topo da página até o fim e depois sai sozinha. Live de outro canal (o podcast de parceiro, por exemplo) pode levar \"img\": a arte 16:9 em assets/links/, que vai na faixa no lugar da miniatura do YouTube. A url do destaque também pode ser uma página do site (receita-federal.html), com \"cta\" para o texto do botão até o início. O \"destaque\" pode ser uma lista: vale a live que começa primeiro entre as que ainda não acabaram. \"campanha\" (id, kicker, titulo, cta, url de página do site, img quadrada em assets/, fim opcional) põe o cartão de um lançamento acima do destaque; ele some quando o destaque já leva à mesma página. Conferir com: node --test scripts/links.test.mjs",
+  "campanha": {
+    "id": "operacao-receita-lp",
+    "kicker": "Operação Receita · banca FGV",
+    "titulo": "Receita Federal: entre no grupo e receba o Raio-X FGV",
     "cta": "Entrar na Operação Receita",
-    "img": "assets/links/operacao-receita.webp",
-    "inicio": "2026-12-09T20:00",
-    "fim": "2026-12-09T23:59"
+    "url": "receita-federal.html",
+    "img": "assets/receita-federal/operacao/arte-640.webp",
+    "fim": "2026-12-09T20:00"
   },
+  "destaque": [
+    {
+      "id": "live-receita-previa",
+      "titulo": "Receita Federal 2026: o que mudou em Contabilidade na prévia do edital",
+      "url": "https://youtu.be/oHRVJE-YPj8",
+      "inicio": "2026-12-02T20:00",
+      "fim": "2026-12-02T23:00"
+    },
+    {
+      "id": "operacao-receita",
+      "titulo": "Operação Receita: como a FGV cobra Contabilidade na Receita Federal",
+      "url": "receita-federal.html",
+      "cta": "Entrar na Operação Receita",
+      "img": "assets/links/operacao-receita.webp",
+      "inicio": "2026-12-09T20:00",
+      "fim": "2026-12-09T23:59"
+    }
+  ],
   "novidades": [
     {
       "id": "podcast-fiscal-de-resenha-ep17",

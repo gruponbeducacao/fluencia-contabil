@@ -73,6 +73,26 @@ Do PR até o `fim`, o cartão do topo é a live: "Ativar lembrete no YouTube" an
 início, "Entrar na live" depois. Passado o `fim`, a página volta sozinha à aula da
 agenda; o campo pode ficar no arquivo até a próxima live avulsa.
 
+O `destaque` também pode ser uma **lista**: a página mostra a live que começa primeiro
+entre as que ainda não acabaram. Serve para deixar a live da semana e a do lançamento
+no mesmo arquivo; quando a primeira termina, a segunda entra sozinha.
+
+### Campanha (o cartão do lançamento, acima do destaque)
+
+O campo `campanha` põe um cartão acima do destaque, como o da Black fazia, para a
+página de um lançamento:
+
+```
+"campanha": {"id": "operacao-receita-lp", "kicker": "...", "titulo": "...", "cta": "...",
+             "url": "receita-federal.html", "img": "assets/.../arte-640.webp",
+             "fim": "2026-12-09T20:00"}
+```
+
+Só aceita página do próprio site e arte em `assets/` (quadrada; aparece em 76 px).
+O `fim` é opcional. O cartão some sozinho quando o destaque já leva à mesma página,
+para não repetir. O `id` vira o nome do botão no rastreamento e não pode repetir o de
+um botão fixo nem o de uma live avulsa.
+
 ## Conferência
 
 `node --test scripts/links.test.mjs` roda no CI a cada PR. Ele reprova, entre outras

@@ -200,6 +200,41 @@ test('live avulsa com arte própria leva a arte para a faixa; caminho estranho �
   }
 });
 
+test('com duas lives avulsas, vale a que começa primeiro; quando ela acaba, entra a seguinte', () => {
+  const quarta = { id: 'live-quarta', titulo: 'Live de quarta', url: 'https://youtu.be/h02aFYBvoQ0', inicio: '2026-10-13T20:00', fim: '2026-10-13T23:00' };
+  const lancamento = { id: 'lancamento', titulo: 'Lançamento', url: 'receita-federal.html', cta: 'Entrar', img: 'assets/links/operacao-receita.webp', inicio: '2026-10-20T20:00', fim: '2026-10-20T23:59' };
+  for (const lista of [[quarta, lancamento], [lancamento, quarta]]) {
+    const links = { destaque: lista, novidades: [] };
+    assert.equal(L.montar(agenda, links, new Date(2026, 9, 12, 22, 0)).destaque.botao, 'live-quarta');
+    assert.equal(L.montar(agenda, links, new Date(2026, 9, 13, 23, 30)).destaque.botao, 'lancamento');
+    assert.equal(L.montar(agenda, links, new Date(2026, 9, 21, 0, 30)).destaque.avulso, undefined, 'passadas as duas, o topo volta à agenda');
+  }
+  // Item quebrado na lista não derruba o outro.
+  assert.equal(L.montar(agenda, { destaque: [{ id: 'x' }, null, quarta], novidades: [] }, new Date(2026, 9, 12, 22, 0)).destaque.botao, 'live-quarta');
+});
+
+test('campanha: o cartão do lançamento fica acima do destaque e não repete a página dele', () => {
+  const camp = { id: 'operacao-receita-lp', kicker: 'Operação Receita', titulo: 'Entre no grupo.', cta: 'Entrar', url: 'receita-federal.html',
+    img: 'assets/receita-federal/operacao/arte-640.webp', fim: '2026-10-20T20:00' };
+  const quarta = { id: 'live-quarta', titulo: 'Live de quarta', url: 'https://youtu.be/h02aFYBvoQ0', inicio: '2026-10-13T20:00', fim: '2026-10-13T23:00' };
+  const lancamento = { id: 'lancamento', titulo: 'Lançamento', url: 'receita-federal.html', cta: 'Entrar', img: 'assets/links/operacao-receita.webp', inicio: '2026-10-20T20:00', fim: '2026-10-20T23:59' };
+  const links = { campanha: camp, destaque: [quarta, lancamento], novidades: [] };
+  const antes = L.montar(agenda, links, new Date(2026, 9, 12, 22, 0));
+  assert.equal(antes.destaque.botao, 'live-quarta');
+  assert.deepEqual(copia(antes.campanha), { botao: 'operacao-receita-lp', kicker: 'Operação Receita', titulo: 'Entre no grupo', cta: 'Entrar',
+    url: 'receita-federal.html', img: 'assets/receita-federal/operacao/arte-640.webp' });
+  // Quando o topo já leva à página da campanha, o cartão sai para não repetir.
+  assert.equal(L.montar(agenda, links, new Date(2026, 9, 14, 9, 0)).campanha, undefined);
+  // Sem destaque para a mesma página ele fica, até o fim; sem fim, fica sempre.
+  assert.equal(L.montar(agenda, { campanha: camp, novidades: [] }, new Date(2026, 9, 14, 9, 0)).campanha.botao, 'operacao-receita-lp');
+  assert.equal(L.montar(agenda, { campanha: camp, novidades: [] }, new Date(2026, 9, 20, 20, 1)).campanha, undefined);
+  assert.equal(L.montar(agenda, { campanha: { ...camp, fim: undefined }, novidades: [] }, new Date(2030, 0, 1)).campanha.botao, 'operacao-receita-lp');
+  // Endereço de fora, arte fora de assets/ ou id inválido: sem cartão.
+  for (const ruim of [{ url: 'https://exemplo.com/x.html' }, { url: 'javascript:alert(1)' }, { img: 'https://exemplo.com/a.png' }, { img: '' }, { id: 'Com Espaço' }, { titulo: '' }, { fim: 'amanhã' }]) {
+    assert.equal(L.montar(agenda, { campanha: { ...camp, ...ruim }, novidades: [] }, new Date(2026, 9, 12, 22, 0)).campanha, undefined, JSON.stringify(ruim));
+  }
+});
+
 test('destaque avulso pode ser uma página do site (captação de lançamento), com o botão do cta', () => {
   const base = { id: 'operacao-receita', titulo: 'Operação Receita', url: 'receita-federal.html', cta: 'Entrar na Operação Receita',
     img: 'assets/links/operacao-receita.webp', inicio: '2026-10-13T20:00', fim: '2026-10-13T23:59' };
@@ -375,8 +410,19 @@ test('o que está publicado hoje monta sem erro e aponta para arquivo que existe
   }
   assert.equal(new Set(linksReal.novidades.map((n) => n.id)).size, linksReal.novidades.length);
   // A live avulsa, quando há, tem de ser aceita pela página antes de começar.
-  if (linksReal.destaque) {
-    const d = linksReal.destaque, inicio = new Date(d.inicio);
+  const avulsas = [].concat(linksReal.destaque || []);
+  assert.equal(new Set(avulsas.map((d) => d.id)).size, avulsas.length, 'duas lives avulsas com o mesmo id');
+  const camp = linksReal.campanha;
+  if (camp) {
+    assert.equal(fixos.has(camp.id), false, `${camp.id}: nome já usado por um botão fixo`);
+    assert.equal(avulsas.some((d) => d.id === camp.id), false, `${camp.id}: mesmo nome de uma live avulsa`);
+    const so = L.montar({ aulas: [] }, { campanha: { ...camp, fim: undefined }, novidades: [] }, new Date());
+    assert.equal(so.campanha && so.campanha.botao, camp.id, 'campanha do links.json descartada pela página');
+    assert.ok(existsSync(new URL(camp.img, raiz)), `${camp.id}: arte ${camp.img} não existe`);
+    assert.ok(existsSync(new URL(camp.url, raiz)), `${camp.id}: ${camp.url} não existe`);
+  }
+  for (const d of avulsas) {
+    const inicio = new Date(d.inicio);
     assert.equal(fixos.has(d.id), false, `${d.id}: nome já usado por um botão fixo`);
     const antes = L.montar({ aulas: [] }, linksReal, new Date(inicio.getTime() - 60 * 60 * 1000));
     assert.equal(antes.destaque && antes.destaque.botao, d.id, 'destaque avulso do links.json descartado pela página');
