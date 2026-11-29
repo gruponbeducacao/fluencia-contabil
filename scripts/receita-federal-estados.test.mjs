@@ -77,3 +77,21 @@ test('nome de marca e do órgão não quebram de linha nos títulos', () => {
     }
   }
 });
+
+test('venda: a parcela vem do checkout (sem marcador) antes de liberar; a oferta da jD só com checkout próprio', () => {
+  const { __OR: C } = carregar();
+  const marcador = (v) => /\{\{/.test(String(v));
+  if (C.VENDA_LIBERADA) {
+    assert.ok(!marcador(C.PARCELA_337) && !marcador(C.TOTAL_12X_337), 'PARCELA_337 e TOTAL_12X_337 lidos no checkout');
+  }
+  if (C.OFERTA_JD) {
+    assert.match(C.CHECKOUT_URL_JD, /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9]+$/, 'checkout próprio da oferta de R$ 397');
+    assert.ok(!marcador(C.PARCELA_397) && !marcador(C.TOTAL_12X_397), 'PARCELA_397 e TOTAL_12X_397 lidos no checkout');
+  }
+});
+
+test('venda: sem preço, prazo ou promessa antigos (29/11/2026)', () => {
+  for (const velho of [/R\$ 297/, /30,72/, /31\/07\/2027/, /até a prova</, /montado sobre o edital de 2022/]) {
+    assert.doesNotMatch(html, velho, String(velho));
+  }
+});
