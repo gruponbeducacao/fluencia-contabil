@@ -29,6 +29,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/depo-video.css?v=20261116">
 
 <style>
   :root {
@@ -196,6 +197,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .garantia { display: flex; gap: 14px; align-items: flex-start; }
   .garantia .ico { font-size: 30px; color: #1E7B45; margin-top: 2px; }
   .provas { display: grid; gap: 12px; margin-top: 14px; }
+  /* vídeos dos alunos: na coluna estreita do funil, sempre uma fileira que rola de lado */
+  .dv-funil { margin: 14px 0 6px; }
+  .dv-funil .dv-grade { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin: 0 -20px; padding: 4px 20px 14px; gap: 16px; }
+  .dv-funil .dv { flex: 0 0 min(64vw, 220px); }
+  .dv-funil .dv figcaption { font-size: 14.5px; }
   .provas figure { background: #fff; border: 1px solid var(--cinza-borda); border-radius: 13px; padding: 12px; }
   .provas img { border-radius: 8px; margin: 0 auto; }
   .provas figcaption { font-size: 12px; color: var(--cinza-medio); margin-top: 8px; text-align: center; }
@@ -528,6 +534,47 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       <div class="peca">
         <h3>O que os alunos dizem</h3>
+        <!-- Depoimentos em vídeo (pedido dele em 30/11/2026): os MESMOS 5 vídeos da Panda, legendas e marcação da
+             /receita-federal (assets/depo-video.css/.js; o player só entra no toque). Um teste confere que são iguais. -->
+        <div class="dv-bloco dv-funil">
+        <div class="dv-grade" role="list">
+          <figure class="dv" role="listitem" data-panda="007de940-d01e-4944-b472-f43a6434fe67" data-aluno="daniel-matos" data-nome="Daniel Matos">
+            <div class="dv-moldura">
+              <img src="assets/depoimentos/video/daniel-matos.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+              <button type="button" class="dv-play" data-dv-play aria-label="Assistir ao depoimento de Daniel Matos"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+            </div>
+            <figcaption>“A minha jornada como concurseiro foi uma antes de eu conhecer o Vinícius e outra depois.”<b>Daniel Matos · Auditor Fiscal da SEFAZ-RJ, 4º lugar</b></figcaption>
+          </figure>
+          <figure class="dv" role="listitem" data-panda="386fd537-c0c7-4af3-a6e1-2dde6eae8ec1" data-aluno="antonio-sombra" data-nome="Antônio Sombra">
+            <div class="dv-moldura">
+              <img src="assets/depoimentos/video/antonio-sombra.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+              <button type="button" class="dv-play" data-dv-play aria-label="Assistir ao depoimento de Antônio Sombra"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+            </div>
+            <figcaption>“Comecei a achar contabilidade fácil e comecei a perder o medo de estudar aquele monte de CPC.”<b>Antônio Sombra · Auditor do TCU</b></figcaption>
+          </figure>
+          <figure class="dv" role="listitem" data-panda="89779efb-8bbf-4af1-b544-5d7cf01c8204" data-aluno="jorge-henriques" data-nome="Jorge Henriques">
+            <div class="dv-moldura">
+              <img src="assets/depoimentos/video/jorge-henriques.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+              <button type="button" class="dv-play" data-dv-play aria-label="Assistir ao depoimento de Jorge Henriques"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+            </div>
+            <figcaption>“Era um CPC que eu não conseguia entender em nenhuma outra aula, e eu só consegui aprender com ele.”<b>Jorge Henriques · Auditor Fiscal do Rio de Janeiro, 2º lugar</b></figcaption>
+          </figure>
+          <figure class="dv" role="listitem" data-panda="acc402b3-c364-4b45-81af-77741481716e" data-aluno="ransley-moreira-alves" data-nome="Ransley Moreira Alves">
+            <div class="dv-moldura">
+              <img src="assets/depoimentos/video/ransley-moreira-alves.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+              <button type="button" class="dv-play" data-dv-play aria-label="Assistir ao depoimento de Ransley Moreira Alves"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+            </div>
+            <figcaption>“O professor já faz questão de te explicar os conceitos lá dos CPCs. Isso te dá fluência na matéria desde o começo.”<b>Ransley Moreira Alves · 1º lugar na lista PcD, Senador Canedo (GO)</b></figcaption>
+          </figure>
+          <figure class="dv" role="listitem" data-panda="d8614e2c-f9bc-4c83-8373-de2d66e05b15" data-aluno="tallys" data-nome="Tallys">
+            <div class="dv-moldura">
+              <img src="assets/depoimentos/video/tallys.jpg" alt="" width="540" height="960" loading="lazy" decoding="async">
+              <button type="button" class="dv-play" data-dv-play aria-label="Assistir ao depoimento de Tallys"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></i></button>
+            </div>
+            <figcaption>“Direta, sem enrolação e focada naquilo que realmente cai na prova.”<b>Tallys · aprovado em Auditor Fiscal, 2026</b></figcaption>
+          </figure>
+        </div>
+        </div>
         <div class="provas">
           <figure><picture><source srcset="assets/depoimentos/whatsapp-plataforma-sensacional.webp" type="image/webp"><img src="assets/depoimentos/whatsapp-plataforma-sensacional.png" alt="Print da conversa: aluno elogia a plataforma e a didática que amarra o conteúdo" width="371" height="273" loading="lazy" decoding="async"></picture><figcaption>Aluno da Fluência · WhatsApp</figcaption></figure>
           <figure><picture><source srcset="assets/depoimentos/whatsapp-atencao-ao-detalhe.webp" type="image/webp"><img src="assets/depoimentos/whatsapp-atencao-ao-detalhe.png" alt="Print da conversa: aluna fala em atenção ao detalhe e no lado humano do professor" width="383" height="269" loading="lazy" decoding="async"></picture><figcaption>Aluna da Fluência · WhatsApp</figcaption></figure>
@@ -827,5 +874,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })();
 </script>
 <script src="assets/origem.js?v=20261124" defer></script>
+<script src="assets/depo-video.js?v=20261116" defer></script>
 </body>
 </html>

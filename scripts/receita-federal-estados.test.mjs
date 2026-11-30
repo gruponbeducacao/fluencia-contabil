@@ -121,3 +121,12 @@ test('funil pronto mas escondido: sem link na página e com noindex', () => {
   assert.equal(C.FUNIL_URL, '', 'FUNIL_URL vazio até a ordem dele');
   assert.match(ler('receita-federal-2026.html'), /<meta name="robots" content="noindex, nofollow">/);
 });
+
+test('funil: os vídeos dos alunos são os mesmos da /receita-federal (id da Panda, aluno e legenda)', () => {
+  const funil = ler('receita-federal-2026.html');
+  const figs = (fonte) => [...fonte.matchAll(/<figure class="dv"[\s\S]*?<\/figure>/g)].map((m) => m[0].replace(/\s+/g, ' '));
+  const pag = figs(html), fun = figs(funil);
+  assert.equal(pag.length, 5, 'cinco vídeos na página');
+  assert.deepEqual(fun, pag, 'funil com os mesmos vídeos, na mesma ordem');
+  assert.match(funil, /assets\/depo-video\.css\?v=/); assert.match(funil, /assets\/depo-video\.js\?v=/);
+});
