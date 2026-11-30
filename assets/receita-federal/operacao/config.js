@@ -13,15 +13,15 @@
                    a página /live do canal e o player embutido não aparece.
    VENDA_LIBERADA  false = depois da live a página NÃO mostra a venda (fica no estado
                    "espera"). Só vira true com o OK do Vinícius.
-   CHECKOUT_URL    checkout da Kiwify do Fluente em FGV (R$ 337, até 12x). Mesmo produto de antes, preço novo.
-   PARCELA_337     parcela de 12x de R$ 337 e TOTAL_12X_337 o total das 12, LIDOS no checkout da Kiwify
+   CHECKOUT_URL    checkout da Kiwify do Fluente em FGV (R$ 437, até 12x). Mesmo produto de antes, preço novo.
+   PARCELA_437     parcela de 12x de R$ 437 e TOTAL_12X_437 o total das 12, LIDOS no checkout da Kiwify
                    (o juro é dela). Enquanto estiver {{…}}, a venda não pode ser liberada (o teste barra).
    OFERTA_JD       true (padrão, ordem dele em 29/11) = a oferta PRINCIPAL é Fluente em FGV + Jurisprudência
-                   Descomplicada (R$ 397), com o selo FC + jD, e só o Fluente em FGV (R$ 337) é a alternativa.
-                   false = cai para a versão só-337 (se a parceria não se confirmar). Para LIBERAR a venda com
-                   true, o teste exige o checkout próprio e as parcelas de 397 lidas.
-   CHECKOUT_URL_JD checkout da Kiwify da oferta de R$ 397 (produto separado, por causa da coprodução).
-   PARCELA_397 / TOTAL_12X_397  como os de 337, lidos no checkout de 397.
+                   Descomplicada (R$ 497), com o selo FC + jD, e só o Fluente em FGV (R$ 437) é a alternativa.
+                   false = cai para a versão só-437 (se a parceria não se confirmar). Para LIBERAR a venda com
+                   true, o teste exige o checkout próprio e as parcelas de 497 lidas.
+   CHECKOUT_URL_JD checkout da Kiwify da oferta de R$ 497 (produto separado, por causa da coprodução).
+   PARCELA_497 / TOTAL_12X_497  como os de 437, lidos no checkout de 497.
    FUNIL_URL       página do funil de venda (perguntas → plano). Vazio = botão some.
    VIDEO_CONVITE   endereço de EMBED do vídeo-convite do professor (Panda ou YouTube). Vazio = o topo
                    mostra a arte do dossiê; preenchido = o vídeo entra por cima dela.
@@ -35,10 +35,10 @@ window.__OR = {
   LIVE_VIDEO: '',
   VENDA_LIBERADA: false,
   CHECKOUT_URL: 'https://pay.kiwify.com.br/oDn2naU',
-  PARCELA_337: '{{PARCELA_337}}', TOTAL_12X_337: '{{TOTAL_12X_337}}',
+  PARCELA_437: '{{PARCELA_437}}', TOTAL_12X_437: '{{TOTAL_12X_437}}',
   OFERTA_JD: true,
   CHECKOUT_URL_JD: '',
-  PARCELA_397: '{{PARCELA_397}}', TOTAL_12X_397: '{{TOTAL_12X_397}}',
+  PARCELA_497: '{{PARCELA_497}}', TOTAL_12X_497: '{{TOTAL_12X_497}}',
   FUNIL_URL: '',
   VIDEO_CONVITE: 'https://player-vz-7867cfdb-be1.tv.pandavideo.com.br/embed/?v=f5e5360a-8037-417c-a9b1-180b54cceb62', /* 5:33, em pé, gravado em 27/11 */
   VIDEO_CAPA: 'assets/receita-federal/operacao/convite-capa.webp',

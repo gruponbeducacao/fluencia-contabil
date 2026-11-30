@@ -82,18 +82,22 @@ test('venda: a parcela vem do checkout (sem marcador) antes de liberar; com a jD
   const { __OR: C } = carregar();
   const marcador = (v) => /\{\{/.test(String(v));
   if (C.VENDA_LIBERADA) {
-    assert.ok(!marcador(C.PARCELA_337) && !marcador(C.TOTAL_12X_337), 'PARCELA_337 e TOTAL_12X_337 lidos no checkout');
+    assert.ok(!marcador(C.PARCELA_437) && !marcador(C.TOTAL_12X_437), 'PARCELA_437 e TOTAL_12X_437 lidos no checkout');
   }
   if (C.VENDA_LIBERADA && C.OFERTA_JD) {
-    assert.match(C.CHECKOUT_URL_JD, /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9]+$/, 'checkout próprio da oferta de R$ 397');
-    assert.ok(!marcador(C.PARCELA_397) && !marcador(C.TOTAL_12X_397), 'PARCELA_397 e TOTAL_12X_397 lidos no checkout');
+    assert.match(C.CHECKOUT_URL_JD, /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9]+$/, 'checkout próprio da oferta de R$ 497');
+    assert.ok(!marcador(C.PARCELA_497) && !marcador(C.TOTAL_12X_497), 'PARCELA_497 e TOTAL_12X_497 lidos no checkout');
   }
 });
 
-test('venda: sem preço, prazo ou promessa antigos (29/11/2026)', () => {
-  for (const velho of [/R\$ 297/, /30,72/, /31\/07\/2027/, /até a prova</, /montado sobre o edital de 2022/]) {
-    assert.doesNotMatch(html, velho, String(velho));
+test('venda: sem preço, prazo ou promessa antigos (preços de 30/11/2026: R$ 437 e R$ 497)', () => {
+  const funil = ler('receita-federal-2026.html').replace(/<script type="application\/json" id="dados-funil">[\s\S]*?<\/script>/, '');
+  for (const [nome, fonte] of [['página', html], ['funil', funil], ['config', config]]) {
+    for (const velho of [/R\$ ?297/, /R\$ ?337/, /R\$ ?397/, /PARCELA_337|PARCELA_397|TOTAL_12X_337|TOTAL_12X_397/, /30,72/, /31\/07\/2027/, /até a prova</, /montado sobre o edital de 2022/]) {
+      assert.doesNotMatch(fonte, velho, `${nome}: ${velho}`);
+    }
   }
+  assert.match(html, /R\$ 437,00/); assert.match(html, /R\$ 497,00/);
 });
 
 test('página e funil: sem número de questões, sem Auditoria e sem discursiva (ordens de 29/11/2026)', () => {
