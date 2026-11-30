@@ -32,7 +32,7 @@
 window.__OR = {
   GRUPO_URL: 'https://chat.whatsapp.com/BYLH1nkFs9lAy0FTIi39RI', /* "Operação Receita · Fluência Contábil", criado em 24/11/2026 */
   RAIO_X_URL: '',
-  LIVE_VIDEO: '',
+  LIVE_VIDEO: 'VcGGOprCSl4',
   VENDA_LIBERADA: false,
   CHECKOUT_URL: 'https://pay.kiwify.com.br/oDn2naU',
   PARCELA_437: 'R$ 45,20', TOTAL_12X_437: 'R$ 542,40',
