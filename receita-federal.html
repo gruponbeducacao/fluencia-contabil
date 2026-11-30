@@ -17,7 +17,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <!--
   /receita-federal: OPERAÇÃO RECEITA, a campanha de lançamento do curso "Fluente em FGV"
-  (Contabilidade para o Analista-Tributário da Receita Federal, banca FGV). Plano em
+  (Contabilidade Geral e Avançada para a Receita Federal, Auditor-Fiscal e Analista-Tributário, banca FGV). Plano em
   _MARKETING/_campanhas/_receita_federal_2026/lancamento_fgv_2026_12/ (memória
   project_lancamento_rfb_fgv_2026_12). A URL é neutra de propósito: hoje capta para a live,
   depois vende o curso.
@@ -211,6 +211,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .preco{margin-top:26px;font-family:Montserrat,sans-serif}
   .preco .parc{font-size:clamp(30px,4vw,44px);font-weight:900;color:var(--dourado)}
   .preco .vista{margin-top:4px;font-size:15px;color:var(--branco-2)}
+  .venda-oferta{margin-top:30px}
+  .venda-jd .jd-selo img{width:min(300px,72vw);height:auto;margin:0 auto 14px}
+  .venda-rot{font-family:Montserrat,sans-serif;font-weight:800;font-size:clamp(18px,2.2vw,22px);color:var(--branco)}
+  .venda-jd .sub{margin-top:6px}
+  .so-com-jd{display:none}
+  html.com-jd .so-com-jd{display:block}
+  html.com-jd .venda-so{margin-top:38px;padding-top:26px;border-top:1px solid var(--linha)}
+  html.com-jd .venda-so .venda-rot{font-size:17px;color:var(--branco-2)}
+  html.com-jd .venda-so .preco .parc{font-size:clamp(22px,2.6vw,28px)}
+  html.com-jd #venda-checkout{background:transparent;color:var(--dourado);border:1.5px solid var(--dourado);box-shadow:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
   @media (max-width:920px){
@@ -243,7 +253,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .btn{width:100%}
   }
 </style>
-<script src="assets/receita-federal/operacao/config.js?v=20261127v"></script>
+<script src="assets/receita-federal/operacao/config.js?v=20261129v"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="assets/depo-video.css?v=20261116">
 <link rel="stylesheet" href="assets/receita-federal/operacao/pagina.css?v=20261128a">
@@ -294,27 +304,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 </div>
 
-<!-- Estado de VENDA: estrutura pronta, travada por VENDA_LIBERADA (config.js). texto aprovado em 26/11/2026:
-     números do pacote conferidos no banco em 24/11/2026 (28 aulas, 24 listas FGV, 365 questões,
-     simulado, roteiro, acesso até 31/07/2027, R$ 297 ou 12x de R$ 30,72). O funil de venda
-     (perguntas → plano) está em _MARKETING/Site/wt-lp-receita-federal/receita-federal-2026.html,
-     ainda não publicado; FUNIL_URL fica vazio até lá. Texto aprovado por ele em 26/11/2026. -->
+<!-- Estado de VENDA: estrutura pronta, travada por VENDA_LIBERADA (config.js). RASCUNHO de 29/11/2026
+     (lançamento com o Auditor-Fiscal como foco), esperando o aprovado dele. Números conferidos no banco de
+     produção em 29/11/2026: 38 aulas de conteúdo (30 em vídeo, 2 em PDF, 6 a liberar de 09/12 a 13/01),
+     listas FGV, simulado, prova de 2023, roteiro; 6 meses de acesso contados da compra. Ordem dele (29/11):
+     a oferta PRINCIPAL é Fluente em FGV + Jurisprudência Descomplicada (R$ 497); só o Fluente em FGV
+     (R$ 437) é a alternativa. OFERTA_JD = false em config.js derruba para a versão só-437. Parcelas de
+     config.js, lidas no checkout. Sem número de questões (ordem dele). Funil: receita-federal-2026.html. -->
 <div class="st" id="st-venda">
   <section class="st-hero">
     <div class="wrap">
       <span class="st-pill">Fluência Contábil apresenta</span>
-      <h1>Fluente em FGV: <span class="it">Contabilidade para a <span class="nw">Receita Federal</span>.</span></h1>
-      <p class="sub">O curso de Contabilidade para o Analista-Tributário, montado sobre o edital de 2022 (também FGV) e ajustado se o edital novo vier diferente. Cobre também a Contabilidade Geral do Auditor-Fiscal.</p>
+      <h1>Fluente em FGV: <span class="it">Contabilidade Geral e Avançada para a <span class="nw">Receita Federal</span>.</span></h1>
+      <p class="sub">Para Auditor-Fiscal e Analista-Tributário. Montado sobre as versões provisórias dos conteúdos programáticos que a <span class="nw">Receita Federal</span> divulgou em 27/11/2026, e ajustado se o edital vier diferente.</p>
       <ul class="venda-grade">
-        <li><b>As aulas do edital, em ordem</b>Teoria em vídeo e PDF, item por item do edital do Analista-Tributário.</li>
-        <li><b>Listas só com questões da FGV</b>Separadas por item do edital, com resolução comentada.</li>
+        <li><b>38 aulas, do básico ao avançado</b>Teoria em vídeo e PDF, do patrimônio à consolidação e ao hedge. As seis últimas saem uma por quarta, de 09/12 a 13/01.</li>
+        <li><b>Listas só com questões da FGV</b>Separadas por assunto, com resolução comentada.</li>
         <li><b>A prova da Receita de 2023 resolvida</b>Analista e Auditor, comentada questão a questão.</li>
         <li><b>Simulado e roteiro de estudo</b>Simulado no formato da prova e um roteiro que diz o que fazer em cada etapa.</li>
       </ul>
-      <div class="preco"><div class="parc">12x de R$ 30,72</div><div class="vista">ou R$ 297,00 à vista · acesso até 31/07/2027</div></div>
-      <div class="st-acoes">
-        <a class="btn" id="venda-checkout" href="#" target="_blank" rel="noopener">Quero o Fluente em FGV</a>
-        <a class="btn btn-contorno" id="venda-funil" href="#" hidden>Montar meu plano de estudo</a>
+      <!-- Oferta PRINCIPAL: Fluente em FGV + Jurisprudência Descomplicada (R$ 497). Some com OFERTA_JD = false. RASCUNHO. -->
+      <div class="venda-oferta venda-jd" id="venda-jd">
+        <picture class="jd-selo"><source srcset="assets/receita-federal/operacao/jd-selo-o10.webp" type="image/webp"><img src="assets/receita-federal/operacao/jd-selo-o10.png" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada" loading="lazy" decoding="async"></picture>
+        <p class="venda-rot">Fluente em FGV + <span class="nw">Jurisprudência Descomplicada</span></p>
+        <p class="sub">O curso inteiro de Contabilidade, mais 6 meses de acesso à <span class="nw">Jurisprudência Descomplicada</span>.</p>
+        <div class="preco"><div class="parc">12x de <span id="venda-parcela-jd">R$ 51,40</span></div><div class="vista">ou R$ 497,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
+        <div class="st-acoes"><a class="btn" id="venda-checkout-jd" href="#" target="_blank" rel="noopener">Quero o Fluente em FGV + jD</a></div>
+      </div>
+      <!-- Alternativa: só o Fluente em FGV (R$ 437). Sem a jD, vira a oferta única. -->
+      <div class="venda-oferta venda-so" id="venda-so">
+        <p class="venda-rot so-com-jd">Ou só o Fluente em FGV</p>
+        <div class="preco"><div class="parc">12x de <span id="venda-parcela">R$ 45,20</span></div><div class="vista">ou R$ 437,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
+        <div class="st-acoes">
+          <a class="btn" id="venda-checkout" href="#" target="_blank" rel="noopener">Quero só o Fluente em FGV</a>
+          <a class="btn btn-contorno" id="venda-funil" href="#" hidden>Montar meu plano de estudo</a>
+        </div>
       </div>
     </div>
   </section>
@@ -339,7 +363,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="palco">
       <picture>
         <source type="image/webp" srcset="assets/receita-federal/operacao/arte-640.webp 640w, assets/receita-federal/operacao/arte-1000.webp 1000w" sizes="(max-width:920px) 260px, 380px">
-        <img class="arte" src="assets/receita-federal/operacao/arte-640.jpg" width="640" height="640" alt="Operação Receita: Analista-Tributário, banca FGV, 2026" fetchpriority="high">
+        <img class="arte" src="assets/receita-federal/operacao/arte-640.jpg" width="640" height="640" alt="Operação Receita: Receita Federal, banca FGV, 2026" fetchpriority="high">
       </picture>
         <div class="folha f1"><small>Raio-X · ficha 01</small><em data-n="cpc03">74</em><b>questões de DFC (CPC&nbsp;03)</b><span>FGV, no banco da Fluência</span></div>
         <div class="folha f3"><small>Raio-X · ficha 03</small><em data-n="cpc25">111</em><b>questões de Provisões (CPC 25)</b><span>FGV, no banco da Fluência</span></div>
@@ -467,7 +491,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <li><span class="n">1</span><div><h3>Como a FGV cobra Contabilidade na Área Fiscal</h3><p>O que caiu na prova de 2023, de Analista e de Auditor, e o padrão que a banca repete nas provas da área fiscal.</p></div></li>
       <li><span class="n">2</span><div><h3>O que a FGV mais cobra, nos números e na leitura do professor</h3><p>Os assuntos com mais questões da FGV no banco da Fluência, a DFC entre eles, e o que a banca vem cobrando mais desde 2022, na leitura de quem resolve as provas dela.</p></div></li>
       <li><span class="n">3</span><div><h3>As cobranças mais difíceis da FGV</h3><p>Goodwill e combinação de negócios (CPC 15), consolidação (CPC 36), tributos sobre o lucro (CPC 32), a exceção na transferência do imobilizado (CPC 28), a mudança de método de depreciação que é mudança de estimativa (CPC 23) e o ativo construído pela própria empresa na DVA.</p></div></li>
-      <li><span class="n">4</span><div><h3>Um plano de Contabilidade até a prova</h3><p>Para quem está começando do zero e para quem já estudou e precisa ajustar o foco para a FGV.</p></div></li>
+      <li><span class="n">4</span><div><h3>Um plano de estudo de Contabilidade para a prova</h3><p>Para quem está começando do zero e para quem já estudou e precisa ajustar o foco para a FGV.</p></div></li>
       <li><span class="n">5</span><div><h3>A abertura do Fluente em FGV</h3><p>O curso de Contabilidade para a <span class="nw">Receita Federal</span>, apresentado ao vivo.</p></div></li>
     </ul>
   </div>
@@ -551,17 +575,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sec so-captacao" id="para-quem">
   <div class="wrap">
     <span class="eyebrow">Para quem é</span>
-    <h2>Foco no Analista-Tributário. Serve para o Auditor também.</h2>
+    <h2>Para Auditor-Fiscal e Analista-Tributário.</h2>
     <div class="cargos">
       <div class="cargo foco">
-        <span class="eyebrow">O foco · 116 vagas</span>
-        <h3>Analista-Tributário</h3>
-        <p>A Contabilidade do Analista é Contabilidade Geral. É o cargo com mais vagas e aceita graduação em qualquer área: quem nunca estudou Contabilidade começa do zero com a gente.</p>
+        <span class="eyebrow">O foco · 30 vagas</span>
+        <h3>Auditor-Fiscal</h3>
+        <p>Nas versões provisórias de 27/11, a Contabilidade do Auditor virou Contabilidade Geral e Avançada: instrumentos financeiros, combinação de negócios, consolidação, hedge. O curso cobre essa parte, menos Análise das Demonstrações.</p>
       </div>
       <div class="cargo">
-        <span class="eyebrow">30 vagas</span>
-        <h3>Auditor-Fiscal</h3>
-        <p>A parte de Contabilidade Geral do Auditor está coberta. Contabilidade Pública e Auditoria, que o Auditor também tem, ficam fora deste curso.</p>
+        <span class="eyebrow">116 vagas</span>
+        <h3>Analista-Tributário</h3>
+        <p>O programa de Contabilidade do Analista é mais curto que o do Auditor e cabe no mesmo curso. O cargo aceita graduação em qualquer área: quem nunca estudou Contabilidade começa do zero com a gente.</p>
       </div>
     </div>
   </div>
@@ -662,8 +686,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="faq">
       <details><summary>A live e o Raio-X são gratuitos?</summary><p>Sim. A live é aberta no YouTube e o Raio-X FGV é liberado no grupo para quem se inscreve.</p></details>
       <details><summary>Preciso já saber Contabilidade?</summary><p>Não. A live serve para quem está começando e para quem já estudou: o foco é como a FGV cobra e por onde começar.</p></details>
-      <details><summary>Serve para o Auditor-Fiscal?</summary><p>Serve para a parte de Contabilidade Geral do Auditor. Contabilidade Pública e Auditoria não entram.</p></details>
-      <details><summary>E se o edital novo vier diferente do de 2022?</summary><p>O conteúdo é montado sobre o edital de 2022, que também foi da FGV. Se o edital novo mudar a Contabilidade, o material é ajustado.</p></details>
+      <details><summary>Serve para o Auditor-Fiscal?</summary><p>Serve, e é o foco: a Contabilidade Geral e Avançada do Auditor, menos Análise das Demonstrações.</p></details>
+      <details><summary>E se o edital vier diferente das versões provisórias?</summary><p>O curso é montado sobre as versões provisórias dos conteúdos programáticos que a <span class="nw">Receita Federal</span> divulgou em 27/11/2026. Se o edital mudar a Contabilidade, o material é ajustado.</p></details>
       <details><summary>O que é o grupo do WhatsApp?</summary><p>O grupo da Operação Receita: o link da live, o Raio-X FGV e as novidades do edital chegam por lá. Você sai quando quiser.</p></details>
     </div>
   </div>
@@ -729,6 +753,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Checkout com a etiqueta da página; o funil só aparece com FUNIL_URL preenchido. */
   if (C.CHECKOUT_URL) el('venda-checkout').href = C.CHECKOUT_URL + (C.CHECKOUT_URL.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026';
   if (C.FUNIL_URL) { el('venda-funil').href = C.FUNIL_URL; el('venda-funil').hidden = false; }
+  if (C.PARCELA_437) el('venda-parcela').textContent = C.PARCELA_437;
+  /* A oferta principal é a com a jD (R$ 497); OFERTA_JD = false derruba para só o Fluente em FGV (R$ 437). */
+  if (C.OFERTA_JD) {
+    document.documentElement.classList.add('com-jd');
+    if (C.CHECKOUT_URL_JD) el('venda-checkout-jd').href = C.CHECKOUT_URL_JD + (C.CHECKOUT_URL_JD.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026&utm_content=oferta-jd';
+    if (C.PARCELA_497) el('venda-parcela-jd').textContent = C.PARCELA_497;
+  } else {
+    el('venda-jd').hidden = true;
+    el('venda-checkout').textContent = 'Quero o Fluente em FGV';
+  }
   var atual = null;
   function aplicarEstado(){
     var e = window.__rfb.estado(), raiz = document.documentElement;

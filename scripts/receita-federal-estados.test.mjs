@@ -77,3 +77,47 @@ test('nome de marca e do órgão não quebram de linha nos títulos', () => {
     }
   }
 });
+
+test('venda: a parcela vem do checkout (sem marcador) antes de liberar; com a jD, só com checkout próprio', () => {
+  const { __OR: C } = carregar();
+  const marcador = (v) => /\{\{/.test(String(v));
+  if (C.VENDA_LIBERADA) {
+    assert.ok(!marcador(C.PARCELA_437) && !marcador(C.TOTAL_12X_437), 'PARCELA_437 e TOTAL_12X_437 lidos no checkout');
+  }
+  if (C.VENDA_LIBERADA && C.OFERTA_JD) {
+    assert.match(C.CHECKOUT_URL_JD, /^https:\/\/pay\.kiwify\.com\.br\/[A-Za-z0-9]+$/, 'checkout próprio da oferta de R$ 497');
+    assert.ok(!marcador(C.PARCELA_497) && !marcador(C.TOTAL_12X_497), 'PARCELA_497 e TOTAL_12X_497 lidos no checkout');
+  }
+});
+
+test('venda: sem preço, prazo ou promessa antigos (preços de 30/11/2026: R$ 437 e R$ 497)', () => {
+  const funil = ler('receita-federal-2026.html').replace(/<script type="application\/json" id="dados-funil">[\s\S]*?<\/script>/, '');
+  for (const [nome, fonte] of [['página', html], ['funil', funil], ['config', config]]) {
+    for (const velho of [/R\$ ?297/, /R\$ ?337/, /R\$ ?397/, /PARCELA_337|PARCELA_397|TOTAL_12X_337|TOTAL_12X_397/, /30,72/, /31\/07\/2027/, /até a prova</, /montado sobre o edital de 2022/]) {
+      assert.doesNotMatch(fonte, velho, `${nome}: ${velho}`);
+    }
+  }
+  assert.match(html, /R\$ 437,00/); assert.match(html, /R\$ 497,00/);
+});
+
+test('página e funil: sem número de questões, sem Auditoria e sem discursiva (ordens de 29/11/2026)', () => {
+  const funil = ler('receita-federal-2026.html').replace(/<script type="application\/json" id="dados-funil">[\s\S]*?<\/script>/, '');
+  for (const [nome, fonte] of [['página', html], ['funil', funil]]) {
+    assert.doesNotMatch(fonte, /365 quest|24 listas|390 quest/, `${nome}: número de questões das listas`);
+    assert.doesNotMatch(fonte, /Auditoria/, `${nome}: Auditoria`);
+    assert.doesNotMatch(fonte, /discursiva/i, `${nome}: discursiva`);
+  }
+});
+
+test('nenhum marcador {{…}} vai ao ar na página, no funil ou no config', () => {
+  const funil = ler('receita-federal-2026.html');
+  for (const [nome, fonte] of [['página', html], ['funil', funil], ['config', config], ['obrigado', obrigado]]) {
+    assert.doesNotMatch(fonte, /\{\{/, `${nome}: marcador {{…}}`);
+  }
+});
+
+test('funil pronto mas escondido: sem link na página e com noindex', () => {
+  const { __OR: C } = carregar();
+  assert.equal(C.FUNIL_URL, '', 'FUNIL_URL vazio até a ordem dele');
+  assert.match(ler('receita-federal-2026.html'), /<meta name="robots" content="noindex, nofollow">/);
+});
