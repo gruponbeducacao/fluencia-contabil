@@ -14,7 +14,7 @@
    VENDA_LIBERADA  false = depois da live a página NÃO mostra a venda (fica no estado
                    "espera"). Só vira true com o OK do Vinícius.
    CHECKOUT_URL    checkout da Kiwify do Fluente em FGV (R$ 437, até 12x). Mesmo produto de antes, preço novo.
-   PARCELA_437     parcela de 12x de R$ 437 e TOTAL_12X_437 o total das 12, LIDOS no checkout da Kiwify
+   PARCELA_437     parcela de 12x de R$ 437 e TOTAL_12X_437 o total das 12, LIDOS no checkout da Kiwify (preenchidos em 30/11/2026)
                    (o juro é dela). Enquanto estiver {{…}}, a venda não pode ser liberada (o teste barra).
    OFERTA_JD       true (padrão, ordem dele em 29/11) = a oferta PRINCIPAL é Fluente em FGV + Jurisprudência
                    Descomplicada (R$ 497), com o selo FC + jD, e só o Fluente em FGV (R$ 437) é a alternativa.
@@ -35,10 +35,10 @@ window.__OR = {
   LIVE_VIDEO: '',
   VENDA_LIBERADA: false,
   CHECKOUT_URL: 'https://pay.kiwify.com.br/oDn2naU',
-  PARCELA_437: '{{PARCELA_437}}', TOTAL_12X_437: '{{TOTAL_12X_437}}',
+  PARCELA_437: 'R$ 45,20', TOTAL_12X_437: 'R$ 542,40',
   OFERTA_JD: true,
-  CHECKOUT_URL_JD: '',
-  PARCELA_497: '{{PARCELA_497}}', TOTAL_12X_497: '{{TOTAL_12X_497}}',
+  CHECKOUT_URL_JD: 'https://pay.kiwify.com.br/OQNM9IA', /* DESATIVADO na Kiwify até o aceite da coprodução (30/11) */
+  PARCELA_497: 'R$ 51,40', TOTAL_12X_497: 'R$ 616,80',
   FUNIL_URL: '',
   VIDEO_CONVITE: 'https://player-vz-7867cfdb-be1.tv.pandavideo.com.br/embed/?v=f5e5360a-8037-417c-a9b1-180b54cceb62', /* 5:33, em pé, gravado em 27/11 */
   VIDEO_CAPA: 'assets/receita-federal/operacao/convite-capa.webp',
