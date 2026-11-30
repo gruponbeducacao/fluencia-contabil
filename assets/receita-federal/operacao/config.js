@@ -15,7 +15,7 @@
                    "espera"). Só vira true com o OK do Vinícius.
    CHECKOUT_URL    checkout da Kiwify do Fluente em FGV (R$ 437, até 12x). Mesmo produto de antes, preço novo.
    PARCELA_437     parcela de 12x de R$ 437 e TOTAL_12X_437 o total das 12, LIDOS no checkout da Kiwify (preenchidos em 30/11/2026)
-                   (o juro é dela). Enquanto estiver {{…}}, a venda não pode ser liberada (o teste barra).
+                   (o juro é dela). Sem esses valores lidos, a venda não pode ser liberada (o teste barra).
    OFERTA_JD       true (padrão, ordem dele em 29/11) = a oferta PRINCIPAL é Fluente em FGV + Jurisprudência
                    Descomplicada (R$ 497), com o selo FC + jD, e só o Fluente em FGV (R$ 437) é a alternativa.
                    false = cai para a versão só-437 (se a parceria não se confirmar). Para LIBERAR a venda com

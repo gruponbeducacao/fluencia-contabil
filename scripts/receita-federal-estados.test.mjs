@@ -108,3 +108,16 @@ test('página e funil: sem número de questões, sem Auditoria e sem discursiva 
     assert.doesNotMatch(fonte, /discursiva/i, `${nome}: discursiva`);
   }
 });
+
+test('nenhum marcador {{…}} vai ao ar na página, no funil ou no config', () => {
+  const funil = ler('receita-federal-2026.html');
+  for (const [nome, fonte] of [['página', html], ['funil', funil], ['config', config], ['obrigado', obrigado]]) {
+    assert.doesNotMatch(fonte, /\{\{/, `${nome}: marcador {{…}}`);
+  }
+});
+
+test('funil pronto mas escondido: sem link na página e com noindex', () => {
+  const { __OR: C } = carregar();
+  assert.equal(C.FUNIL_URL, '', 'FUNIL_URL vazio até a ordem dele');
+  assert.match(ler('receita-federal-2026.html'), /<meta name="robots" content="noindex, nofollow">/);
+});
