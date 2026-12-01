@@ -193,7 +193,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   html[data-estado=ao-vivo] #st-ao-vivo,html[data-estado=venda] #st-venda,html[data-estado=espera] #st-espera{display:block}
   html[data-estado=ao-vivo] .so-captacao,html[data-estado=venda] .so-captacao{display:none}
   html[data-estado] .contagem{display:none}
-  html[data-estado=venda] .so-captacao-hero{display:none}
   .st-hero{padding:56px 0;text-align:center;background:radial-gradient(ellipse 60% 70% at 50% 0%,#1b2a4a,transparent 70%)}
   .st-hero h1{font-size:clamp(30px,4.4vw,50px);font-weight:900;line-height:1.08;letter-spacing:-.8px;text-wrap:balance}
   .st-hero .sub{margin:14px auto 0;max-width:58ch;font-size:18px;color:var(--branco-2)}
@@ -221,6 +220,50 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   html.com-jd .venda-so .venda-rot{font-size:17px;color:var(--branco-2)}
   html.com-jd .venda-so .preco .parc{font-size:clamp(22px,2.6vw,28px)}
   html.com-jd #venda-checkout{background:transparent;color:var(--dourado);border:1.5px solid var(--dourado);box-shadow:none}
+  /* VENDA no visual da captação (01/12/2026): .nv some na venda; .sv só aparece na venda;
+     .jd-only some sem a oferta com a jD (OFERTA_JD = false). */
+  html[data-estado=venda] .nv{display:none!important}
+  html:not([data-estado=venda]) .sv{display:none!important}
+  html[data-estado=ao-vivo] .so-capt-venda{display:none}
+  html:not(.com-jd) .jd-only{display:none!important}
+  html.com-jd .sem-jd-only{display:none!important}
+  .cartao-venda .jd-selo img{width:100%;max-width:300px;height:auto;margin:6px 0 10px}
+  .cartao-venda h2{font-size:23px}
+  .cv-preco{margin-top:16px;font-family:Montserrat,sans-serif}
+  .cv-preco .parc{font-size:34px;font-weight:900;line-height:1.05;color:var(--dourado)}
+  .cv-preco .vista{margin-top:4px;font-size:14px;color:var(--branco-2)}
+  .cartao-venda .btn{width:100%;margin-top:16px}
+  .cv-alt{margin-top:18px;padding-top:16px;border-top:1px solid var(--linha);font-family:Montserrat,sans-serif;font-size:14px;color:var(--branco-2)}
+  .cv-alt b{color:var(--branco)}
+  .cv-alt a{display:inline-block;margin-top:6px;color:var(--dourado);font-weight:800}
+  /* o cartão é a ficha de papel da captação (pagina.css): texto escuro dentro dela */
+  .cartao-venda .cv-preco .parc{color:var(--marinho)}
+  .cartao-venda .cv-preco .vista,.cartao-venda .cv-alt,.cartao-venda .cv-garantia{color:#3a3a3a}
+  .cartao-venda .cv-alt{border-top-color:#0b1f3a26}
+  .cartao-venda .cv-alt b{color:var(--marinho)}
+  .cartao-venda .cv-alt a{color:#8a6f22}
+  .cv-garantia{margin-top:14px;font-family:Montserrat,sans-serif;font-size:12.5px;color:var(--branco-3)}
+  .pacote-acesso{margin-top:22px;font-family:Montserrat,sans-serif;font-size:15px;font-weight:700;color:var(--dourado)}
+  .provas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .provas span{padding:4px 10px;border:1px solid var(--linha);border-radius:999px;font:700 12.5px Montserrat,sans-serif;color:var(--branco)}
+  .cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;list-style:none}
+  .cal li{padding:18px 18px 16px;border:1px solid var(--linha);border-radius:12px;background:#ffffff06}
+  .cal time{display:block;font:900 26px/1 Montserrat,sans-serif;color:var(--dourado);font-variant-numeric:tabular-nums}
+  .cal b{display:block;margin-top:8px;font:800 15.5px/1.35 Montserrat,sans-serif;color:var(--branco)}
+  .cal span{display:block;margin-top:4px;font-size:14.5px;color:var(--branco-2)}
+  .ofertas{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px;margin-top:30px;align-items:start}
+  html:not(.com-jd) .ofertas{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .oferta{padding:28px 26px;border:1px solid var(--linha);border-radius:14px;background:#ffffff06}
+  .oferta.destaque{border-color:#c8a84b99;background:var(--marinho-2);box-shadow:0 30px 80px #0008}
+  .oferta .jd-selo img{width:100%;max-width:320px;height:auto;margin-bottom:12px}
+  .oferta h3{font-size:21px;font-weight:900;line-height:1.25}
+  .oferta ul{margin-top:14px;list-style:none;display:grid;gap:8px}
+  .oferta li{position:relative;padding-left:24px;font-size:15.5px;color:var(--branco-2)}
+  .oferta li::before{content:"✓";position:absolute;left:0;color:var(--dourado);font-weight:900}
+  .oferta .cv-preco .parc{font-size:clamp(28px,3.4vw,38px)}
+  .oferta .btn{width:100%;margin-top:18px}
+  .oferta:not(.destaque) .cv-preco .parc{font-size:clamp(22px,2.6vw,28px)}
+  html.com-jd .oferta:not(.destaque) .btn{background:transparent;color:var(--dourado);border:1.5px solid var(--dourado);box-shadow:none}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
   @media (max-width:920px){
@@ -238,7 +281,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .cartao{order:4}
     .hero-txt>.sub{order:5}.hero-txt>.quando{order:6}.hero-txt>.contagem{order:7}.hero-txt>.rascunho{order:8;justify-self:center}
     .hero-in{gap:18px}
-    .fatos,.cargos,.venda-grade{grid-template-columns:minmax(0,1fr)}
+    .fatos,.cargos,.venda-grade,.ofertas{grid-template-columns:minmax(0,1fr)}
+    .cal{grid-template-columns:repeat(2,minmax(0,1fr))}
     .raiox,.prof{grid-template-columns:minmax(0,1fr);gap:26px}
     .raiox img{max-width:220px}
   }
@@ -304,46 +348,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </section>
 </div>
 
-<!-- Estado de VENDA: estrutura pronta, travada por VENDA_LIBERADA (config.js). RASCUNHO de 29/11/2026
-     (lançamento com o Auditor-Fiscal como foco), esperando o aprovado dele. Números conferidos no banco de
-     produção em 29/11/2026: 38 aulas de conteúdo (30 em vídeo, 2 em PDF, 6 a liberar de 09/12 a 13/01),
-     listas FGV, simulado, prova de 2023, roteiro; 6 meses de acesso contados da compra. Ordem dele (29/11):
-     a oferta PRINCIPAL é Fluente em FGV + Jurisprudência Descomplicada (R$ 497); só o Fluente em FGV
-     (R$ 437) é a alternativa. OFERTA_JD = false em config.js derruba para a versão só-437. Parcelas de
-     config.js, lidas no checkout. Sem número de questões (ordem dele). Funil: receita-federal-2026.html. -->
-<div class="st" id="st-venda">
-  <section class="st-hero">
-    <div class="wrap">
-      <span class="st-pill">Fluência Contábil apresenta</span>
-      <h1>Fluente em FGV: <span class="it">Contabilidade Geral e Avançada para a <span class="nw">Receita Federal</span>.</span></h1>
-      <p class="sub">Para Auditor-Fiscal e Analista-Tributário. Montado sobre as versões provisórias dos conteúdos programáticos que a <span class="nw">Receita Federal</span> divulgou em 27/11/2026, e ajustado se o edital vier diferente.</p>
-      <ul class="venda-grade">
-        <li><b>38 aulas, do básico ao avançado</b>Teoria em vídeo e PDF, do patrimônio à consolidação e ao hedge. As seis últimas saem uma por quarta, de 09/12 a 13/01.</li>
-        <li><b>Listas só com questões da FGV</b>Separadas por assunto, com resolução comentada.</li>
-        <li><b>A prova da Receita de 2023 resolvida</b>Analista e Auditor, comentada questão a questão.</li>
-        <li><b>Simulado e roteiro de estudo</b>Simulado no formato da prova e um roteiro que diz o que fazer em cada etapa.</li>
-      </ul>
-      <!-- Oferta PRINCIPAL: Fluente em FGV + Jurisprudência Descomplicada (R$ 497). Some com OFERTA_JD = false. RASCUNHO. -->
-      <div class="venda-oferta venda-jd" id="venda-jd">
-        <picture class="jd-selo"><source srcset="assets/receita-federal/operacao/jd-selo-o10.webp" type="image/webp"><img src="assets/receita-federal/operacao/jd-selo-o10.png" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada" loading="lazy" decoding="async"></picture>
-        <p class="venda-rot">Fluente em FGV + <span class="nw">Jurisprudência Descomplicada</span></p>
-        <p class="sub">O curso inteiro de Contabilidade, mais 6 meses de acesso à <span class="nw">Jurisprudência Descomplicada</span>.</p>
-        <div class="preco"><div class="parc">12x de <span id="venda-parcela-jd">R$ 51,40</span></div><div class="vista">ou R$ 497,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
-        <div class="st-acoes"><a class="btn" id="venda-checkout-jd" href="#" target="_blank" rel="noopener">Quero o Fluente em FGV + jD</a></div>
-      </div>
-      <!-- Alternativa: só o Fluente em FGV (R$ 437). Sem a jD, vira a oferta única. -->
-      <div class="venda-oferta venda-so" id="venda-so">
-        <p class="venda-rot so-com-jd">Ou só o Fluente em FGV</p>
-        <div class="preco"><div class="parc">12x de <span id="venda-parcela">R$ 45,20</span></div><div class="vista">ou R$ 437,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
-        <div class="st-acoes">
-          <a class="btn" id="venda-checkout" href="#" target="_blank" rel="noopener">Quero só o Fluente em FGV</a>
-          <a class="btn btn-contorno" id="venda-funil" href="#" hidden>Montar meu plano de estudo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
 <div class="st" id="st-espera">
   <section class="st-hero" style="padding-bottom:10px">
     <div class="wrap">
@@ -356,6 +360,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- ══════════════════ CAPTAÇÃO (até 09/12, 20h) ══════════════════
      Textos aprovados por ele em 26/11/2026. -->
+<!-- ══ VENDA no visual da captação (pedido dele em 30/11 e 01/12/2026: "faça parecida com a captação").
+     Mesmas seções; o que é só da captação leva .nv, o que é só da venda leva .sv. Travada por
+     VENDA_LIBERADA (config.js). Textos da venda: RASCUNHO, esperando a homologação dele. Calendário lido
+     no banco de produção em 01/12/2026 (Lesson.availableFrom do pacote). -->
 <section class="hero so-captacao-hero" id="topo">
   <div class="wrap hero-in">
     <div class="hero-txt">
@@ -368,13 +376,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="folha f1"><small>Raio-X · ficha 01</small><em data-n="cpc03">74</em><b>questões de DFC (CPC&nbsp;03)</b><span>FGV, no banco da Fluência</span></div>
         <div class="folha f3"><small>Raio-X · ficha 03</small><em data-n="cpc25">111</em><b>questões de Provisões (CPC 25)</b><span>FGV, no banco da Fluência</span></div>
         <div class="folha f2"><small>Raio-X · ficha 02</small><em data-n="cpc00">114</em><b>questões de Estrutura Conceitual (CPC&nbsp;00)</b><span>FGV, no banco da Fluência</span></div>
-        <div class="carimbo-arte" aria-hidden="true"><small>Operação Receita</small><b>09/12</b><small>20h · ao vivo</small></div>
+        <div class="carimbo-arte nv" aria-hidden="true"><small>Operação Receita</small><b>09/12</b><small>20h · ao vivo</small></div>
+        <div class="carimbo-arte sv" aria-hidden="true"><small>Fluente em FGV</small><b>38</b><small>aulas · banca FGV</small></div>
         <div class="video"><img src="assets/prof-hero.webp" alt="" width="1200" height="900"><button class="play" type="button" aria-label="Assistir ao convite"></button>
           <span class="vid-leg">Por que a FGV muda o seu estudo para a Receita</span></div>
       </div>
-      <h1>A FGV vai aplicar a prova da <span class="nw">Receita Federal.</span> <span class="it">Entre na Operação Receita.</span></h1>
-      <p class="sub">Na quarta, 09/12, às 20h, ao vivo, o Prof. Vinícius Ferraz Neves mostra como a FGV cobra Contabilidade e o caminho até a prova da <span class="nw">Receita Federal</span>. No grupo, você recebe grátis o Raio-X FGV.</p>
-      <div class="quando"><span><b>Quarta, 09/12</b></span><span><b>20h</b> · ao vivo no YouTube</span><span>Gratuito</span></div>
+      <h1 class="nv">A FGV vai aplicar a prova da <span class="nw">Receita Federal.</span> <span class="it">Entre na Operação Receita.</span></h1>
+      <h1 class="sv">Fluente em FGV: <span class="it">Contabilidade Geral e Avançada para a <span class="nw">Receita Federal</span>.</span></h1>
+      <p class="sub sv">Para Auditor-Fiscal e Analista-Tributário, com o Prof. Vinícius Ferraz Neves. Montado sobre as versões provisórias dos conteúdos programáticos que a <span class="nw">Receita Federal</span> divulgou em 27/11/2026, e ajustado se o edital vier diferente.</p>
+      <p class="sub nv">Na quarta, 09/12, às 20h, ao vivo, o Prof. Vinícius Ferraz Neves mostra como a FGV cobra Contabilidade e o caminho até a prova da <span class="nw">Receita Federal</span>. No grupo, você recebe grátis o Raio-X FGV.</p>
+      <div class="quando nv"><span><b>Quarta, 09/12</b></span><span><b>20h</b> · ao vivo no YouTube</span><span>Gratuito</span></div>
+      <div class="quando sv"><span><b>38 aulas</b> em vídeo e PDF</span><span><b>8 provas</b> da FGV corrigidas</span><span><b>6 meses</b> de acesso</span></div>
       <div class="contagem" id="contagem" aria-label="Tempo até a live de 09/12, 20h">
         <div><b id="c-dias">--</b><span>dias</span></div>
         <div><b id="c-horas">--</b><span>horas</span></div>
@@ -383,7 +395,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <div class="cartao" id="lista">
+    <div class="cartao nv" id="lista">
       <span class="eyebrow">Operação Receita · gratuito</span>
       <h2 id="or-titulo">Receba o Raio-X FGV</h2>
       <p id="or-sub">Deixe seus dados, entre no grupo e baixe <strong>grátis o Raio-X FGV</strong>. O link da live chega antes de todo mundo.</p>
@@ -424,6 +436,26 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <noscript><p class="erro">Ative o JavaScript para entrar na Operação Receita.</p></noscript>
     </div>
+
+    <!-- Cartão de compra (só na venda): a oferta com a jD em destaque; sem a jD, só o R$ 437. RASCUNHO. -->
+    <div class="cartao cartao-venda sv" id="comprar">
+      <span class="eyebrow">Oferta da Operação Receita</span>
+      <div class="jd-only">
+        <picture class="jd-selo"><source srcset="assets/receita-federal/operacao/jd-selo-o10.webp" type="image/webp"><img src="assets/receita-federal/operacao/jd-selo-o10.png" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada" loading="lazy" decoding="async"></picture>
+        <h2>Fluente em FGV + <span class="nw">Jurisprudência Descomplicada</span></h2>
+        <p>O curso inteiro de Contabilidade, mais 6 meses de acesso à <span class="nw">Jurisprudência Descomplicada</span>.</p>
+        <div class="cv-preco"><div class="parc">12x de <span data-parcela="497">R$ 51,40</span></div><div class="vista">ou R$ 497,00 à vista</div></div>
+        <a class="btn" data-checkout="jd" href="#oferta" target="_blank" rel="noopener">Quero o Fluente em FGV + jD</a>
+        <p class="cv-alt">Ou <b>só o Fluente em FGV</b>: 12x de <span data-parcela="437">R$ 45,20</span> ou R$ 437,00 à vista.<br><a data-checkout="so" href="#oferta" target="_blank" rel="noopener">Quero só o Fluente em FGV</a></p>
+      </div>
+      <div class="sem-jd-only">
+        <h2>Fluente em FGV</h2>
+        <p>O curso inteiro de Contabilidade Geral e Avançada para a <span class="nw">Receita Federal</span>.</p>
+        <div class="cv-preco"><div class="parc">12x de <span data-parcela="437">R$ 45,20</span></div><div class="vista">ou R$ 437,00 à vista</div></div>
+        <a class="btn" data-checkout="so" href="#oferta" target="_blank" rel="noopener">Quero o Fluente em FGV</a>
+      </div>
+      <p class="cv-garantia">6 meses de acesso, contados da data da compra · Garantia de 7 dias</p>
+    </div>
   </div>
 </section>
 
@@ -443,7 +475,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </div>
 
-<section class="sec numeros so-captacao" id="numeros">
+<section class="sec numeros so-capt-venda" id="numeros">
   <div class="wrap">
     <span class="eyebrow">A FGV em números</span>
     <h2>O que a banca já mostrou, contado questão por questão.</h2>
@@ -497,14 +529,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="sec questao so-captacao" id="questao">
+
+<section class="sec sv" id="pacote">
+  <div class="wrap">
+    <span class="eyebrow">Fluente em FGV</span>
+    <h2>O que vem no pacote</h2>
+    <ul class="lista">
+      <li><span class="n">1</span><div><h3>38 aulas de Contabilidade Geral e Avançada</h3><p>Teoria em vídeo e PDF, do patrimônio à consolidação e ao hedge. A maior parte já está na plataforma; as seis últimas saem uma por quarta, até 13/01/2027.</p></div></li>
+      <li><span class="n">2</span><div><h3>Correção de 8 provas da FGV</h3><p>Questão a questão, com a resolução do professor.</p>
+        <div class="provas"><span>Receita Federal 2023</span><span>SEF MG 2023</span><span>SEFAZ PR 2025</span><span>SEFAZ AM 2022</span><span>SEFAZ ES 2021</span><span>CVM 2024</span><span>SMF Cuiabá 2024</span><span>SEFAZ MT 2023</span></div></div></li>
+      <li><span class="n">3</span><div><h3>Listas só com questões da FGV</h3><p>Separadas por assunto, com resolução comentada.</p></div></li>
+      <li><span class="n">4</span><div><h3>Simulado e roteiro de estudo</h3><p>Simulado no formato da prova e um roteiro que diz o que fazer em cada etapa.</p></div></li>
+      <li><span class="n">5</span><div><h3>Meu Edital do Auditor-Fiscal</h3><p>Cada item das versões provisórias de 27/11/2026 ligado às aulas e às questões da plataforma.</p></div></li>
+      <li class="jd-only"><span class="n">6</span><div><h3>6 meses de acesso à <span class="nw">Jurisprudência Descomplicada</span></h3><p>Só no pacote Fluente em FGV + jD.</p></div></li>
+    </ul>
+    <p class="pacote-acesso">6 meses de acesso, contados da data da compra.</p>
+  </div>
+</section>
+
+<section class="sec sv" id="calendario">
+  <div class="wrap">
+    <span class="eyebrow">Calendário</span>
+    <h2>As seis últimas aulas, uma por quarta.</h2>
+    <p class="lead">O resto do curso já está na plataforma no dia da compra.</p>
+    <ol class="cal">
+      <li><time>09/12</time><b>Custos de empréstimos</b><span>CPC 08 e CPC 20</span></li>
+      <li><time>16/12</time><b>SPED Contábil (ECD)</b><span>Bônus</span></li>
+      <li><time>23/12</time><b>Partes Beneficiárias</b><span>logo depois de Patrimônio Líquido</span></li>
+      <li><time>30/12</time><b>Demonstrações Consolidadas</b><span>CPC 36</span></li>
+      <li><time>06/01</time><b>Benefícios a Empregados</b><span>CPC 33</span></li>
+      <li><time>13/01</time><b>Contabilidade de Hedge</b><span>CPC 48</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec questao so-capt-venda" id="questao">
   <div class="wrap">
     <span class="eyebrow">Teste rápido</span>
     <h2>Você acertaria esta da FGV?</h2>
     <p class="lead" id="q-lead">Caiu na prova da SEFAZ ES de 2021, aplicada pela FGV. Do jeito que aparece na plataforma da Fluência: escolha uma alternativa e veja a resolução.</p>
     <div class="q-plat" id="q-plat"></div>
     <script type="application/json" id="q-dados">{"seq": 5622, "cpcRef": "CPC 15", "subject": "Contabilidade Avançada", "subtopic": "CPC 18: Método da Equivalência Patrimonial", "examOrg": "SEFAZ ES", "year": 2021, "statement": "<p>As Cias. X e Y apresentavam, em 31/12/X0, os balanços patrimoniais a seguir.<\/p><table class=\"q-table\"><thead><tr><th><\/th><th>Cia X<\/th><th>Cia Y<\/th><\/tr><\/thead><tbody><tr><td>Ativo<\/td><td><\/td><td><\/td><\/tr><tr><td>Caixa<\/td><td>100.000<\/td><td>10.000<\/td><\/tr><tr><td>Terreno<\/td><td><\/td><td>22.000<\/td><\/tr><tr><td>Total do Ativo<\/td><td>100.000<\/td><td>32.000<\/td><\/tr><tr><td>Patrimônio Líquido<\/td><td><\/td><td><\/td><\/tr><tr><td>Capital Social<\/td><td>100.000<\/td><td>32.000<\/td><\/tr><tr><td>Total do PL<\/td><td>100.000<\/td><td>32.000<\/td><\/tr><\/tbody><\/table><p>Em X1, a Cia. X comprou 80% da Cia. Y por R$ 40.000.<\/p><p>Na data da compra, o valor de mercado do terreno era avaliado em R$ 30.000 e o valor de mercado da marca era avaliado em R$ 5.000.<\/p><p>Assinale a opção que indica o goodwill total contabilizado no balanço patrimonial consolidado em 31/12/X1, admitindo-se que o valor justo da parcela dos não controladores é igual ao do valor pago pelo novo controlador.<\/p>", "options": ["R$ 4.000", "R$ 5.000", "R$ 10.000", "R$ 14.400", "R$ 18.000"], "correctIndex": 1, "comment": "O item 32 do CPC 15 manda medir o goodwill como (a) menos (b). Comece pelo (b), os ativos líquidos identificáveis da Cia. Y: patrimônio líquido contábil de 32.000, mais a mais-valia do terreno (30.000 de valor de mercado contra 22.000 de balanço, ou seja, 8.000), mais a marca de 5.000, que nunca esteve no balanço da investida e entra por força do item 13. Total: 45.000.\nAgora o (a). A contraprestação transferida é 40.000.\nParticipação anterior não há — a Cia. X não tinha investimento na Cia. Y, e é por isso que o enunciado começou pelo balanço.\nFalta a parcela dos não controladores, e é ela que decide a questão: o comando diz que o valor justo dessa parcela é igual ao do valor pago pelo novo controlador.\nSe 80% valem 40.000, 100% valem 50.000, e os 20% dos não controladores valem 10.000.\nGoodwill = 40.000 (valor pago) + 10.000 (Participação dos não Controladores – Mensurado pelo valor Justo na Data da Aquisição) − 45.000 (Ativos Líquidos Identificáveis) = 5.000, letra (B).\nA letra (A), 4.000, é a fórmula reduzida: ela mede os não controladores pela fatia deles nos ativos líquidos identificáveis (20% × 45.000 = 9.000), que é o critério (b) do item 19 — e o enunciado pediu o critério (a). A letra (C), 10.000, é a própria parcela dos não controladores. A letra (D), 14.400, sai de quem ignorou a mais-valia e a marca e trabalhou com o PL contábil (40.000 − 80% × 32.000). A letra (E), 18.000, é o valor justo do todo menos o PL contábil (50.000 − 32.000). Erro típico: parar de ler no percentual adquirido e não perceber que a última linha do enunciado escolheu o critério de mensuração dos não controladores."}</script>
-    <div class="qp-cta" id="qp-cta" hidden><p>É esse o nível da FGV. O Raio-X FGV mostra onde a banca mais cobra.</p><a class="btn" href="#lista">Quero o Raio-X FGV</a></div>
+    <div class="qp-cta" id="qp-cta" hidden><p class="nv">É esse o nível da FGV. O Raio-X FGV mostra onde a banca mais cobra.</p><a class="btn nv" href="#lista">Quero o Raio-X FGV</a><p class="sv">É esse o nível da FGV. No Fluente em FGV você treina com as questões da banca, todas comentadas.</p><a class="btn sv" href="#oferta">Ver a oferta</a></div>
   </div>
 </section>
 
@@ -547,7 +613,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="sec plataforma so-captacao" id="plataforma">
+<section class="sec plataforma so-capt-venda" id="plataforma">
   <div class="wrap">
     <span class="eyebrow">A plataforma por dentro</span>
     <h2>Veja onde você vai estudar.</h2>
@@ -572,7 +638,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="sec so-captacao" id="para-quem">
+<section class="sec so-capt-venda" id="para-quem">
   <div class="wrap">
     <span class="eyebrow">Para quem é</span>
     <h2>Para Auditor-Fiscal e Analista-Tributário.</h2>
@@ -591,7 +657,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
-<section class="sec clara so-captacao" id="professor">
+<section class="sec clara so-capt-venda" id="professor">
   <div class="wrap prof2">
     <div class="p2-foto"><img src="assets/prof-hero.webp" width="1200" height="900" alt="Prof. Vinícius Ferraz Neves" loading="lazy"><span class="selo-fgv">Especialista<b>FGV</b></span></div>
     <div>
@@ -679,6 +745,63 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<section class="sec sv" id="oferta">
+  <div class="wrap">
+    <span class="eyebrow">Oferta da Operação Receita</span>
+    <h2>Escolha o seu pacote.</h2>
+    <div class="ofertas">
+      <div class="oferta destaque jd-only" id="venda-jd">
+        <picture class="jd-selo"><source srcset="assets/receita-federal/operacao/jd-selo-o10.webp" type="image/webp"><img src="assets/receita-federal/operacao/jd-selo-o10.png" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada" loading="lazy" decoding="async"></picture>
+        <h3>Fluente em FGV + <span class="nw">Jurisprudência Descomplicada</span></h3>
+        <ul>
+          <li>As 38 aulas, a correção das 8 provas, as listas, o simulado e o roteiro</li>
+          <li>Meu Edital do Auditor-Fiscal</li>
+          <li>6 meses de acesso à <span class="nw">Jurisprudência Descomplicada</span></li>
+        </ul>
+        <div class="cv-preco"><div class="parc">12x de <span data-parcela="497">R$ 51,40</span></div><div class="vista">ou R$ 497,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
+        <a class="btn" data-checkout="jd" href="#oferta" target="_blank" rel="noopener">Quero o Fluente em FGV + jD</a>
+      </div>
+      <div class="oferta" id="venda-so">
+        <h3><span class="jd-only">Só o </span>Fluente em FGV</h3>
+        <ul>
+          <li>As 38 aulas, a correção das 8 provas, as listas, o simulado e o roteiro</li>
+          <li>Meu Edital do Auditor-Fiscal</li>
+        </ul>
+        <div class="cv-preco"><div class="parc">12x de <span data-parcela="437">R$ 45,20</span></div><div class="vista">ou R$ 437,00 à vista · 6 meses de acesso, contados da data da compra</div></div>
+        <a class="btn" data-checkout="so" href="#oferta" target="_blank" rel="noopener"><span class="jd-only">Quero só o Fluente em FGV</span><span class="sem-jd-only">Quero o Fluente em FGV</span></a>
+        <a class="btn btn-contorno" id="venda-funil" href="#" hidden>Montar meu plano de estudo</a>
+      </div>
+    </div>
+    <p class="cv-garantia">Pagamento pela Kiwify: cartão em até 12x, Pix ou boleto · Garantia de 7 dias</p>
+  </div>
+</section>
+
+<section class="sec sv" id="duvidas-venda">
+  <div class="wrap">
+    <span class="eyebrow">Dúvidas</span>
+    <h2>Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>Até quando eu tenho acesso?</summary><p>Por 6 meses, contados da data da compra.</p></details>
+      <details><summary>Quando as aulas saem?</summary><p>A maior parte do curso está na plataforma no dia da compra. As seis últimas saem uma por quarta, de 09/12/2026 a 13/01/2027.</p></details>
+      <details><summary>Serve para o Auditor-Fiscal?</summary><p>Serve, e é o foco: a Contabilidade Geral e Avançada do Auditor, menos Análise das Demonstrações. O programa do Analista-Tributário é mais curto e cabe no mesmo curso.</p></details>
+      <details><summary>E se o edital vier diferente das versões provisórias?</summary><p>O curso é montado sobre as versões provisórias dos conteúdos programáticos que a <span class="nw">Receita Federal</span> divulgou em 27/11/2026. Se o edital mudar a Contabilidade, o material é ajustado.</p></details>
+      <details><summary>Preciso já saber Contabilidade?</summary><p>Não. O curso começa do básico, para quem nunca estudou Contabilidade, e vai até o avançado.</p></details>
+      <details class="jd-only"><summary>O que vem da Jurisprudência Descomplicada?</summary><p>6 meses de acesso à <span class="nw">Jurisprudência Descomplicada</span>. As instruções de acesso chegam no seu e-mail depois da compra.</p></details>
+      <details><summary>Como eu pago?</summary><p>Pela Kiwify: cartão de crédito em até 12x, Pix ou boleto.</p></details>
+      <details><summary>Tem garantia?</summary><p>Sim, de 7 dias. Pediu o reembolso dentro desse prazo, o valor volta.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec final sv">
+  <div class="wrap">
+    <span class="eyebrow">Fluente em FGV</span>
+    <h2>A Contabilidade da <span class="nw">Receita Federal</span>, do jeito que a FGV cobra.</h2>
+    <p class="lead">38 aulas, 8 provas da FGV corrigidas e 6 meses de acesso, contados da data da compra.</p>
+    <a class="btn" href="#oferta">Ver a oferta</a>
+  </div>
+</section>
+
 <section class="sec so-captacao" id="duvidas">
   <div class="wrap">
     <span class="eyebrow">Dúvidas</span>
@@ -703,6 +826,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <div class="barra-fixa so-captacao" id="barra-fixa"><a class="btn" href="#lista">Entrar na Operação Receita</a><small>Grátis · live 09/12, 20h</small></div>
+<div class="barra-fixa sv" id="barra-fixa-venda"><a class="btn" href="#oferta">Ver a oferta</a><small>12x de <span data-parcela="497" class="jd-only">R$ 51,40</span><span data-parcela="437" class="sem-jd-only">R$ 45,20</span> · 6 meses de acesso</small></div>
 
 <footer>
   <div class="wrap">
@@ -751,17 +875,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var LINK_LIVE = C.LIVE_VIDEO ? 'https://youtu.be/' + C.LIVE_VIDEO : 'https://www.youtube.com/@prof.viniciusferraz/live';
   document.querySelectorAll('a[data-live]').forEach(function(a){ a.setAttribute('href', LINK_LIVE); });
   /* Checkout com a etiqueta da página; o funil só aparece com FUNIL_URL preenchido. */
-  if (C.CHECKOUT_URL) el('venda-checkout').href = C.CHECKOUT_URL + (C.CHECKOUT_URL.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026';
+  function etiqueta(u, extra){ return u + (u.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026' + (extra || ''); }
+  function todos(sel, f){ document.querySelectorAll(sel).forEach(f); }
+  if (C.CHECKOUT_URL) todos('a[data-checkout="so"]', function(a){ a.href = etiqueta(C.CHECKOUT_URL); });
   if (C.FUNIL_URL) { el('venda-funil').href = C.FUNIL_URL; el('venda-funil').hidden = false; }
-  if (C.PARCELA_437) el('venda-parcela').textContent = C.PARCELA_437;
+  if (C.PARCELA_437) todos('[data-parcela="437"]', function(e){ e.textContent = C.PARCELA_437; });
   /* A oferta principal é a com a jD (R$ 497); OFERTA_JD = false derruba para só o Fluente em FGV (R$ 437). */
   if (C.OFERTA_JD) {
     document.documentElement.classList.add('com-jd');
-    if (C.CHECKOUT_URL_JD) el('venda-checkout-jd').href = C.CHECKOUT_URL_JD + (C.CHECKOUT_URL_JD.indexOf('?') < 0 ? '?' : '&') + 'src=lp-receita-federal&utm_campaign=receita_federal_2026&utm_content=oferta-jd';
-    if (C.PARCELA_497) el('venda-parcela-jd').textContent = C.PARCELA_497;
-  } else {
-    el('venda-jd').hidden = true;
-    el('venda-checkout').textContent = 'Quero o Fluente em FGV';
+    if (C.CHECKOUT_URL_JD) todos('a[data-checkout="jd"]', function(a){ a.href = etiqueta(C.CHECKOUT_URL_JD, '&utm_content=oferta-jd'); });
+    if (C.PARCELA_497) todos('[data-parcela="497"]', function(e){ e.textContent = C.PARCELA_497; });
   }
   var atual = null;
   function aplicarEstado(){
@@ -771,7 +894,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     if (e) raiz.setAttribute('data-estado', e); else raiz.removeAttribute('data-estado');
     var topo = el('topo-cta');
     if (e === 'ao-vivo') { topo.textContent = 'Assistir à live'; topo.href = LINK_LIVE; topo.target = '_blank'; topo.rel = 'noopener'; }
-    else if (e === 'venda') { topo.textContent = 'Quero o Fluente em FGV'; topo.href = '#st-venda'; topo.removeAttribute('target'); }
+    else if (e === 'venda') { topo.textContent = 'Ver a oferta'; topo.href = '#oferta'; topo.removeAttribute('target'); }
     else { topo.textContent = 'Quero o Raio-X FGV'; topo.href = '#lista'; topo.removeAttribute('target'); }
     if (e === 'ao-vivo' && C.LIVE_VIDEO && !el('st-player').firstChild) {
       var f = document.createElement('iframe');
