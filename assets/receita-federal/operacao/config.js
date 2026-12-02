@@ -31,7 +31,7 @@
    ═══════════════════════════════════════════════════════════════ */
 window.__OR = {
   GRUPO_URL: 'https://chat.whatsapp.com/BYLH1nkFs9lAy0FTIi39RI', /* "Operação Receita · Fluência Contábil", criado em 24/11/2026 */
-  RAIO_X_URL: '',
+  RAIO_X_URL: 'assets/receita-federal/operacao/raio-x-fgv.pdf', /* Raio-X FGV final, homologado em 01/12/2026 */
   LIVE_VIDEO: 'VcGGOprCSl4',
   VENDA_LIBERADA: false,
   CHECKOUT_URL: 'https://pay.kiwify.com.br/oDn2naU',
@@ -43,10 +43,11 @@ window.__OR = {
   VIDEO_CONVITE: 'https://player-vz-7867cfdb-be1.tv.pandavideo.com.br/embed/?v=f5e5360a-8037-417c-a9b1-180b54cceb62', /* 5:33, em pé, gravado em 27/11 */
   VIDEO_CAPA: 'assets/receita-federal/operacao/convite-capa.webp',
   NUMEROS: {
-    data: '24/11/2026',          /* data da contagem no banco de produção */
-    fgv_total: 1222,             /* questões da FGV publicadas */
-    questoes_mais_de: '6.300',   /* total publicado no banco (26/11: 6.326) */
-    cpc00: 114, cpc25: 111, cpc09: 98, cpc27: 96, cpc01: 86, cpc03: 74,
+    data: '01/12/2026',          /* data da contagem no banco de produção (o mesmo corte do Raio-X FGV) */
+    fgv_total: 1386,             /* questões da FGV publicadas e não anuladas */
+    questoes_mais_de: '6.800',   /* 01/12: 6.907 publicadas, 6.841 de banca real (66 exclusivas da Fluência) */
+    /* por assunto do catálogo (subassunto), a mesma régua do PDF do Raio-X; até 24/11 era a 1ª referência de cpcRef */
+    cpc00: 115, cpc25: 116, cpc09: 102, cpc27: 96, cpc01: 86, cpc03: 76,
     vagas_analista: 116, vagas_auditor: 30   /* Portaria MGI nº 5.505/2026 */
   },
   LIVE: '2026-12-09T20:00:00-03:00',
