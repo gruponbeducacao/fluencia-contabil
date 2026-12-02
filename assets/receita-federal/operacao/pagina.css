@@ -104,6 +104,7 @@ html.op #raio-x .raiox{grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:4
 .pg{position:relative;width:50%;aspect-ratio:210/297;padding:18px 18px;background:#fff;color:#1a1a1a;box-shadow:0 30px 60px #0b1f3a55;font-family:Montserrat,sans-serif}
 .pg-a{transform:rotateY(10deg);transform-origin:right center;border-radius:4px 0 0 4px}
 .pg-b{transform:rotateY(-10deg);transform-origin:left center;border-radius:0 4px 4px 0;overflow:hidden}
+.pg-real{padding:0;overflow:hidden}.pg-real img{display:block;width:100%;height:100%;object-fit:cover}
 .pg-top{display:flex;justify-content:space-between;padding-bottom:8px;border-bottom:2px solid #C8A84B;font-size:8.5px;font-weight:800;letter-spacing:.16em;color:#0B1F3A}
 .pg h4{margin-top:10px;font-size:13.5px;font-weight:900;line-height:1.15;color:#0B1F3A}
 .pg-sub{margin-top:6px;font-size:9px;line-height:1.4;color:#666}
@@ -275,7 +276,7 @@ html.op .num::before,html.op .fato::before{display:block;margin-bottom:14px;font
 html.op .num:nth-child(1)::before{content:"01 · Banco de questões"}
 html.op .num:nth-child(2)::before{content:"02 · Vagas autorizadas"}
 html.op .num:nth-child(3)::before{content:"03 · Normas mais cobradas"}
-html.op .num:nth-child(1)::after{content:"Fonte: banco da Fluência, 24/11/2026"}
+html.op .num:nth-child(1)::after{content:"Fonte: banco da Fluência, 01/12/2026"}
 html.op .num:nth-child(2)::after{content:"Fonte: Portaria MGI nº 5.505/2026"}
 html.op .num:nth-child(3)::after{content:"Questões da FGV por norma"}
 html.op .num::after,html.op .fato::after{margin-top:auto;padding-top:14px;border-top:1px solid #ffffff14;font:600 11.5px/1.3 Montserrat,sans-serif;color:#ffffff73}
