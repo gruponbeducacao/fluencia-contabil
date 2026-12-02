@@ -55,3 +55,17 @@ test('NUMEROS: a data do CSS e os números escritos no HTML batem com o config.j
     assert.equal(m[2].trim(), esperado, `receita-federal.html: data-n="${m[1]}" escrito ${m[2]} (sem JS) e ${esperado} no config.js`);
   }
 });
+
+/* /raio-x-fgv-baixar: a mesma página para quem JÁ ESTÁ no grupo (descrição e mensagens do grupo), sem o convite. */
+const baixar = ler('raio-x-fgv-baixar.html');
+
+test('raio-x-fgv-baixar: sem convite para o grupo, mesmo config.js e download medido à parte', () => {
+  assert.doesNotMatch(baixar, /chat\.whatsapp\.com|GRUPO_URL|grupo_vip_click|id="grupo"|Entrar no grupo/, 'nenhum convite para o grupo');
+  assert.equal(versao(baixar), versao(pagina), 'mesma versão do config.js da /raio-x-fgv');
+  assert.match(baixar, /event: 'raio_x_download', origem: 'raio_x_grupo'/);
+  assert.match(baixar, /<meta name="robots" content="noindex, nofollow">/);
+  assert.match(baixar, /<link rel="canonical" href="https:\/\/fluenciacontabil\.com\.br\/raio-x-fgv-baixar">/);
+  assert.doesNotMatch(baixar, /<form\b/i);
+  assert.doesNotMatch(baixar, /fbq\(/);
+  assert.match(baixar, /if \(RAIOX_OK\) \{[^}]*hidden = false[^}]*\}\s*else el\('breve'\)\.hidden = false;/);
+});
