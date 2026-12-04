@@ -1,24 +1,7 @@
 {
-  "geradoEm": "2026-11-30T07:29:08.184Z",
+  "geradoEm": "2026-12-04T07:25:16.121Z",
   "total": 35,
   "editais": [
-    {
-      "concursoSlug": "receita-federal-2026",
-      "orgao": "Receita Federal 2026 (prévia do edital)",
-      "cargo": "Analista-Tributário",
-      "banca": "FGV",
-      "esfera": "FEDERAL",
-      "uf": null,
-      "area": "FISCAL",
-      "dataProva": null,
-      "linkOficial": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comunicado-receita-federal-divulga-versoes-provisorias-dos-conteudos-programaticos-do-concurso-publico",
-      "disciplinas": [
-        {
-          "rotulo": "Contabilidade Geral",
-          "pct": 100
-        }
-      ]
-    },
     {
       "concursoSlug": "receita-federal-2026",
       "orgao": "Receita Federal 2026 (prévia do edital)",
@@ -33,6 +16,23 @@
         {
           "rotulo": "Contabilidade Geral e Avançada",
           "pct": 97
+        }
+      ]
+    },
+    {
+      "concursoSlug": "receita-federal-2026",
+      "orgao": "Receita Federal 2026 (prévia do edital)",
+      "cargo": "Analista-Tributário",
+      "banca": "FGV",
+      "esfera": "FEDERAL",
+      "uf": null,
+      "area": "FISCAL",
+      "dataProva": null,
+      "linkOficial": "https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/novembro/comunicado-receita-federal-divulga-versoes-provisorias-dos-conteudos-programaticos-do-concurso-publico",
+      "disciplinas": [
+        {
+          "rotulo": "Contabilidade Geral",
+          "pct": 100
         }
       ]
     },
@@ -191,23 +191,6 @@
     {
       "concursoSlug": "petrobras-transporte-s-a-transpetro",
       "orgao": "Petrobras Transporte S.A. – TRANSPETRO",
-      "cargo": "Profissional Transpetro de Nível Superior – Júnior — Ênfase 1: Administração",
-      "banca": "CESGRANRIO",
-      "esfera": "FEDERAL",
-      "uf": "RJ",
-      "area": "EMPRESAS_PUBLICAS",
-      "dataProva": "2026-11-29",
-      "linkOficial": "https://concursos.cesgranrio.org.br/portal/avaliacoes/22",
-      "disciplinas": [
-        {
-          "rotulo": "CONTABILIDADE",
-          "pct": 100
-        }
-      ]
-    },
-    {
-      "concursoSlug": "petrobras-transporte-s-a-transpetro",
-      "orgao": "Petrobras Transporte S.A. – TRANSPETRO",
       "cargo": "Profissional Transpetro de Nível Superior – Júnior — Ênfase 13: Contabilidade",
       "banca": "CESGRANRIO",
       "esfera": "FEDERAL",
@@ -222,6 +205,23 @@
         },
         {
           "rotulo": "LEGISLAÇÃO SOCIETÁRIA",
+          "pct": 100
+        }
+      ]
+    },
+    {
+      "concursoSlug": "petrobras-transporte-s-a-transpetro",
+      "orgao": "Petrobras Transporte S.A. – TRANSPETRO",
+      "cargo": "Profissional Transpetro de Nível Superior – Júnior — Ênfase 1: Administração",
+      "banca": "CESGRANRIO",
+      "esfera": "FEDERAL",
+      "uf": "RJ",
+      "area": "EMPRESAS_PUBLICAS",
+      "dataProva": "2026-11-29",
+      "linkOficial": "https://concursos.cesgranrio.org.br/portal/avaliacoes/22",
+      "disciplinas": [
+        {
+          "rotulo": "CONTABILIDADE",
           "pct": 100
         }
       ]
@@ -581,23 +581,6 @@
     {
       "concursoSlug": "secretaria-de-estado-da-fazenda-de-santa-catarina-sef-sc-diretoria-de-administra",
       "orgao": "Secretaria de Estado da Fazenda de Santa Catarina (SEF/SC) — Diretoria de Administração Tributária",
-      "cargo": "Auditor-Fiscal da Receita Estadual, Nível I — Tecnologia da Informação (C03)",
-      "banca": "FCC",
-      "esfera": "ESTADUAL",
-      "uf": "SC",
-      "area": "FISCAL",
-      "dataProva": "2018-11-18",
-      "linkOficial": "https://www.concursosfcc.com.br/concursos/sefsc118/index.html",
-      "disciplinas": [
-        {
-          "rotulo": "Contabilidade Geral",
-          "pct": 100
-        }
-      ]
-    },
-    {
-      "concursoSlug": "secretaria-de-estado-da-fazenda-de-santa-catarina-sef-sc-diretoria-de-administra",
-      "orgao": "Secretaria de Estado da Fazenda de Santa Catarina (SEF/SC) — Diretoria de Administração Tributária",
       "cargo": "Auditor-Fiscal da Receita Estadual, Nível I — Auditoria e Fiscalização (A01)",
       "banca": "FCC",
       "esfera": "ESTADUAL",
@@ -620,6 +603,23 @@
       "concursoSlug": "secretaria-de-estado-da-fazenda-de-santa-catarina-sef-sc-diretoria-de-administra",
       "orgao": "Secretaria de Estado da Fazenda de Santa Catarina (SEF/SC) — Diretoria de Administração Tributária",
       "cargo": "Auditor-Fiscal da Receita Estadual, Nível I — Gestão Tributária (B02)",
+      "banca": "FCC",
+      "esfera": "ESTADUAL",
+      "uf": "SC",
+      "area": "FISCAL",
+      "dataProva": "2018-11-18",
+      "linkOficial": "https://www.concursosfcc.com.br/concursos/sefsc118/index.html",
+      "disciplinas": [
+        {
+          "rotulo": "Contabilidade Geral",
+          "pct": 100
+        }
+      ]
+    },
+    {
+      "concursoSlug": "secretaria-de-estado-da-fazenda-de-santa-catarina-sef-sc-diretoria-de-administra",
+      "orgao": "Secretaria de Estado da Fazenda de Santa Catarina (SEF/SC) — Diretoria de Administração Tributária",
+      "cargo": "Auditor-Fiscal da Receita Estadual, Nível I — Tecnologia da Informação (C03)",
       "banca": "FCC",
       "esfera": "ESTADUAL",
       "uf": "SC",
