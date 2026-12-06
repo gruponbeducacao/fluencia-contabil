@@ -37,7 +37,7 @@ window.__OR = {
   CHECKOUT_URL: 'https://pay.kiwify.com.br/oDn2naU',
   PARCELA_437: 'R$ 45,20', TOTAL_12X_437: 'R$ 542,40',
   OFERTA_JD: true,
-  CHECKOUT_URL_JD: 'https://pay.kiwify.com.br/OQNM9IA', /* DESATIVADO na Kiwify até o aceite da coprodução (30/11) */
+  CHECKOUT_URL_JD: 'https://pay.kiwify.com.br/OQNM9IA', /* ativo na Kiwify desde 02/12/2026 (coprodução com a jD aceita) */
   PARCELA_497: 'R$ 51,40', TOTAL_12X_497: 'R$ 616,80',
   FUNIL_URL: '',
   VIDEO_CONVITE: 'https://player-vz-7867cfdb-be1.tv.pandavideo.com.br/embed/?v=f5e5360a-8037-417c-a9b1-180b54cceb62', /* 5:33, em pé, gravado em 27/11 */
