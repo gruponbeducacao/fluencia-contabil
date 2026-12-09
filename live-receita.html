@@ -24,10 +24,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   depois (gravação). ?estado=antes|youtube|ao-vivo|depois força o estado SEM redirecionar.
   Link do YouTube e do grupo vêm de assets/receita-federal/operacao/config.js (LIVE_VIDEO, GRUPO_URL,
   LIVE, FIM_LIVE): um lugar só, igual à /receita-federal.
-  ATÉ 19h: os botões abrem o formulário (nome, WhatsApp, e-mail) → Apps Script (mesmo endpoint e origem
-  da /receita-federal, aba Aulas ao Vivo, campo pagina=/live-receita) → lead_capturado no GTM (Meta Lead)
-  → grupo "Fluente em FGV Turbo". A PARTIR DE 19h: a página leva direto para a live no YouTube.
-  Cliques: dataLayer live_click {destino: formulario|youtube, lugar}.
+  ATÉ 19h: os botões levam DIRETO ao grupo "Fluente em FGV Turbo" (09/12 ~17h, pedido dele: 258 visitas
+  pagas e 1 cadastro com o formulário). O formulário continua no HTML, mas nenhum botão o abre.
+  A PARTIR DE 19h: a página leva direto para a live no YouTube.
+  Cliques: dataLayer live_click {destino: grupo|youtube, lugar}.
 -->
 
 <meta property="og:type" content="website">
@@ -414,7 +414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function aplicar(e){
     if (e === atual) return; atual = e;
     document.documentElement.className = e;
-    todos('a[data-destino="youtube"]', function(a){ a.href = e === 'antes' ? '#lf' : ytUrl; a.target = e === 'antes' ? '' : '_blank'; });
+    todos('a[data-destino="youtube"]', function(a){ a.href = e === 'antes' ? GRUPO : ytUrl; a.target = e === 'antes' ? '' : '_blank'; });
     if (e === 'antes') return;
     $('modal').hidden = true;
     todos('[data-nota]', function(x){ x.hidden = true; });
@@ -480,11 +480,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.addEventListener('click', function(ev){
     var a = ev.target.closest && ev.target.closest('a[data-destino]');
     if (!a) return;
-    push({event: 'live_click', destino: captando() ? 'formulario' : 'youtube', lugar: a.getAttribute('data-lugar'), estado: atual, origem: 'live_receita_0912'});
-    if (!captando()) return;
+    if (!captando()) { push({event: 'live_click', destino: 'youtube', lugar: a.getAttribute('data-lugar'), estado: atual, origem: 'live_receita_0912'}); return; }
+    /* Até 19h: direto para o grupo, sem formulário. O clique vai ao GTM antes de sair (máx. 0,7 s). */
     ev.preventDefault();
-    if (jaInscrito()) { location.href = GRUPO; return; }
-    abrir();
+    var foi = false, ir = function(){ if (foi) return; foi = true; location.href = GRUPO; };
+    push({event: 'live_click', destino: 'grupo', lugar: a.getAttribute('data-lugar'), estado: atual, origem: 'live_receita_0912', eventCallback: ir, eventTimeout: 600});
+    setTimeout(ir, 700);
   });
 
   function digitos(s){ return String(s || '').replace(/\D/g, ''); }
