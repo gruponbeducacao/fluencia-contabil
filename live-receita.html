@@ -12,22 +12,24 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B1F3A">
 <title>Live hoje, 20h · Receita Federal, banca FGV · Fluência Contábil + Jurisprudência Descomplicada</title>
-<meta name="description" content="A FGV vai aplicar a prova da Receita Federal. Hoje, 09/12, às 20h, ao vivo no YouTube, com o Prof. Vinícius Ferraz Neves e a Jurisprudência Descomplicada.">
+<meta name="description" content="Live gratuita hoje, 09/12, às 20h: como a FGV cobra Contabilidade na prova da Receita Federal. Fluência Contábil e Jurisprudência Descomplicada juntas, ao vivo no YouTube.">
 <link rel="canonical" href="https://fluenciacontabil.com.br/live-receita">
 
 <!--
   /live-receita: convite DIRETO para a live de lançamento de 09/12/2026 20h (Operação Receita),
   sem formulário. Destino do impulsionamento do Reel de 09/12. Pedido do Vinícius em 09/12.
+  Copy dos benefícios = a mesma já aprovada na /receita-federal ("O que você leva da live",
+  "O que vem no pacote", professor). Sem preço e sem cupom: a oferta é só na live.
   Estados por horário (Brasília): antes (contagem + lembrete), ao vivo 20h–23h (player),
   depois (gravação). ?estado=antes|ao-vivo|depois força o estado para conferir.
   Link do YouTube e do grupo vêm de assets/receita-federal/operacao/config.js (LIVE_VIDEO, GRUPO_URL,
   LIVE, FIM_LIVE): um lugar só, igual à /receita-federal.
-  Cliques: dataLayer live_click {destino: youtube|grupo|agenda} e o PageView do GTM.
+  Cliques: dataLayer live_click {destino: youtube|grupo|agenda, lugar} e o PageView do GTM.
 -->
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Live hoje, 20h · Receita Federal, banca FGV">
-<meta property="og:description" content="Fluência Contábil + Jurisprudência Descomplicada, ao vivo no YouTube.">
+<meta property="og:description" content="Fluência Contábil + Jurisprudência Descomplicada, ao vivo e gratuito no YouTube.">
 <meta property="og:url" content="https://fluenciacontabil.com.br/live-receita">
 <meta property="og:image" content="https://fluenciacontabil.com.br/assets/receita-federal/operacao/og-operacao-receita.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,49 +46,53 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <style>
   :root{
-    --marinho:#0B1F3A; --marinho-2:#13294B; --dourado:#C8A84B; --dourado-claro:#D9BC5C;
+    --marinho:#0B1F3A; --marinho-2:#13294B; --marinho-3:#07152A; --dourado:#C8A84B; --dourado-claro:#D9BC5C;
     --jd:#2FBF5B; --jd-escuro:#1E7A3E;
     --branco-2:#ffffffd6; --branco-3:#ffffff99; --linha:#c8a84b40;
     --cta:#C0392B; --cta-hover:#A93226;
   }
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--marinho);color:#fff;font:500 17px/1.6 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  html{scroll-behavior:smooth}
+  body{background:var(--marinho);color:#fff;font:500 17px/1.6 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:76px}
   img{display:block;max-width:100%;height:auto}
   a{color:inherit}
   [hidden]{display:none!important}
   :focus-visible{outline:3px solid var(--dourado);outline-offset:3px}
-
-  .topo{position:relative;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
-  .topo::before{content:"";position:absolute;inset:0 0 auto;height:62svh;z-index:-2;background:url(assets/prof-hero.webp) center 20%/cover no-repeat}
-  .topo::after{content:"";position:absolute;inset:0;z-index:-1;
-    background:linear-gradient(180deg,#0B1F3A99 0%,#0B1F3A00 14%,#0B1F3A00 26%,#0B1F3Add 40%,var(--marinho) 50%)}
   .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 22px}
+  .nw{white-space:nowrap}
+  .ouro{color:var(--dourado)}
+  .verde{color:var(--jd)}
 
-  .selo{display:flex;justify-content:center;padding-top:22px}
-  .selo img{width:168px;filter:drop-shadow(0 6px 18px #0006)}
-
-  .conteudo{margin-top:auto;padding:34svh 0 34px;text-align:center}
+  /* ── topo ── */
+  .topo{position:relative;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
+  .topo::before{content:"";position:absolute;inset:0 0 auto;height:60svh;z-index:-2;background:url(assets/prof-hero.webp) center 20%/cover no-repeat}
+  .topo::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,#0B1F3A99 0%,#0B1F3A00 14%,#0B1F3A00 24%,#0B1F3Add 38%,var(--marinho) 48%)}
+  .selo{display:flex;justify-content:center;padding-top:20px}
+  .selo img{width:190px;filter:drop-shadow(0 6px 18px #0006)}
+  .conteudo{margin-top:auto;padding:30svh 22px 30px;text-align:center}
   .tag{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:#ffffff14;border:1px solid var(--linha);
     font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-claro)}
   .tag i{width:9px;height:9px;border-radius:50%;background:var(--dourado)}
   .ao-vivo .tag i{background:#ff3b30;animation:pulsa 1.1s infinite}
   @keyframes pulsa{50%{opacity:.25}}
-
-  h1{margin-top:18px;font-size:clamp(30px,8.4vw,44px);line-height:1.1;font-weight:900;letter-spacing:-.5px}
+  h1{margin-top:16px;font-size:clamp(29px,8vw,46px);line-height:1.1;font-weight:900;letter-spacing:-.5px}
   h1 em{font-style:normal;color:var(--dourado)}
-  .sub{margin-top:16px;font-size:17px;line-height:1.55;color:var(--branco-2)}
+  .sub{margin-top:14px;font-size:17px;line-height:1.55;color:var(--branco-2)}
   .sub b{color:#fff}
-  .sub .jd{color:var(--jd);font-weight:800}
+  .sub .jdn{color:var(--jd);font-weight:800}
+  .juntos{display:inline-block;margin-top:16px;padding:7px 14px;border-radius:999px;background:#2fbf5b1a;border:1px solid #2fbf5b66;
+    font-size:13px;font-weight:800;color:#fff}
+  .juntos b{color:var(--jd)}
 
-  .contagem{display:flex;justify-content:center;gap:10px;margin-top:26px}
+  .contagem{display:flex;justify-content:center;gap:10px;margin-top:22px}
   .contagem div{min-width:78px;padding:12px 6px 10px;border-radius:12px;background:#ffffff0d;border:1px solid var(--linha)}
   .contagem b{display:block;font-size:36px;font-weight:900;line-height:1;color:var(--dourado);font-variant-numeric:tabular-nums}
   .contagem small{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--branco-3)}
-
-  .player{margin-top:24px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--linha)}
+  .player{margin-top:22px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--linha)}
   .player iframe{width:100%;height:100%;border:0;display:block}
 
-  .btns{display:grid;gap:12px;margin-top:26px}
+  .btns{display:grid;gap:12px;margin-top:24px}
   .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 20px;border-radius:12px;
     font:800 17px/1.2 Montserrat,sans-serif;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
   .btn:active{transform:scale(.98)}
@@ -96,30 +102,87 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .btn-grupo{background:transparent;color:#fff;border:2px solid var(--jd)}
   .btn-grupo:hover{background:#2fbf5b1f}
   .btn-agenda{min-height:auto;padding:6px;font-size:14px;font-weight:700;color:var(--branco-2);text-decoration:underline;text-underline-offset:3px}
-  .nota{margin-top:10px;font-size:13.5px;color:var(--branco-3)}
+  .nota{margin-top:8px;font-size:13.5px;color:var(--branco-3)}
 
-  .quem{padding:34px 0 46px;border-top:1px solid var(--linha);background:var(--marinho-2)}
-  .quem h2{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado);text-align:center}
-  .duo{display:grid;gap:14px;margin-top:18px}
-  .card{padding:18px 18px 16px;border-radius:14px;background:#ffffff08;border:1px solid var(--linha)}
-  .card.jd{border-color:#2fbf5b55}
-  .card b{display:block;font-size:17px;font-weight:800}
-  .card span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--branco-2)}
-  .card.jd b{color:var(--jd)}
-  .card.fc b{color:var(--dourado)}
-  .rodape{padding:22px 0 30px;text-align:center;font-size:12.5px;color:var(--branco-3)}
+  /* ── seções ── */
+  .sec{padding:54px 0;border-top:1px solid var(--linha)}
+  .sec.escura{background:var(--marinho-3)}
+  .sec.media{background:var(--marinho-2)}
+  .eyebrow{display:block;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado);text-align:center}
+  .sec h2{margin-top:10px;font-size:clamp(25px,6.6vw,36px);line-height:1.15;font-weight:900;text-align:center;letter-spacing:-.3px}
+  .sec h2 em{font-style:normal;color:var(--dourado)}
+  .sec .lead{margin-top:14px;font-size:16.5px;line-height:1.6;color:var(--branco-2);text-align:center}
+  .sec .lead b{color:#fff}
+
+  .lista{display:grid;gap:12px;margin-top:26px;list-style:none}
+  .lista li{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:16px;border-radius:14px;background:#ffffff08;border:1px solid var(--linha)}
+  .lista .n{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--dourado);color:var(--marinho);font-weight:900;font-size:17px}
+  .lista h3{font-size:16.5px;line-height:1.3;font-weight:800}
+  .lista p{margin-top:5px;font-size:14.5px;line-height:1.55;color:var(--branco-2)}
+  .lista li.jd{border-color:#2fbf5b80;background:#2fbf5b12}
+  .lista li.jd .n{background:var(--jd);color:#fff}
+  .lista li.jd h3{color:var(--jd)}
+  .provas{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .provas span{padding:4px 9px;border-radius:999px;border:1px solid var(--linha);font-size:12px;font-weight:700;color:var(--branco-2)}
+
+  /* parceria */
+  .parceria{background:radial-gradient(120% 80% at 50% 0%,#1E7A3E33 0%,transparent 60%),var(--marinho-3)}
+  .lockup{display:flex;justify-content:center;margin:4px auto 6px}
+  .lockup img{width:min(320px,80vw);border-radius:16px;background:#fff;padding:14px 18px;box-shadow:0 18px 44px #0008}
+  .duo{display:grid;gap:14px;margin-top:28px}
+  .card{padding:20px;border-radius:16px;background:#ffffff08;border:1px solid var(--linha)}
+  .card.jd{border-color:#2fbf5b80;background:#2fbf5b10}
+  .card small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .card.fc small{color:var(--dourado)} .card.jd small{color:var(--jd)}
+  .card b{display:block;margin-top:6px;font-size:19px;font-weight:900;line-height:1.25}
+  .card p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--branco-2)}
+  .card ul{margin-top:10px;list-style:none;display:grid;gap:6px}
+  .card li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.45;color:var(--branco-2)}
+  .card li::before{content:"✓";position:absolute;left:0;font-weight:900}
+  .card.fc li::before{color:var(--dourado)} .card.jd li::before{color:var(--jd)}
+  .mais{display:grid;place-items:center;font-size:34px;font-weight:900;color:var(--dourado);line-height:1}
+  .ao-vivo-thiago{margin-top:22px;padding:16px 18px;border-radius:14px;border:1px dashed #2fbf5b99;text-align:center;font-size:15.5px;line-height:1.5;color:var(--branco-2)}
+  .ao-vivo-thiago b{color:#fff}
+
+  /* professor */
+  .prof{display:grid;gap:18px;align-items:center;margin-top:24px}
+  .prof img{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:center 18%;margin:0 auto;border:3px solid var(--dourado)}
+  .aprov{display:grid;gap:8px;list-style:none}
+  .aprov li{padding:12px 14px;border-radius:12px;background:#ffffff08;border:1px solid var(--linha);font-size:14.5px;line-height:1.4;color:var(--branco-2)}
+  .aprov li b{display:block;font-size:15.5px;color:#fff}
+  .aprov li b::before{content:"✓ ";color:var(--dourado)}
+  .alunos{margin-top:14px;text-align:center;font-size:15px;color:var(--branco-2)}
+  .alunos b{color:var(--dourado)}
+
+  .fecho{text-align:center}
+  .fecho .contagem{margin-top:22px}
+  .rodape{padding:22px 0 30px;text-align:center;font-size:12.5px;color:var(--branco-3);background:var(--marinho-3)}
+
+  /* barra fixa no celular */
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:#07152Af2;border-top:1px solid var(--linha);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s}
+  .barra.on{transform:none}
+  .barra small{flex:1;font-size:12px;font-weight:700;line-height:1.3;color:var(--branco-2)}
+  .barra small b{display:block;font-size:15px;color:var(--dourado);font-variant-numeric:tabular-nums}
+  .barra .btn{min-height:48px;padding:10px 16px;font-size:15px;flex:none}
 
   @media (min-width:900px){
-    .topo::before{inset:0 0 0 auto;width:62%;height:auto;background-position:center 15%}
-    .topo::after{background:linear-gradient(90deg,var(--marinho) 0%,var(--marinho) 40%,#0B1F3Acc 52%,#0B1F3A33 72%,#0B1F3A55 100%)}
+    body{padding-bottom:0}
+    .barra{display:none}
+    .topo::before{inset:0 0 0 auto;width:60%;height:auto;background-position:center 15%}
+    .topo::after{background:linear-gradient(90deg,var(--marinho) 0%,var(--marinho) 42%,#0B1F3Acc 54%,#0B1F3A33 74%,#0B1F3A55 100%)}
     .selo{justify-content:flex-start;max-width:1120px;width:100%;margin:0 auto;padding:26px 22px 0}
-    .conteudo{max-width:1120px;padding:60px 22px 70px;text-align:left;margin:auto}
-    .conteudo>*{max-width:560px}
-    .contagem{justify-content:flex-start}
+    .conteudo{max-width:1120px;padding:50px 22px 70px;text-align:left;margin:auto}
+    .conteudo>*{max-width:580px}
+    .contagem.topo-c{justify-content:flex-start}
     .btn-agenda{justify-content:flex-start}
-    .duo{grid-template-columns:1fr 1fr}
-    .wrap.largo{max-width:820px}
+    .wrap.largo{max-width:960px}
+    .lista.dupla{grid-template-columns:1fr 1fr}
+    .duo{grid-template-columns:1fr auto 1fr;align-items:stretch}
+    .prof{grid-template-columns:180px 1fr}
+    .prof img{width:170px;height:170px}
   }
+  @media (max-width:899px){ .mais{margin:-4px 0} }
 </style>
 <script src="assets/receita-federal/operacao/config.js?v=20261201rx"></script>
 </head>
@@ -131,43 +194,144 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="selo"><img src="assets/receita-federal/operacao/jd-selo-o10.webp" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada"></div>
 
   <div class="wrap conteudo">
-    <span class="tag" id="tag"><i></i><span id="tag-txt">Hoje · 20h · ao vivo no YouTube</span></span>
+    <span class="tag"><i></i><span id="tag-txt">Hoje · 20h · ao vivo e gratuito</span></span>
 
-    <h1 id="titulo">A FGV vai aplicar a prova da <em>Receita Federal</em>. O que isso muda no seu estudo?</h1>
+    <h1 id="titulo">A FGV vai aplicar a prova da <em>Receita Federal</em>. Hoje, às 20h, você vê como ela cobra Contabilidade.</h1>
 
-    <p class="sub" id="sub">Live <b>hoje, às 20h</b>, com o Prof. <b>Vinícius Ferraz Neves</b> e participação da <span class="jd">Jurisprudência Descomplicada</span>. Para Auditor-Fiscal e Analista-Tributário.</p>
+    <p class="sub" id="sub">Live com o Prof. <b>Vinícius Ferraz Neves</b>, aprovado em <b>três concursos da FGV</b>, e a <span class="jdn">Jurisprudência Descomplicada</span>. Para Auditor-Fiscal e Analista-Tributário.</p>
 
-    <div class="contagem" id="contagem" aria-live="off">
-      <div><b id="c-h">--</b><small>horas</small></div>
-      <div><b id="c-m">--</b><small>min</small></div>
-      <div><b id="c-s">--</b><small>seg</small></div>
+    <span class="juntos" id="juntos">Contabilidade <span class="ouro">+</span> <b>jurisprudência</b>: juntas pela primeira vez</span>
+
+    <div class="contagem topo-c" id="contagem" aria-live="off">
+      <div><b data-c="h">--</b><small>horas</small></div>
+      <div><b data-c="m">--</b><small>min</small></div>
+      <div><b data-c="s">--</b><small>seg</small></div>
     </div>
 
     <div class="player" id="player" hidden></div>
 
     <div class="btns">
-      <a class="btn btn-yt" id="btn-yt" href="https://www.youtube.com/@fluenciacontabil/live" target="_blank" rel="noopener" data-destino="youtube">
+      <a class="btn btn-yt" href="#" target="_blank" rel="noopener" data-destino="youtube" data-lugar="topo">
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#C0392B" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
-        <span id="btn-yt-txt">Ativar o lembrete no YouTube</span>
+        <span data-txt-yt>Quero estar na live às 20h</span>
       </a>
-      <a class="btn btn-grupo" id="btn-grupo" href="#" target="_blank" rel="noopener" data-destino="grupo">Entrar no grupo da Operação Receita</a>
-      <a class="btn btn-agenda" id="btn-agenda" href="#" target="_blank" rel="noopener" data-destino="agenda">Salvar na minha agenda (20h)</a>
+      <a class="btn btn-grupo" href="#" target="_blank" rel="noopener" data-destino="grupo" data-lugar="topo">Receber o link no WhatsApp</a>
+      <a class="btn btn-agenda" href="#" target="_blank" rel="noopener" data-destino="agenda" data-lugar="topo">Salvar na minha agenda (hoje, 20h)</a>
     </div>
-    <p class="nota" id="nota">No grupo do WhatsApp: o link da live na hora e o Raio-X FGV grátis.</p>
+    <p class="nota" data-nota>No grupo do WhatsApp: o link da live na hora e o Raio-X FGV grátis.</p>
   </div>
 </header>
 
-<section class="quem">
+<section class="sec escura">
   <div class="wrap largo">
-    <h2>Quem está na live</h2>
+    <span class="eyebrow">Hoje, 20h · gratuito</span>
+    <h2>O que você leva da <em>live</em></h2>
+    <ol class="lista dupla">
+      <li><span class="n">1</span><div><h3>Como a FGV cobra Contabilidade na Área Fiscal</h3><p>O que caiu na prova de 2023, de Analista e de Auditor, e o padrão que a banca repete nas provas da área fiscal.</p></div></li>
+      <li><span class="n">2</span><div><h3>O que a FGV mais cobra, nos números e na leitura do professor</h3><p>Os assuntos com mais questões da FGV no banco da Fluência, a DFC entre eles, e o que a banca vem cobrando mais desde 2022.</p></div></li>
+      <li><span class="n">3</span><div><h3>As cobranças mais difíceis da FGV</h3><p>Goodwill e combinação de negócios (CPC 15), consolidação (CPC 36), tributos sobre o lucro (CPC 32), a exceção na transferência do imobilizado (CPC 28), a mudança de método de depreciação que é mudança de estimativa (CPC 23) e o ativo construído pela própria empresa na DVA.</p></div></li>
+      <li><span class="n">4</span><div><h3>Um plano de estudo de Contabilidade para a prova</h3><p>Para quem está começando do zero e para quem já estudou e precisa ajustar o foco para a FGV.</p></div></li>
+      <li class="jd"><span class="n">5</span><div><h3>A parceria com a Jurisprudência Descomplicada, ao vivo</h3><p>Thiago Telis, fundador da jD, entra na live para mostrar o que a parceria traz para quem vai fazer a prova da Receita.</p></div></li>
+      <li><span class="n">6</span><div><h3>A abertura do Fluente em FGV</h3><p>O curso de Contabilidade para a Receita Federal, apresentado ao vivo, com a condição da parceria. Quem está na live vê primeiro.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec parceria">
+  <div class="wrap largo">
+    <span class="eyebrow verde">A parceria</span>
+    <h2>A prova da Receita não cobra só <em>Contabilidade</em>.</h2>
+    <p class="lead">Direito Tributário, Constitucional e Administrativo também cobram o que o <b>STF</b> e o <b>STJ</b> decidem. Por isso a Fluência Contábil se juntou à <b class="verde">Jurisprudência Descomplicada</b>: a Contabilidade da FGV de um lado, a jurisprudência comentada do outro, no mesmo pacote.</p>
+
+    <div class="lockup" style="margin-top:26px"><img src="assets/receita-federal/operacao/jd-logo-r02.webp" width="640" height="411" alt="Fluência Contábil em parceria com Jurisprudência Descomplicada" loading="lazy"></div>
+
     <div class="duo">
-      <div class="card fc"><b>Prof. Vinícius Ferraz Neves</b><span>Fluência Contábil. Auditor-Fiscal e professor de Contabilidade para concursos.</span></div>
-      <div class="card jd"><b>Jurisprudência Descomplicada</b><span>Jurisprudência do STF e do STJ comentada para concursos.</span></div>
+      <div class="card fc">
+        <small>Fluência Contábil</small>
+        <b>Contabilidade Geral e Avançada no padrão FGV</b>
+        <ul>
+          <li>Aulas em vídeo e PDF, do patrimônio à consolidação</li>
+          <li>Provas da FGV corrigidas questão a questão</li>
+          <li>Listas só com questões da FGV, por assunto</li>
+        </ul>
+      </div>
+      <div class="mais" aria-hidden="true">+</div>
+      <div class="card jd">
+        <small>Jurisprudência Descomplicada</small>
+        <b>Jurisprudência do STF e do STJ comentada para concursos</b>
+        <ul>
+          <li>Tributário, Constitucional, Administrativo e Previdenciário</li>
+          <li>Buscador, cadernos e questões inéditas</li>
+          <li>Planos de estudo</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ao-vivo-thiago"><b>Thiago Telis</b>, fundador da Jurisprudência Descomplicada, está na live de hoje.</p>
+  </div>
+</section>
+
+<section class="sec media">
+  <div class="wrap largo">
+    <span class="eyebrow">Abre hoje, na live</span>
+    <h2>Tudo o que vem no <em>Fluente em FGV</em> + <span class="verde">jD</span></h2>
+    <ol class="lista dupla">
+      <li><span class="n">1</span><div><h3>39 aulas de Contabilidade Geral e Avançada</h3><p>Teoria em vídeo e PDF, do patrimônio à consolidação e ao hedge. A maior parte já está na plataforma; as cinco últimas saem às quartas, até 30/12/2026.</p></div></li>
+      <li><span class="n">2</span><div><h3>Correção de 8 provas da FGV</h3><p>Questão a questão, com a resolução do professor.</p>
+        <div class="provas"><span>Receita Federal 2023</span><span>SEF MG 2023</span><span>SEFAZ PR 2025</span><span>SEFAZ AM 2022</span><span>SEFAZ ES 2021</span><span>CVM 2024</span><span>SMF Cuiabá 2024</span><span>SEFAZ MT 2023</span></div></div></li>
+      <li><span class="n">3</span><div><h3>Listas só com questões da FGV</h3><p>Separadas por assunto, com resolução comentada.</p></div></li>
+      <li><span class="n">4</span><div><h3>Simulado e roteiro de estudo</h3><p>Simulado no formato da prova e um roteiro que diz o que fazer em cada etapa.</p></div></li>
+      <li><span class="n">5</span><div><h3>Meu Edital do Auditor-Fiscal</h3><p>Cada item das versões provisórias de 27/11/2026 ligado às aulas e às questões da plataforma.</p></div></li>
+      <li class="jd"><span class="n">6</span><div><h3>6 meses de acesso à Jurisprudência Descomplicada</h3><p>Só no pacote Fluente em FGV + jD.</p></div></li>
+    </ol>
+    <p class="lead" style="margin-top:20px">6 meses de acesso, contados da data da compra · garantia de 7 dias. Montado sobre as versões provisórias dos conteúdos programáticos de 27/11/2026, e ajustado se o edital vier diferente. <b>A condição da parceria é apresentada na live.</b></p>
+  </div>
+</section>
+
+<section class="sec escura">
+  <div class="wrap largo">
+    <span class="eyebrow">Quem conduz</span>
+    <h2>Prof. Vinícius <em>Ferraz Neves</em></h2>
+    <div class="prof">
+      <img src="assets/foto-vinicius.webp" width="1200" height="900" alt="Prof. Vinícius Ferraz Neves">
+      <div>
+        <p class="lead" style="text-align:left;margin-top:0">Auditor Fiscal do Município do Rio de Janeiro, aprovado em três concursos da FGV:</p>
+        <ul class="aprov" style="margin-top:12px">
+          <li><b>Fiscal de Rendas · Prefeitura do Rio</b>FGV, 2023</li>
+          <li><b>Analista Legislativo, Contabilidade · Senado Federal</b>FGV, edital de 2022</li>
+          <li><b>Auditor Fiscal da Receita Estadual · SEF/MG</b>FGV, edital de 2022</li>
+        </ul>
+      </div>
+    </div>
+    <p class="alunos">Mais de <b>3.000 alunos</b> ao longo de <b>40 turmas</b>.</p>
+  </div>
+</section>
+
+<section class="sec parceria fecho">
+  <div class="wrap">
+    <span class="eyebrow" data-fecho-eyebrow>Começa às 20h</span>
+    <h2 data-fecho-h2>Te vejo <em>hoje, às 20h</em>.</h2>
+    <p class="lead" data-fecho-lead>Clique, toque em <b>"Notifique-me"</b> no YouTube e ele te avisa na hora. É gratuito.</p>
+    <div class="contagem" data-contagem-fecho>
+      <div><b data-c="h">--</b><small>horas</small></div>
+      <div><b data-c="m">--</b><small>min</small></div>
+      <div><b data-c="s">--</b><small>seg</small></div>
+    </div>
+    <div class="btns">
+      <a class="btn btn-yt" href="#" target="_blank" rel="noopener" data-destino="youtube" data-lugar="fecho">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#C0392B" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        <span data-txt-yt>Quero estar na live às 20h</span>
+      </a>
+      <a class="btn btn-grupo" href="#" target="_blank" rel="noopener" data-destino="grupo" data-lugar="fecho">Receber o link no WhatsApp</a>
     </div>
   </div>
 </section>
 
 <footer class="rodape">Fluência Contábil · fluenciacontabil.com.br</footer>
+
+<div class="barra" id="barra">
+  <small><span data-barra-rot>A live começa em</span><b data-barra-tempo>--:--:--</b></small>
+  <a class="btn btn-yt" href="#" target="_blank" rel="noopener" data-destino="youtube" data-lugar="barra"><span data-txt-yt-curto>Ativar lembrete</span></a>
+</div>
 
 <script>
 (function(){
@@ -177,17 +341,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var VID  = C.LIVE_VIDEO || '';
   var ytUrl = VID ? 'https://www.youtube.com/watch?v=' + VID : 'https://www.youtube.com/@fluenciacontabil/live';
   var $ = function(id){ return document.getElementById(id); };
+  var todos = function(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
+  var txt = function(sel, t){ todos(sel, function(e){ e.textContent = t; }); };
 
-  $('btn-yt').href = ytUrl;
-  if (C.GRUPO_URL) { $('btn-grupo').href = C.GRUPO_URL; } else { $('btn-grupo').hidden = true; $('nota').hidden = true; }
+  todos('a[data-destino="youtube"]', function(a){ a.href = ytUrl; });
+  if (C.GRUPO_URL) todos('a[data-destino="grupo"]', function(a){ a.href = C.GRUPO_URL; });
+  else { todos('a[data-destino="grupo"], [data-nota]', function(e){ e.hidden = true; }); }
 
-  // Google Agenda (horário em UTC: 20h–23h de Brasília = 23h–02h UTC)
+  // Google Agenda (20h–23h de Brasília = 23h–02h UTC)
   var ag = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
     + '&text=' + encodeURIComponent('Live Receita Federal · banca FGV (Fluência Contábil + Jurisprudência Descomplicada)')
     + '&dates=20261209T230000Z/20261210T020000Z'
     + '&details=' + encodeURIComponent('Ao vivo no YouTube: ' + ytUrl)
     + '&location=' + encodeURIComponent(ytUrl);
-  $('btn-agenda').href = ag;
+  todos('a[data-destino="agenda"]', function(a){ a.href = ag; });
 
   var forcado = (location.search.match(/[?&]estado=([a-z-]+)/) || [])[1];
   function estado(now){
@@ -198,19 +365,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   function aplicar(e){
     if (e === atual) return; atual = e;
     document.documentElement.className = e;
+    if (e === 'antes') return;
+    todos('.contagem, a[data-destino="agenda"]', function(x){ x.hidden = true; });
     if (e === 'ao-vivo') {
       $('tag-txt').textContent = 'Estamos ao vivo agora';
-      $('titulo').innerHTML = 'Estamos <em>ao vivo</em>: Receita Federal, banca FGV.';
-      $('sub').innerHTML = 'Entre agora. Prof. <b>Vinícius Ferraz Neves</b> com a <span class="jd">Jurisprudência Descomplicada</span>.';
-      $('btn-yt-txt').textContent = 'Assistir agora no YouTube';
-      $('contagem').hidden = true; $('btn-agenda').hidden = true;
+      $('titulo').innerHTML = 'Estamos <em>ao vivo</em>: como a FGV cobra Contabilidade na Receita Federal.';
+      $('sub').innerHTML = 'Entre agora. Prof. <b>Vinícius Ferraz Neves</b> com a <span class="jdn">Jurisprudência Descomplicada</span>.';
+      txt('[data-txt-yt]', 'Entrar na live agora'); txt('[data-txt-yt-curto]', 'Entrar agora');
+      txt('[data-barra-rot]', 'Estamos'); txt('[data-barra-tempo]', 'AO VIVO');
+      txt('[data-fecho-eyebrow]', 'Ao vivo agora'); $('juntos').hidden = true;
+      todos('[data-fecho-h2]', function(x){ x.innerHTML = 'Estamos <em>ao vivo</em>. Entre agora.'; });
+      txt('[data-fecho-lead]', 'A live está acontecendo agora no YouTube. É gratuita.');
       if (VID) { $('player').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&mute=1" title="Live Receita Federal, banca FGV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; $('player').hidden = false; }
-    } else if (e === 'depois') {
+    } else {
       $('tag-txt').textContent = 'Live de 09/12 · gravação';
       $('titulo').innerHTML = 'A live da <em>Receita Federal</em> já aconteceu. Assista à gravação.';
-      $('sub').innerHTML = 'Prof. <b>Vinícius Ferraz Neves</b> com a <span class="jd">Jurisprudência Descomplicada</span>.';
-      $('btn-yt-txt').textContent = 'Assistir à gravação no YouTube';
-      $('contagem').hidden = true; $('btn-agenda').hidden = true; $('player').hidden = true;
+      $('sub').innerHTML = 'Prof. <b>Vinícius Ferraz Neves</b> com a <span class="jdn">Jurisprudência Descomplicada</span>.';
+      txt('[data-txt-yt]', 'Assistir à gravação'); txt('[data-txt-yt-curto]', 'Assistir');
+      txt('[data-barra-rot]', 'Live de 09/12'); txt('[data-barra-tempo]', 'GRAVAÇÃO');
+      txt('[data-fecho-eyebrow]', 'Gravação');
+      todos('[data-fecho-h2]', function(x){ x.innerHTML = 'Assista à <em>gravação</em>.'; });
+      txt('[data-fecho-lead]', 'A live de 09/12 está gravada no YouTube.');
+      $('player').hidden = true;
     }
   }
   function dois(n){ return (n < 10 ? '0' : '') + n; }
@@ -218,17 +394,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var now = Date.now(); aplicar(estado(now));
     if (atual === 'antes') {
       var d = Math.max(0, Math.floor((LIVE - now) / 1000));
-      $('c-h').textContent = dois(Math.floor(d / 3600));
-      $('c-m').textContent = dois(Math.floor(d % 3600 / 60));
-      $('c-s').textContent = dois(d % 60);
+      var h = dois(Math.floor(d / 3600)), m = dois(Math.floor(d % 3600 / 60)), s = dois(d % 60);
+      txt('[data-c="h"]', h); txt('[data-c="m"]', m); txt('[data-c="s"]', s);
+      txt('[data-barra-tempo]', h + ':' + m + ':' + s);
     }
   }
   tick(); setInterval(tick, 1000);
 
+  // barra fixa aparece depois que o botão do topo sai da tela
+  var barra = $('barra'), alvo = document.querySelector('.topo .btn-yt');
+  if ('IntersectionObserver' in window && alvo) {
+    new IntersectionObserver(function(es){ barra.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(alvo);
+  }
+
   document.addEventListener('click', function(ev){
     var a = ev.target.closest && ev.target.closest('a[data-destino]');
     if (!a) return;
-    (window.dataLayer = window.dataLayer || []).push({event: 'live_click', destino: a.getAttribute('data-destino'), estado: atual, origem: 'live_receita_0912'});
+    (window.dataLayer = window.dataLayer || []).push({event: 'live_click', destino: a.getAttribute('data-destino'), lugar: a.getAttribute('data-lugar'), estado: atual, origem: 'live_receita_0912'});
   });
 })();
 </script>
