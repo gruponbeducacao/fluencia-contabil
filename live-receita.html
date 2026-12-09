@@ -20,11 +20,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   sem formulário. Destino do impulsionamento do Reel de 09/12. Pedido do Vinícius em 09/12.
   Copy dos benefícios = a mesma já aprovada na /receita-federal ("O que você leva da live",
   "O que vem no pacote", professor). Sem preço e sem cupom: a oferta é só na live.
-  Estados por horário (Brasília): antes (contagem + lembrete), ao vivo 20h–23h (player),
-  depois (gravação). ?estado=antes|ao-vivo|depois força o estado para conferir.
+  Estados (Brasília): antes (até 19h, capta), youtube (19h–20h, redireciona), ao-vivo (20h–23h, redireciona),
+  depois (gravação). ?estado=antes|youtube|ao-vivo|depois força o estado SEM redirecionar.
   Link do YouTube e do grupo vêm de assets/receita-federal/operacao/config.js (LIVE_VIDEO, GRUPO_URL,
   LIVE, FIM_LIVE): um lugar só, igual à /receita-federal.
-  Cliques: dataLayer live_click {destino: youtube|grupo|agenda, lugar} e o PageView do GTM.
+  ATÉ 19h: os botões abrem o formulário (nome, WhatsApp, e-mail) → Apps Script (mesmo endpoint e origem
+  da /receita-federal, aba Aulas ao Vivo, campo pagina=/live-receita) → lead_capturado no GTM (Meta Lead)
+  → grupo "Fluente em FGV Turbo". A PARTIR DE 19h: a página leva direto para a live no YouTube.
+  Cliques: dataLayer live_click {destino: formulario|youtube, lugar}.
 -->
 
 <meta property="og:type" content="website">
@@ -166,6 +169,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .barra small b{display:block;font-size:15px;color:var(--dourado);font-variant-numeric:tabular-nums}
   .barra .btn{min-height:48px;padding:10px 16px;font-size:15px;flex:none}
 
+  /* formulário (até 19h) */
+  .modal{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:#000a;padding:0}
+  .modal .caixa{width:100%;max-width:480px;max-height:100svh;overflow:auto;padding:22px 22px calc(24px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--marinho-2);border:1px solid var(--linha);box-shadow:0 -20px 50px #0009}
+  .modal .fechar{float:right;width:36px;height:36px;border:0;border-radius:50%;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
+  .modal .selo-m{width:150px;margin:2px 0 12px}
+  .modal h3{font-size:22px;line-height:1.2;font-weight:900}
+  .modal h3 em{font-style:normal;color:var(--dourado)}
+  .modal .m-sub{margin-top:6px;font-size:14.5px;color:var(--branco-2)}
+  .modal form{display:grid;gap:12px;margin-top:16px}
+  .modal label{display:block;margin-bottom:5px;font-size:13px;font-weight:700;color:var(--branco-2)}
+  .modal input{width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:1.5px solid #ffffff33;background:#fff;color:#0B1F3A;font:600 17px Montserrat,sans-serif}
+  .modal input[aria-invalid="true"]{border-color:#ff6b5e;box-shadow:0 0 0 3px #ff6b5e44}
+  .modal button[type=submit]{width:100%;border:0;cursor:pointer;margin-top:4px}
+  .modal button[disabled]{opacity:.7;cursor:wait}
+  .modal .erro{padding:10px 12px;border-radius:10px;background:#c0392b33;color:#fff;font-size:14px}
+  .modal .priv{font-size:12px;line-height:1.45;color:var(--branco-3)}
+  .modal .priv a{color:var(--branco-2)}
+  .abrindo{margin-top:18px;font-size:15px;color:var(--branco-2)}
+  @media (min-width:900px){ .modal{place-items:center;padding:20px} .modal .caixa{border-radius:18px} }
+
   @media (min-width:900px){
     body{padding-bottom:0}
     .barra{display:none}
@@ -211,14 +234,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="player" id="player" hidden></div>
 
     <div class="btns">
-      <a class="btn btn-yt" href="#" target="_blank" rel="noopener" data-destino="youtube" data-lugar="topo">
+      <a class="btn btn-yt" href="#" rel="noopener" data-destino="youtube" data-lugar="topo">
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#C0392B" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
         <span data-txt-yt>Quero estar na live às 20h</span>
       </a>
-      <a class="btn btn-grupo" href="#" target="_blank" rel="noopener" data-destino="grupo" data-lugar="topo">Receber o link no WhatsApp</a>
-      <a class="btn btn-agenda" href="#" target="_blank" rel="noopener" data-destino="agenda" data-lugar="topo">Salvar na minha agenda (hoje, 20h)</a>
     </div>
-    <p class="nota" data-nota>No grupo do WhatsApp: o link da live na hora e o Raio-X FGV grátis.</p>
+    <p class="nota" data-nota>Gratuito. O link da live chega no grupo do WhatsApp.</p>
   </div>
 </header>
 
@@ -310,32 +331,60 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <span class="eyebrow" data-fecho-eyebrow>Começa às 20h</span>
     <h2 data-fecho-h2>Te vejo <em>hoje, às 20h</em>.</h2>
-    <p class="lead" data-fecho-lead>Clique, toque em <b>"Notifique-me"</b> no YouTube e ele te avisa na hora. É gratuito.</p>
+    <p class="lead" data-fecho-lead>Deixe seu WhatsApp e receba o link da live no grupo. É gratuito.</p>
     <div class="contagem" data-contagem-fecho>
       <div><b data-c="h">--</b><small>horas</small></div>
       <div><b data-c="m">--</b><small>min</small></div>
       <div><b data-c="s">--</b><small>seg</small></div>
     </div>
     <div class="btns">
-      <a class="btn btn-yt" href="#" target="_blank" rel="noopener" data-destino="youtube" data-lugar="fecho">
+      <a class="btn btn-yt" href="#" rel="noopener" data-destino="youtube" data-lugar="fecho">
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#C0392B" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
         <span data-txt-yt>Quero estar na live às 20h</span>
       </a>
-      <a class="btn btn-grupo" href="#" target="_blank" rel="noopener" data-destino="grupo" data-lugar="fecho">Receber o link no WhatsApp</a>
     </div>
   </div>
 </section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-titulo" hidden>
+  <div class="caixa">
+    <button class="fechar" type="button" id="m-fechar" aria-label="Fechar">×</button>
+    <img class="selo-m" src="assets/receita-federal/operacao/jd-selo-o10.webp" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada">
+    <h3 id="m-titulo">Para onde mandamos o <em>link da live</em>?</h3>
+    <p class="m-sub">Hoje, 20h, no YouTube. Você entra no grupo do WhatsApp e recebe o link na hora.</p>
+    <form id="lf" novalidate>
+      <div><label for="lf-nome">Seu nome</label><input id="lf-nome" name="nome" type="text" autocomplete="name" maxlength="80" required></div>
+      <div><label for="lf-tel">WhatsApp com DDD</label><input id="lf-tel" name="telefone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="(21) 99999-9999" required></div>
+      <div><label for="lf-email">Seu melhor e-mail</label><input id="lf-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com" required></div>
+      <button class="btn btn-yt" id="lf-enviar" type="submit">Quero o link da live</button>
+      <p class="erro" id="lf-erro" role="status" aria-live="polite" hidden></p>
+      <p class="priv">Ao entrar, você aceita receber os avisos da Operação Receita por e-mail e no WhatsApp. Sai quando quiser, num clique.
+        <a href="https://portal.fluenciacontabil.com.br/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
+    </form>
+  </div>
+</div>
 
 <footer class="rodape">Fluência Contábil · fluenciacontabil.com.br</footer>
 
 <div class="barra" id="barra">
   <small><span data-barra-rot>A live começa em</span><b data-barra-tempo>--:--:--</b></small>
-  <a class="btn btn-yt" href="#" target="_blank" rel="noopener" data-destino="youtube" data-lugar="barra"><span data-txt-yt-curto>Ativar lembrete</span></a>
+  <a class="btn btn-yt" href="#" rel="noopener" data-destino="youtube" data-lugar="barra"><span data-txt-yt-curto>Quero o link</span></a>
 </div>
 
 <script>
 (function(){
+  'use strict';
   var C = window.__OR || {};
+  /* ── Valores desta página ─────────────────────────────────────────────
+     GRUPO: grupo "Operação Receita · Fluente em FGV Turbo" (criado em 09/12 só para os leads desta página).
+     VIRADA: a partir das 19h de 09/12 a página para de captar e leva direto para a live no YouTube.
+     ENDPOINT/ORIGEM: os MESMOS da /receita-federal (linha da Config Aulas já existe → aba Aulas ao Vivo);
+     o campo `pagina` (= /live-receita) separa os leads desta página. */
+  var GRUPO    = 'https://chat.whatsapp.com/CROGP9MrSDA3NetmP6eXtm';
+  var VIRADA   = new Date('2026-12-09T19:00:00-03:00').getTime();
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbx8lWrX5F0IByv0JEJ0iBGPjtLto7f2VxDHIh0uT0gZtvoj8EDVx0NFiriou-Dt0cxh/exec';
+  var ORIGEM   = 'aula_operacao_receita_2026_whatsapp';
+  var CHAVE    = 'fc_live_receita_0912';
   var LIVE = new Date(C.LIVE || '2026-12-09T20:00:00-03:00').getTime();
   var FIM  = new Date(C.FIM_LIVE || '2026-12-09T23:00:00-03:00').getTime();
   var VID  = C.LIVE_VIDEO || '';
@@ -343,30 +392,42 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var $ = function(id){ return document.getElementById(id); };
   var todos = function(sel, fn){ Array.prototype.forEach.call(document.querySelectorAll(sel), fn); };
   var txt = function(sel, t){ todos(sel, function(e){ e.textContent = t; }); };
-
-  todos('a[data-destino="youtube"]', function(a){ a.href = ytUrl; });
-  if (C.GRUPO_URL) todos('a[data-destino="grupo"]', function(a){ a.href = C.GRUPO_URL; });
-  else { todos('a[data-destino="grupo"], [data-nota]', function(e){ e.hidden = true; }); }
-
-  // Google Agenda (20h–23h de Brasília = 23h–02h UTC)
-  var ag = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
-    + '&text=' + encodeURIComponent('Live Receita Federal · banca FGV (Fluência Contábil + Jurisprudência Descomplicada)')
-    + '&dates=20261209T230000Z/20261210T020000Z'
-    + '&details=' + encodeURIComponent('Ao vivo no YouTube: ' + ytUrl)
-    + '&location=' + encodeURIComponent(ytUrl);
-  todos('a[data-destino="agenda"]', function(a){ a.href = ag; });
+  var push = function(o){ (window.dataLayer = window.dataLayer || []).push(o); };
 
   var forcado = (location.search.match(/[?&]estado=([a-z-]+)/) || [])[1];
   function estado(now){
     if (forcado) return forcado;
-    return now < LIVE ? 'antes' : (now < FIM ? 'ao-vivo' : 'depois');
+    if (now < VIRADA) return 'antes';
+    if (now < LIVE) return 'youtube';
+    return now < FIM ? 'ao-vivo' : 'depois';
   }
-  var atual = null;
+  var captando = function(){ return atual === 'antes'; };
+
+  /* ── Estados ── */
+  var atual = null, redirecionou = false;
+  function irYoutube(){
+    if (redirecionou || forcado) return; redirecionou = true;
+    var foi = false, ir = function(){ if (foi) return; foi = true; location.href = ytUrl; };
+    push({event: 'live_redirect_youtube', origem: 'live_receita_0912', eventCallback: ir, eventTimeout: 1200});
+    setTimeout(ir, 1400);
+  }
   function aplicar(e){
     if (e === atual) return; atual = e;
     document.documentElement.className = e;
+    todos('a[data-destino="youtube"]', function(a){ a.href = e === 'antes' ? '#lf' : ytUrl; a.target = e === 'antes' ? '' : '_blank'; });
     if (e === 'antes') return;
-    todos('.contagem, a[data-destino="agenda"]', function(x){ x.hidden = true; });
+    $('modal').hidden = true;
+    todos('[data-nota]', function(x){ x.hidden = true; });
+    if (e === 'youtube') {
+      $('tag-txt').textContent = 'Hoje · 20h · a sala já está aberta';
+      txt('[data-txt-yt]', 'Ir para a live no YouTube'); txt('[data-txt-yt-curto]', 'Ir para a live');
+      txt('[data-fecho-lead]', 'A sala da live já está aberta no YouTube. Entre e ative o lembrete.');
+      var p = document.createElement('p'); p.className = 'abrindo'; p.textContent = 'Abrindo a live no YouTube…';
+      document.querySelector('.topo .btns').after(p);
+      irYoutube();
+      return;
+    }
+    todos('.contagem', function(x){ x.hidden = true; });
     if (e === 'ao-vivo') {
       $('tag-txt').textContent = 'Estamos ao vivo agora';
       $('titulo').innerHTML = 'Estamos <em>ao vivo</em>: como a FGV cobra Contabilidade na Receita Federal.';
@@ -376,7 +437,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       txt('[data-fecho-eyebrow]', 'Ao vivo agora'); $('juntos').hidden = true;
       todos('[data-fecho-h2]', function(x){ x.innerHTML = 'Estamos <em>ao vivo</em>. Entre agora.'; });
       txt('[data-fecho-lead]', 'A live está acontecendo agora no YouTube. É gratuita.');
-      if (VID) { $('player').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&mute=1" title="Live Receita Federal, banca FGV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; $('player').hidden = false; }
+      irYoutube();
     } else {
       $('tag-txt').textContent = 'Live de 09/12 · gravação';
       $('titulo').innerHTML = 'A live da <em>Receita Federal</em> já aconteceu. Assista à gravação.';
@@ -386,13 +447,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       txt('[data-fecho-eyebrow]', 'Gravação');
       todos('[data-fecho-h2]', function(x){ x.innerHTML = 'Assista à <em>gravação</em>.'; });
       txt('[data-fecho-lead]', 'A live de 09/12 está gravada no YouTube.');
-      $('player').hidden = true;
     }
   }
   function dois(n){ return (n < 10 ? '0' : '') + n; }
   function tick(){
     var now = Date.now(); aplicar(estado(now));
-    if (atual === 'antes') {
+    if (atual === 'antes' || atual === 'youtube') {
       var d = Math.max(0, Math.floor((LIVE - now) / 1000));
       var h = dois(Math.floor(d / 3600)), m = dois(Math.floor(d % 3600 / 60)), s = dois(d % 60);
       txt('[data-c="h"]', h); txt('[data-c="m"]', m); txt('[data-c="s"]', s);
@@ -401,18 +461,111 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   tick(); setInterval(tick, 1000);
 
-  // barra fixa aparece depois que o botão do topo sai da tela
+  /* barra fixa aparece depois que o botão do topo sai da tela */
   var barra = $('barra'), alvo = document.querySelector('.topo .btn-yt');
   if ('IntersectionObserver' in window && alvo) {
     new IntersectionObserver(function(es){ barra.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(alvo);
   }
 
+  /* ── Formulário (até 19h) ── */
+  var modal = $('modal'), form = $('lf'), nome = $('lf-nome'), tel = $('lf-tel'), email = $('lf-email'),
+      enviar = $('lf-enviar'), erro = $('lf-erro'), ROTULO = enviar.textContent, ocupado = false;
+  var jaInscrito = function(){ try { return localStorage.getItem(CHAVE) === '1'; } catch(e){ return false; } };
+  function abrir(){ modal.hidden = false; setTimeout(function(){ nome.focus(); }, 50); }
+  function fechar(){ modal.hidden = true; }
+  $('m-fechar').addEventListener('click', fechar);
+  modal.addEventListener('click', function(ev){ if (ev.target === modal) fechar(); });
+  document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') fechar(); });
+
   document.addEventListener('click', function(ev){
     var a = ev.target.closest && ev.target.closest('a[data-destino]');
     if (!a) return;
-    (window.dataLayer = window.dataLayer || []).push({event: 'live_click', destino: a.getAttribute('data-destino'), lugar: a.getAttribute('data-lugar'), estado: atual, origem: 'live_receita_0912'});
+    push({event: 'live_click', destino: captando() ? 'formulario' : 'youtube', lugar: a.getAttribute('data-lugar'), estado: atual, origem: 'live_receita_0912'});
+    if (!captando()) return;
+    ev.preventDefault();
+    if (jaInscrito()) { location.href = GRUPO; return; }
+    abrir();
+  });
+
+  function digitos(s){ return String(s || '').replace(/\D/g, ''); }
+  function telefoneLimpo(s){ var d = digitos(s); if (d.length > 11 && d.indexOf('55') === 0) d = d.slice(2); return d; }
+  function mascara(d){
+    d = d.slice(0, 11);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0,2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
+    return '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+  }
+  tel.addEventListener('input', function(){ tel.value = mascara(telefoneLimpo(tel.value)); });
+  function emailOk(s){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(s || '').trim()); }
+  function telefoneOk(d){ return /^[1-9]{2}9?\d{8}$/.test(d); }
+  function marcar(c, v){ c.setAttribute('aria-invalid', v ? 'false' : 'true'); return v; }
+  function falhar(msg, campo){
+    erro.textContent = msg; erro.hidden = false;
+    enviar.disabled = false; enviar.textContent = ROTULO;
+    [nome, tel, email].forEach(function(c){ c.readOnly = false; });
+    (campo || enviar).focus();
+  }
+  function confirmado(){
+    try { localStorage.setItem(CHAVE, '1'); } catch(e){}
+    enviar.textContent = 'Pronto! Abrindo o grupo…';
+    /* Lead sai pelo GTM (gatilho `lead_capturado` → Meta Lead); depois vai para o grupo. Sem GTM, 1,6 s. */
+    var foi = false, ir = function(){ if (foi) return; foi = true; location.href = GRUPO; };
+    try {
+      if (window.dataLayer && window.google_tag_manager) push({event:'lead_capturado', origem:'operacao_receita_2026', pagina:'live-receita', eventCallback: ir, eventTimeout: 1500});
+      else push({event:'lead_capturado', origem:'operacao_receita_2026', pagina:'live-receita'});
+    } catch(e){}
+    setTimeout(ir, 1600);
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (ocupado) return;
+    erro.hidden = true;
+    nome.value = nome.value.trim(); email.value = email.value.trim();
+    var fone = telefoneLimpo(tel.value);
+    if (!marcar(nome, nome.value.length >= 2)) return falhar('Escreva seu nome.', nome);
+    if (!marcar(tel, telefoneOk(fone))) return falhar('Confira o WhatsApp: DDD e número, como (21) 99999-9999.', tel);
+    if (!marcar(email, emailOk(email.value))) return falhar('Confira o e-mail: parece que falta algo.', email);
+    ocupado = true; enviar.disabled = true; enviar.textContent = 'Confirmando…';
+    [nome, tel, email].forEach(function(c){ c.readOnly = true; });
+
+    var corpo = new URLSearchParams({
+      email: email.value.toLowerCase(),
+      nome: nome.value,
+      telefone_digits: fone,
+      origem: ORIGEM,
+      campanha: 'Operação Receita 2026',
+      pagina: location.origin + location.pathname,
+      referrer: document.referrer || '',
+      dispositivo: window.matchMedia('(max-width: 760px)').matches ? 'Mobile' : 'Desktop',
+      consentimento: 'avisos_operacao_receita_email_e_whatsapp_por_aviso'
+    });
+    var veio = new URLSearchParams(location.search);
+    var salva = window.FC_ORIGEM && window.FC_ORIGEM.instalada && window.FC_ORIGEM.origem;
+    var usarSalva = salva && typeof salva === 'object' && !Array.isArray(salva);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','src'].forEach(function(k){
+      var v = usarSalva ? salva[k] : veio.get(k);
+      if (typeof v === 'string' && v && v.length <= 180) corpo.set(k, v);
+    });
+    try { if (window.FC_ORIGEM && window.FC_ORIGEM.anexarCamposDoLead) window.FC_ORIGEM.anexarCamposDoLead(corpo); } catch (e) {}
+    if (corpo.get('src')) corpo.set('ref', corpo.get('src'));
+
+    var aborta = new AbortController();
+    var limite = setTimeout(function(){ aborta.abort(); }, 20000);
+    fetch(ENDPOINT, { method:'POST', body:corpo, mode:'cors', credentials:'omit', redirect:'follow', signal:aborta.signal })
+      .then(function(r){ if (!r.ok || r.type === 'opaque') throw new Error('sem confirmacao'); return r.json(); })
+      .then(function(res){ if (res.ok !== true) throw new Error('recusado'); confirmado(); })
+      .catch(function(e){
+        ocupado = false;
+        falhar(e && e.name === 'AbortError'
+          ? 'A confirmação demorou mais que o esperado. Tente de novo.'
+          : 'Não consegui confirmar agora. Confira a conexão e tente de novo.');
+      })
+      .finally(function(){ clearTimeout(limite); });
   });
 })();
 </script>
+<script src="assets/origem.js?v=20261124" defer></script>
 </body>
 </html>
