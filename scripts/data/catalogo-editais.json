@@ -1,5 +1,5 @@
 {
-  "geradoEm": "2026-12-07T07:27:34.259Z",
+  "geradoEm": "2026-12-09T07:28:27.897Z",
   "total": 35,
   "editais": [
     {
@@ -492,7 +492,7 @@
     {
       "concursoSlug": "governo-do-estado-da-bahia-secretaria-da-administracao-do-estado-da-bahia-saeb-s",
       "orgao": "Governo do Estado da Bahia — Secretaria da Administração do Estado da Bahia (SAEB) / Secretaria da Fazenda do Estado da Bahia (SEFAZ)",
-      "cargo": "Auditor Fiscal — Tecnologia da Informação (B02)",
+      "cargo": "Auditor Fiscal — Administração Tributária (C03)",
       "banca": "FCC",
       "esfera": "ESTADUAL",
       "uf": "BA",
@@ -526,7 +526,7 @@
     {
       "concursoSlug": "governo-do-estado-da-bahia-secretaria-da-administracao-do-estado-da-bahia-saeb-s",
       "orgao": "Governo do Estado da Bahia — Secretaria da Administração do Estado da Bahia (SAEB) / Secretaria da Fazenda do Estado da Bahia (SEFAZ)",
-      "cargo": "Auditor Fiscal — Administração Tributária (C03)",
+      "cargo": "Auditor Fiscal — Tecnologia da Informação (B02)",
       "banca": "FCC",
       "esfera": "ESTADUAL",
       "uf": "BA",
@@ -595,7 +595,7 @@
         },
         {
           "rotulo": "Contabilidade Avançada",
-          "pct": 95
+          "pct": 100
         }
       ]
     },
