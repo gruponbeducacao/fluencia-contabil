@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MGQFHR5J');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1F3A">
+<title>Live hoje, 20h · Receita Federal, banca FGV · Fluência Contábil + Jurisprudência Descomplicada</title>
+<meta name="description" content="A FGV vai aplicar a prova da Receita Federal. Hoje, 09/12, às 20h, ao vivo no YouTube, com o Prof. Vinícius Ferraz Neves e a Jurisprudência Descomplicada.">
+<link rel="canonical" href="https://fluenciacontabil.com.br/live-receita">
+
+<!--
+  /live-receita: convite DIRETO para a live de lançamento de 09/12/2026 20h (Operação Receita),
+  sem formulário. Destino do impulsionamento do Reel de 09/12. Pedido do Vinícius em 09/12.
+  Estados por horário (Brasília): antes (contagem + lembrete), ao vivo 20h–23h (player),
+  depois (gravação). ?estado=antes|ao-vivo|depois força o estado para conferir.
+  Link do YouTube e do grupo vêm de assets/receita-federal/operacao/config.js (LIVE_VIDEO, GRUPO_URL,
+  LIVE, FIM_LIVE): um lugar só, igual à /receita-federal.
+  Cliques: dataLayer live_click {destino: youtube|grupo|agenda} e o PageView do GTM.
+-->
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Live hoje, 20h · Receita Federal, banca FGV">
+<meta property="og:description" content="Fluência Contábil + Jurisprudência Descomplicada, ao vivo no YouTube.">
+<meta property="og:url" content="https://fluenciacontabil.com.br/live-receita">
+<meta property="og:image" content="https://fluenciacontabil.com.br/assets/receita-federal/operacao/og-operacao-receita.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo-fc-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/prof-hero.webp" type="image/webp">
+
+<style>
+  :root{
+    --marinho:#0B1F3A; --marinho-2:#13294B; --dourado:#C8A84B; --dourado-claro:#D9BC5C;
+    --jd:#2FBF5B; --jd-escuro:#1E7A3E;
+    --branco-2:#ffffffd6; --branco-3:#ffffff99; --linha:#c8a84b40;
+    --cta:#C0392B; --cta-hover:#A93226;
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--marinho);color:#fff;font:500 17px/1.6 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  [hidden]{display:none!important}
+  :focus-visible{outline:3px solid var(--dourado);outline-offset:3px}
+
+  .topo{position:relative;min-height:100svh;display:flex;flex-direction:column;isolation:isolate}
+  .topo::before{content:"";position:absolute;inset:0 0 auto;height:62svh;z-index:-2;background:url(assets/prof-hero.webp) center 20%/cover no-repeat}
+  .topo::after{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(180deg,#0B1F3A99 0%,#0B1F3A00 14%,#0B1F3A00 26%,#0B1F3Add 40%,var(--marinho) 50%)}
+  .wrap{width:100%;max-width:560px;margin:0 auto;padding:0 22px}
+
+  .selo{display:flex;justify-content:center;padding-top:22px}
+  .selo img{width:168px;filter:drop-shadow(0 6px 18px #0006)}
+
+  .conteudo{margin-top:auto;padding:34svh 0 34px;text-align:center}
+  .tag{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:#ffffff14;border:1px solid var(--linha);
+    font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--dourado-claro)}
+  .tag i{width:9px;height:9px;border-radius:50%;background:var(--dourado)}
+  .ao-vivo .tag i{background:#ff3b30;animation:pulsa 1.1s infinite}
+  @keyframes pulsa{50%{opacity:.25}}
+
+  h1{margin-top:18px;font-size:clamp(30px,8.4vw,44px);line-height:1.1;font-weight:900;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--dourado)}
+  .sub{margin-top:16px;font-size:17px;line-height:1.55;color:var(--branco-2)}
+  .sub b{color:#fff}
+  .sub .jd{color:var(--jd);font-weight:800}
+
+  .contagem{display:flex;justify-content:center;gap:10px;margin-top:26px}
+  .contagem div{min-width:78px;padding:12px 6px 10px;border-radius:12px;background:#ffffff0d;border:1px solid var(--linha)}
+  .contagem b{display:block;font-size:36px;font-weight:900;line-height:1;color:var(--dourado);font-variant-numeric:tabular-nums}
+  .contagem small{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--branco-3)}
+
+  .player{margin-top:24px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--linha)}
+  .player iframe{width:100%;height:100%;border:0;display:block}
+
+  .btns{display:grid;gap:12px;margin-top:26px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:14px 20px;border-radius:12px;
+    font:800 17px/1.2 Montserrat,sans-serif;text-decoration:none;text-align:center;transition:transform .15s,background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn-yt{background:var(--cta);color:#fff;box-shadow:0 10px 28px #c0392b55}
+  .btn-yt:hover{background:var(--cta-hover)}
+  .btn-yt svg{flex:none}
+  .btn-grupo{background:transparent;color:#fff;border:2px solid var(--jd)}
+  .btn-grupo:hover{background:#2fbf5b1f}
+  .btn-agenda{min-height:auto;padding:6px;font-size:14px;font-weight:700;color:var(--branco-2);text-decoration:underline;text-underline-offset:3px}
+  .nota{margin-top:10px;font-size:13.5px;color:var(--branco-3)}
+
+  .quem{padding:34px 0 46px;border-top:1px solid var(--linha);background:var(--marinho-2)}
+  .quem h2{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dourado);text-align:center}
+  .duo{display:grid;gap:14px;margin-top:18px}
+  .card{padding:18px 18px 16px;border-radius:14px;background:#ffffff08;border:1px solid var(--linha)}
+  .card.jd{border-color:#2fbf5b55}
+  .card b{display:block;font-size:17px;font-weight:800}
+  .card span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--branco-2)}
+  .card.jd b{color:var(--jd)}
+  .card.fc b{color:var(--dourado)}
+  .rodape{padding:22px 0 30px;text-align:center;font-size:12.5px;color:var(--branco-3)}
+
+  @media (min-width:900px){
+    .topo::before{inset:0 0 0 auto;width:62%;height:auto;background-position:center 15%}
+    .topo::after{background:linear-gradient(90deg,var(--marinho) 0%,var(--marinho) 40%,#0B1F3Acc 52%,#0B1F3A33 72%,#0B1F3A55 100%)}
+    .selo{justify-content:flex-start;max-width:1120px;width:100%;margin:0 auto;padding:26px 22px 0}
+    .conteudo{max-width:1120px;padding:60px 22px 70px;text-align:left;margin:auto}
+    .conteudo>*{max-width:560px}
+    .contagem{justify-content:flex-start}
+    .btn-agenda{justify-content:flex-start}
+    .duo{grid-template-columns:1fr 1fr}
+    .wrap.largo{max-width:820px}
+  }
+</style>
+<script src="assets/receita-federal/operacao/config.js?v=20261201rx"></script>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MGQFHR5J"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<header class="topo" id="topo">
+  <div class="selo"><img src="assets/receita-federal/operacao/jd-selo-o10.webp" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada"></div>
+
+  <div class="wrap conteudo">
+    <span class="tag" id="tag"><i></i><span id="tag-txt">Hoje · 20h · ao vivo no YouTube</span></span>
+
+    <h1 id="titulo">A FGV vai aplicar a prova da <em>Receita Federal</em>. O que isso muda no seu estudo?</h1>
+
+    <p class="sub" id="sub">Live <b>hoje, às 20h</b>, com o Prof. <b>Vinícius Ferraz Neves</b> e participação da <span class="jd">Jurisprudência Descomplicada</span>. Para Auditor-Fiscal e Analista-Tributário.</p>
+
+    <div class="contagem" id="contagem" aria-live="off">
+      <div><b id="c-h">--</b><small>horas</small></div>
+      <div><b id="c-m">--</b><small>min</small></div>
+      <div><b id="c-s">--</b><small>seg</small></div>
+    </div>
+
+    <div class="player" id="player" hidden></div>
+
+    <div class="btns">
+      <a class="btn btn-yt" id="btn-yt" href="https://www.youtube.com/@fluenciacontabil/live" target="_blank" rel="noopener" data-destino="youtube">
+        <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z"/><path fill="#C0392B" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>
+        <span id="btn-yt-txt">Ativar o lembrete no YouTube</span>
+      </a>
+      <a class="btn btn-grupo" id="btn-grupo" href="#" target="_blank" rel="noopener" data-destino="grupo">Entrar no grupo da Operação Receita</a>
+      <a class="btn btn-agenda" id="btn-agenda" href="#" target="_blank" rel="noopener" data-destino="agenda">Salvar na minha agenda (20h)</a>
+    </div>
+    <p class="nota" id="nota">No grupo do WhatsApp: o link da live na hora e o Raio-X FGV grátis.</p>
+  </div>
+</header>
+
+<section class="quem">
+  <div class="wrap largo">
+    <h2>Quem está na live</h2>
+    <div class="duo">
+      <div class="card fc"><b>Prof. Vinícius Ferraz Neves</b><span>Fluência Contábil. Auditor-Fiscal e professor de Contabilidade para concursos.</span></div>
+      <div class="card jd"><b>Jurisprudência Descomplicada</b><span>Jurisprudência do STF e do STJ comentada para concursos.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="rodape">Fluência Contábil · fluenciacontabil.com.br</footer>
+
+<script>
+(function(){
+  var C = window.__OR || {};
+  var LIVE = new Date(C.LIVE || '2026-12-09T20:00:00-03:00').getTime();
+  var FIM  = new Date(C.FIM_LIVE || '2026-12-09T23:00:00-03:00').getTime();
+  var VID  = C.LIVE_VIDEO || '';
+  var ytUrl = VID ? 'https://www.youtube.com/watch?v=' + VID : 'https://www.youtube.com/@fluenciacontabil/live';
+  var $ = function(id){ return document.getElementById(id); };
+
+  $('btn-yt').href = ytUrl;
+  if (C.GRUPO_URL) { $('btn-grupo').href = C.GRUPO_URL; } else { $('btn-grupo').hidden = true; $('nota').hidden = true; }
+
+  // Google Agenda (horário em UTC: 20h–23h de Brasília = 23h–02h UTC)
+  var ag = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Live Receita Federal · banca FGV (Fluência Contábil + Jurisprudência Descomplicada)')
+    + '&dates=20261209T230000Z/20261210T020000Z'
+    + '&details=' + encodeURIComponent('Ao vivo no YouTube: ' + ytUrl)
+    + '&location=' + encodeURIComponent(ytUrl);
+  $('btn-agenda').href = ag;
+
+  var forcado = (location.search.match(/[?&]estado=([a-z-]+)/) || [])[1];
+  function estado(now){
+    if (forcado) return forcado;
+    return now < LIVE ? 'antes' : (now < FIM ? 'ao-vivo' : 'depois');
+  }
+  var atual = null;
+  function aplicar(e){
+    if (e === atual) return; atual = e;
+    document.documentElement.className = e;
+    if (e === 'ao-vivo') {
+      $('tag-txt').textContent = 'Estamos ao vivo agora';
+      $('titulo').innerHTML = 'Estamos <em>ao vivo</em>: Receita Federal, banca FGV.';
+      $('sub').innerHTML = 'Entre agora. Prof. <b>Vinícius Ferraz Neves</b> com a <span class="jd">Jurisprudência Descomplicada</span>.';
+      $('btn-yt-txt').textContent = 'Assistir agora no YouTube';
+      $('contagem').hidden = true; $('btn-agenda').hidden = true;
+      if (VID) { $('player').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + VID + '?autoplay=1&mute=1" title="Live Receita Federal, banca FGV" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'; $('player').hidden = false; }
+    } else if (e === 'depois') {
+      $('tag-txt').textContent = 'Live de 09/12 · gravação';
+      $('titulo').innerHTML = 'A live da <em>Receita Federal</em> já aconteceu. Assista à gravação.';
+      $('sub').innerHTML = 'Prof. <b>Vinícius Ferraz Neves</b> com a <span class="jd">Jurisprudência Descomplicada</span>.';
+      $('btn-yt-txt').textContent = 'Assistir à gravação no YouTube';
+      $('contagem').hidden = true; $('btn-agenda').hidden = true; $('player').hidden = true;
+    }
+  }
+  function dois(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var now = Date.now(); aplicar(estado(now));
+    if (atual === 'antes') {
+      var d = Math.max(0, Math.floor((LIVE - now) / 1000));
+      $('c-h').textContent = dois(Math.floor(d / 3600));
+      $('c-m').textContent = dois(Math.floor(d % 3600 / 60));
+      $('c-s').textContent = dois(d % 60);
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  document.addEventListener('click', function(ev){
+    var a = ev.target.closest && ev.target.closest('a[data-destino]');
+    if (!a) return;
+    (window.dataLayer = window.dataLayer || []).push({event: 'live_click', destino: a.getAttribute('data-destino'), estado: atual, origem: 'live_receita_0912'});
+  });
+})();
+</script>
+</body>
+</html>
