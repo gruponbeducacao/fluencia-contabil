@@ -40,7 +40,7 @@ function handleDicionario(p) {
 }
 
 function handleBolsao(p) {
-  // Aba pós-MailerLite: sem colunas ML Sync (SES/Seq/CRM são adicionadas pelo setupBolsao do ses_mailer.gs)
+  // Aba da era SES: sem as colunas legadas ML Sync (SES/Seq/CRM são adicionadas pelo setupBolsao do ses_mailer.gs)
   appendLeadByHeader_(SHEETS.BOLSAO, BOLSAO_HEADERS, [
     new Date(), String(p.nome || '').trim(), p.email,
     normalizePhone(p.telefone_digits || p.telefone || p.whatsapp || ''),
