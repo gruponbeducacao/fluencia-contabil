@@ -8,7 +8,7 @@ Cada live recebe 2 emails:
   - VESPERA (disparo 18h da véspera): "Amanhã 20h: Live N · tema"
   - AOVIVO  (disparo 19h55 do dia):   "🔴 Live N começando agora"
 
-Trigger no MailerLite: lead entrou no group da live correspondente.
+Disparo: lead inscrito na live correspondente.
 
 Output:
   email-templates/sequencia-e/

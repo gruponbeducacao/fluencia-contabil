@@ -12,8 +12,8 @@ Uso:
 Sem dependências externas — usa apenas a stdlib do Python. Idempotente:
 se nada mudou, o arquivo gerado é byte-a-byte igual ao anterior.
 
-O arquivo resultante pode ser consumido por ferramentas de RSS Campaign
-(ex: MailerLite) pra disparar emails automaticamente a cada novo post.
+O arquivo resultante pode ser consumido por leitores de RSS e por
+ferramentas que disparam e-mail a cada novo post.
 """
 from __future__ import annotations
 
