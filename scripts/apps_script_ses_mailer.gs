@@ -1,6 +1,6 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════
- * FLUÊNCIA MAILER — Email marketing via AWS SES v2 (substitui MailerLite)
+ * FLUÊNCIA MAILER — Email marketing via AWS SES v2
  * ═══════════════════════════════════════════════════════════════════════
  *
  * Arquivo NOVO no mesmo projeto Apps Script da planilha "LEADS Fluência
@@ -8,7 +8,7 @@
  *
  * O que este arquivo faz:
  *   1. SYNC DE CONTATOS  — leads novos da planilha entram na contact list
- *      do SES (coluna "SES Sync", mesmo padrão da "ML Sync").
+ *      do SES (coluna "SES Sync": vazio=pendente, ok=enviado, err:...=falhou).
  *   2. SEQUÊNCIAS        — A/B/C/D enviadas pelo SES com cadência
  *      configurável na aba "Config Sequencias" (estado por linha do lead).
  *   3. BROADCASTS        — agendados na aba "Broadcasts" (assunto +
@@ -33,16 +33,14 @@
  *   TEMPLATE_S3_REGION     = us-east-1            (opcional — default SES_REGION)
  *   TEMPLATE_BASE_URL      = https://fluenciacontabil.com.br/email-templates/  (LEGADO — só usado se TEMPLATE_SOURCE != 's3')
  *   MAILER_ENABLED         = true                 (kill switch — qualquer outro valor bloqueia envio)
- *   MAILER_CUTOVER_AT      = 2026-06-DD           (leads ANTERIORES não entram nas sequências — já passaram pelo MailerLite)
+ *   MAILER_CUTOVER_AT      = 2026-06-DD           (leads ANTERIORES à virada pro SES não entram nas sequências)
  *   ENSAIO_EMAIL           = (email NÃO descadastrado usado por ensaioBroadcastBolsao)
  *
- * ─── ORDEM DE ATIVAÇÃO (ver runbook-cutover-mailerlite-ses.md) ────────
+ * ─── ORDEM DE ATIVAÇÃO ───────────────────────────────────────────────
  *   1. setupSesInfra()          — cria contact list + topics + config set (1×)
  *   2. setupMailerAfterDeploy() — colunas + abas de config + triggers (1×)
  *   3. testSesAuth()            — valida credenciais
  *   4. testSendMarketingEmail() — envia A1 pro seu email
- *   5. importMailerLiteContacts() / importMailerLiteUnsubs() — migração
- *   6. cutoverDisableMailerLite() — desliga o trigger do MailerLite
  *   7. setupTrackingAberturas()   — pixel de abertura + métricas na planilha
  *                                   (1×, 28/07/2026 — só mede o que for enviado
  *                                    DEPOIS; L1 e Bolsão ficaram sem o dado)
@@ -69,14 +67,12 @@ const SES_TOPICS = [
   { TopicName: 'bolsao',       DisplayName: 'Bolsão da Fluência — prova 28/06',      DefaultSubscriptionStatus: 'OPT_IN' }
 ];
 
-// Colunas novas adicionadas a cada aba de leads (sem tocar nas ML Sync)
+// Colunas novas adicionadas a cada aba de leads (no fim, sem tocar nas colunas legadas ML Sync)
 const MAILER_COLS = ['SES Sync', 'SES Sync At', 'Seq Passo', 'Seq Próximo Em'];
 
 const MAILER_SHEETS = {
   CONFIG_SEQ: 'Config Sequencias',
-  BROADCASTS: 'Broadcasts',
-  IMPORT_ML:  'Import ML',
-  UNSUBS_ML:  'Unsubs ML'
+  BROADCASTS: 'Broadcasts'
 };
 
 // ── Métricas de abertura (event destination CloudWatch) ──
@@ -350,7 +346,7 @@ function templateUrl_(relPath) {
 
 /**
  * Trigger 1 min. Leads com "SES Sync" vazio entram na contact list do SES
- * com o tópico da aba. Mesmo padrão da syncPendingToMailerLite.
+ * com o tópico da aba.
  */
 function syncPendingToSES() {
   var lock = LockService.getScriptLock();
@@ -473,7 +469,7 @@ function processSequences() {
     var cutover = props.getProperty('MAILER_CUTOVER_AT');
     var cutoverDate = cutover ? new Date(cutover) : null;
     if (!cutoverDate || isNaN(cutoverDate.getTime())) {
-      console.log('MAILER_CUTOVER_AT ausente/inválida — sequências pausadas (proteção contra duplicar MailerLite)');
+      console.log('MAILER_CUTOVER_AT ausente/inválida — sequências pausadas (proteção contra reenviar sequência a lead anterior à virada)');
       return;
     }
 
@@ -670,88 +666,10 @@ function collectRecipients_(topicos) {
 }
 
 
-// ══════════════════════ MIGRAÇÃO DO MAILERLITE ══════════════════════
-
 /**
- * Importa assinantes exportados do MailerLite (aba "Import ML":
- * Email | Nome | Tópico | SES Sync | SES Sync At). Rodar manualmente
- * quantas vezes precisar — processa 50 por execução.
- */
-function importMailerLiteContacts() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(MAILER_SHEETS.IMPORT_ML);
-  if (!sheet || sheet.getLastRow() < 2) { Logger.log('Aba "Import ML" vazia.'); return; }
-  var lastRow = sheet.getLastRow();
-  var data = sheet.getRange(2, 1, lastRow - 1, 5).getValues();
-  var done = 0;
-  for (var r = 0; r < data.length && done < 50; r++) {
-    if (String(data[r][3] || '') !== '') continue;
-    var email = String(data[r][0] || '').trim().toLowerCase();
-    var topic = String(data[r][2] || '').trim() || 'newsletter';
-    var rowNum = r + 2;
-    if (!isValidEmail(email)) {
-      sheet.getRange(rowNum, 4).setValue('err:invalid_email');
-      sheet.getRange(rowNum, 5).setValue(new Date());
-      done++;
-      continue;
-    }
-    try {
-      sesUpsertContact_(email, topic, { name: String(data[r][1] || ''), origem: 'import_mailerlite' });
-      sheet.getRange(rowNum, 4).setValue('ok');
-      sheet.getRange(rowNum, 5).setValue(new Date());
-    } catch (err) {
-      if (String(err).indexOf('RATE_LIMIT') >= 0) {
-        Logger.log('⏳ SES rate limit — pausando esta run. Linha fica pendente; rode de novo em ~1 min.');
-        return;
-      }
-      sheet.getRange(rowNum, 4).setValue('err:' + String(err).substring(0, 180));
-      sheet.getRange(rowNum, 5).setValue(new Date());
-    }
-    done++;
-    Utilities.sleep(300); // respeita o limite de TPS das APIs de contato do SES
-  }
-  var pendentes = data.filter(function(d) { return String(d[3] || '') === ''; }).length - done;
-  Logger.log('Import ML: ' + done + ' processados nesta execução. Restam ~' + Math.max(0, pendentes) + ' — rode de novo se houver pendentes.');
-}
-
-/**
- * Importa DESCADASTRADOS do MailerLite (aba "Unsubs ML": Email | Status).
- * CRÍTICO pré-cutover: quem saiu lá NUNCA pode receber pelo SES (LGPD).
- */
-function importMailerLiteUnsubs() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(MAILER_SHEETS.UNSUBS_ML);
-  if (!sheet || sheet.getLastRow() < 2) { Logger.log('Aba "Unsubs ML" vazia.'); return; }
-  var list = PropertiesService.getScriptProperties().getProperty('SES_CONTACT_LIST') || 'fluencia';
-  var data = sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues();
-  var done = 0;
-  for (var r = 0; r < data.length && done < 50; r++) {
-    if (String(data[r][1] || '') !== '') continue;
-    var email = String(data[r][0] || '').trim().toLowerCase();
-    var rowNum = r + 2;
-    if (!isValidEmail(email)) { sheet.getRange(rowNum, 2).setValue('err:invalid_email'); done++; continue; }
-
-    var res = sesRequest_('POST', ['v2', 'email', 'contact-lists', list, 'contacts'],
-                          { EmailAddress: email, UnsubscribeAll: true });
-    if (!res.ok && res.code === 400 && /already.{0,2}exists/i.test(res.raw)) {
-      Utilities.sleep(250);
-      res = sesRequest_('PUT', ['v2', 'email', 'contact-lists', list, 'contacts', email],
-                        { UnsubscribeAll: true });
-    }
-    if (res.code === 429) {
-      Logger.log('⏳ SES rate limit — pausando esta run. Rode de novo em ~1 min.');
-      return;
-    }
-    sheet.getRange(rowNum, 2).setValue(res.ok ? 'ok' : 'err:HTTP ' + res.code);
-    done++;
-    Utilities.sleep(300);
-  }
-  Logger.log('Unsubs ML: ' + done + ' processados nesta execução — rode de novo se houver pendentes.');
-}
-
-
-/**
- * Limpa células err: (exceto err:invalid_email) na coluna SES Sync das 4
- * abas de leads e no status da "Import ML" — as linhas voltam a PENDENTE
- * e os workers/import reprocessam. Rodar 1× depois de corrigir bug/limite.
+ * Limpa células err: (exceto err:invalid_email) na coluna SES Sync das
+ * abas de leads — as linhas voltam a PENDENTE e os workers reprocessam.
+ * Rodar 1× depois de corrigir bug/limite.
  */
 function reprocessarErros() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -776,23 +694,7 @@ function reprocessarErros() {
     if (mudou) range.setValues(vals);
   });
 
-  var im = ss.getSheetByName(MAILER_SHEETS.IMPORT_ML);
-  if (im && im.getLastRow() > 1) {
-    var range2 = im.getRange(2, 4, im.getLastRow() - 1, 1);
-    var vals2 = range2.getValues();
-    var mudou2 = false;
-    for (var r2 = 0; r2 < vals2.length; r2++) {
-      var v2 = String(vals2[r2][0] || '');
-      if (v2.indexOf('err:') === 0 && v2 !== 'err:invalid_email') {
-        vals2[r2][0] = '';
-        mudou2 = true;
-        limpas++;
-      }
-    }
-    if (mudou2) range2.setValues(vals2);
-  }
-
-  Logger.log('✅ ' + limpas + ' célula(s) err: limpas — voltam a pendente. O trigger de 1min e o importMailerLiteContacts reprocessam sozinhos.');
+  Logger.log('✅ ' + limpas + ' célula(s) err: limpas — voltam a pendente. O trigger de 1min reprocessa sozinho.');
 }
 
 
@@ -1037,7 +939,7 @@ function cwRequest_(params) {
 function setupMailerAfterDeploy() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
 
-  // 1. Colunas novas (NÃO usa ensureSheet — aquele marca ML Sync='migrated' ao detectar coluna nova)
+  // 1. Colunas novas (NÃO usa ensureSheet — aquele marca toda coluna "* Sync" nova como 'migrated')
   MAILER_TABS.forEach(function(cfg) {
     var sheet = ss.getSheetByName(cfg.sheet);
     if (!sheet) return;
@@ -1053,7 +955,7 @@ function setupMailerAfterDeploy() {
   });
   Logger.log('✅ Colunas ' + MAILER_COLS.join(' / ') + ' garantidas nas 4 abas');
 
-  // 2. Aba Config Sequencias (pré-preenchida; A/B/C: CONFERIR delays no painel MailerLite antes do cutover)
+  // 2. Aba Config Sequencias (pré-preenchida; A/B/C: conferir os delays antes de ativar)
   if (!ss.getSheetByName(MAILER_SHEETS.CONFIG_SEQ)) {
     var cs = ss.insertSheet(MAILER_SHEETS.CONFIG_SEQ);
     var rows = [
@@ -1084,7 +986,7 @@ function setupMailerAfterDeploy() {
     cs.getRange(1, 1, rows.length, 6).setValues(rows);
     cs.getRange(1, 1, 1, 6).setFontWeight('bold').setBackground('#1B2A4A').setFontColor('#FFFFFF');
     cs.setFrozenRows(1);
-    cs.getRange('H1').setValue('⚠️ Cadências A/B/C foram estimadas — conferir os delays reais no painel MailerLite antes do cutover. D é 0/+2/+4/+6/+9 (documentado).');
+    cs.getRange('H1').setValue('⚠️ Cadências A/B/C foram estimadas — conferir os delays antes de ativar. D é 0/+2/+4/+6/+9 (documentado).');
     Logger.log('✅ Aba "Config Sequencias" criada e pré-preenchida (22 emails A-D)');
   }
 
@@ -1100,31 +1002,13 @@ function setupMailerAfterDeploy() {
     Logger.log('✅ Aba "Broadcasts" criada');
   }
 
-  // 4. Abas de migração
-  if (!ss.getSheetByName(MAILER_SHEETS.IMPORT_ML)) {
-    var im = ss.insertSheet(MAILER_SHEETS.IMPORT_ML);
-    im.getRange(1, 1, 1, 5).setValues([['Email', 'Nome', 'Tópico', 'SES Sync', 'SES Sync At']])
-      .setFontWeight('bold').setBackground('#1B2A4A').setFontColor('#FFFFFF');
-    im.setFrozenRows(1);
-    Logger.log('✅ Aba "Import ML" criada');
-  }
-  if (!ss.getSheetByName(MAILER_SHEETS.UNSUBS_ML)) {
-    var un = ss.insertSheet(MAILER_SHEETS.UNSUBS_ML);
-    un.getRange(1, 1, 1, 2).setValues([['Email', 'Status']])
-      .setFontWeight('bold').setBackground('#1B2A4A').setFontColor('#FFFFFF');
-    un.setFrozenRows(1);
-    Logger.log('✅ Aba "Unsubs ML" criada');
-  }
-
-  // 5. Triggers
+  // 4. Triggers
   recreateTrigger_('syncPendingToSES', function(b) { return b.timeBased().everyMinutes(1); });
   // 5min (não 1h): email de boas-vindas/confirmação precisa chegar em minutos, não em até 1h
   recreateTrigger_('processSequences', function(b) { return b.timeBased().everyMinutes(5); });
   recreateTrigger_('processBroadcasts', function(b) { return b.timeBased().everyMinutes(5); });
   recreateTrigger_('dedupeDiario', function(b) { return b.timeBased().everyDays(1).atHour(3); });
   Logger.log('✅ Triggers: syncPendingToSES (1min) · processSequences (5min) · processBroadcasts (5min) · dedupeDiario (diário ~3h)');
-  Logger.log('');
-  Logger.log('⚠️ O trigger do MailerLite continua ativo. Quando o SES estiver validado, rode cutoverDisableMailerLite().');
 }
 
 /**
@@ -1238,18 +1122,6 @@ function migrateBolsaoLeads() {
   } finally {
     lock.releaseLock();
   }
-}
-
-/** CUTOVER: remove o trigger do sync MailerLite (a função fica no código pra rollback). */
-function cutoverDisableMailerLite() {
-  var removed = 0;
-  ScriptApp.getProjectTriggers().forEach(function(tr) {
-    if (tr.getHandlerFunction() === 'syncPendingToMailerLite') { ScriptApp.deleteTrigger(tr); removed++; }
-  });
-  Logger.log(removed > 0
-    ? '✅ Trigger do MailerLite removido. Leads novos agora só sincronizam com SES (e CRM).'
-    : 'ℹ️ Nenhum trigger do MailerLite encontrado (já removido?).');
-  Logger.log('Rollback: rodar setupAfterDeploy() do arquivo unificado recria o trigger do MailerLite.');
 }
 
 function recreateTrigger_(handler, builderFn) {
