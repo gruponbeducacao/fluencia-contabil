@@ -4,7 +4,7 @@
  * ═══════════════════════════════════════════════════════════════════════
  *
  * Arquivo NOVO no mesmo projeto Apps Script da planilha "LEADS Fluência
- * Contábil". Mesmo padrão queue/worker do ML/SES Sync: coluna "CRM Sync"
+ * Contábil". Mesmo padrão queue/worker do SES Sync: coluna "CRM Sync"
  * vazia = pendente; trigger 1min processa em batch.
  *
  * A aba Bolsão dispara a jornada WhatsApp por webhooks do Bot Builder:
