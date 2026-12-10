@@ -33,7 +33,7 @@ window.__OR = {
   GRUPO_URL: 'https://chat.whatsapp.com/BYLH1nkFs9lAy0FTIi39RI', /* "Operação Receita · Fluência Contábil", criado em 24/11/2026 */
   RAIO_X_URL: 'assets/receita-federal/operacao/raio-x-fgv.pdf', /* Raio-X FGV final, homologado em 01/12/2026 */
   LIVE_VIDEO: 'VcGGOprCSl4',
-  VENDA_LIBERADA: false,
+  VENDA_LIBERADA: true, /* liberada em 10/12/2026 (escolha dele ao apontar a /links para a venda) */
   CHECKOUT_URL: 'https://pay.kiwify.com.br/oDn2naU',
   PARCELA_437: 'R$ 45,20', TOTAL_12X_437: 'R$ 542,40',
   OFERTA_JD: true,

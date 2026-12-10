@@ -44,9 +44,9 @@ test('/receita-federal: captação até a live de 09/12, ao vivo até 23h, depoi
   for (const [quando, venda, esperado] of casos) assert.equal(R.estadoEm(ms(quando), venda), esperado, `${quando} venda=${venda}`);
 });
 
-test('config: a venda nasce travada e o grupo, quando preenchido, é um convite do WhatsApp', () => {
+test('config: a venda está liberada (OK do Vinícius em 10/12/2026) e o grupo, quando preenchido, é um convite do WhatsApp', () => {
   const { __OR: C } = carregar();
-  assert.equal(C.VENDA_LIBERADA, false, 'a venda só liga com o OK do Vinícius');
+  assert.equal(C.VENDA_LIBERADA, true, 'liberada por ele em 10/12/2026; voltar a false só com ordem dele');
   assert.ok(C.GRUPO_URL === '' || /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9]+$/.test(C.GRUPO_URL));
   assert.equal(C.LIVE, '2026-12-09T20:00:00-03:00');
 });
@@ -54,7 +54,7 @@ test('config: a venda nasce travada e o grupo, quando preenchido, é um convite 
 test('?estado= força o estado para homologar, e só os conhecidos', () => {
   assert.equal(carregar('?estado=venda').__rfb.estado(), 'venda');
   assert.equal(carregar('?estado=ao-vivo').__rfb.estado(), 'ao-vivo');
-  assert.equal(carregar('?estado=qualquer').__rfb.estado(), carregar().__rfb.estadoEm(Date.now(), false));
+  assert.equal(carregar('?estado=qualquer').__rfb.estado(), carregar().__rfb.estadoEm(Date.now(), !!carregar().__OR.VENDA_LIBERADA));
 });
 
 test('captura: origem aula_*_whatsapp (Config Aulas), Lead pelo GTM e nada de fbq na página', () => {
