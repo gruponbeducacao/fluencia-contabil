@@ -77,6 +77,35 @@ O `destaque` também pode ser uma **lista**: a página mostra a live que começa
 entre as que ainda não acabaram. Serve para deixar a live da semana e a do lançamento
 no mesmo arquivo; quando a primeira termina, a segunda entra sozinha.
 
+### Live com página própria e transmissão (lançamento com parceiro)
+
+Quando a live tem uma página do site E a transmissão no YouTube (a do relançamento da
+Receita Federal, em 23/12/2026), o item do `destaque` leva os dois endereços:
+
+```
+{"id": "live-receita-2312", "titulo": "...", "url": "live-receita.html", "cta": "Participar da live",
+ "youtube": "https://youtu.be/<id>",
+ "mascotes": ["assets/links/flui-espia.webp", "assets/links/jd-espia.webp"],
+ "selo": "assets/links/selo-fc-jd.webp", "acima": true,
+ "inicio": "2026-12-23T20:00", "fim": "2026-12-23T23:00", "gravacao": "2026-12-30T20:00"}
+```
+
+- **`youtube`**: o cartão ganha dois botões. O do `cta` leva à página ("Entrar na live"
+  depois do início) e o segundo leva à transmissão ("Lembrete no YouTube" antes,
+  "Assistir no YouTube" depois). A faixa mostra a miniatura da transmissão. No
+  rastreamento, o segundo botão sai como `<id>-youtube`: o `id` precisa ter até 32 letras.
+- **`mascotes`** (opcional): exatamente duas imagens em `assets/`, com fundo transparente
+  e uns 300 px de largura. A primeira espia por cima do cartão à esquerda e a segunda à
+  direita. **`selo`** fica entre as duas e só entra junto com elas.
+- **`acima: true`** (opcional): a live fica acima do cartão da campanha. Sem isso, a
+  campanha continua em cima, como sempre.
+- **`gravacao`** (opcional, data e hora): passado o `fim`, o topo vira a gravação dessa
+  live ("Assistir à gravação") até a data marcada, no lugar da gravação da última aula.
+  Vale só enquanto a agenda não tiver aula marcada: a próxima aula sempre toma o topo.
+  O vídeo que está no topo não se repete na lista de novidades.
+
+Depois da live, vale o cuidado de sempre: trocar no YouTube a miniatura pela de gravação.
+
 ### Campanha (o cartão do lançamento, acima do destaque)
 
 O campo `campanha` põe um cartão acima do destaque, como o da Black fazia, para a
