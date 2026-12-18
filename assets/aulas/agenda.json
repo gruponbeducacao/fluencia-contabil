@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "gerado_em": "2026-11-17T11:20",
+  "gerado_em": "2026-12-18T08:57",
   "gerado_por": "_LIVES/_semanal/publicar_semana_lp.py",
   "aulas": [
     {
@@ -84,6 +84,23 @@
       "youtube": "https://www.youtube.com/live/Zpimv_t7-zQ",
       "ics": "assets/aulas/aula-2026-10-28-a6b45cbf.ics",
       "agenda_google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Aula+ao+vivo%3A+DVA+%E2%80%94+Demonstra%C3%A7%C3%A3o+do+Valor+Adicionado+%28CPC+09%29&dates=20261028T230000Z%2F20261029T010000Z&details=Ao+vivo+e+gratuita+no+YouTube%3A+https%3A%2F%2Fwww.youtube.com%2Flive%2FZpimv_t7-zQ&location=https%3A%2F%2Fwww.youtube.com%2Flive%2FZpimv_t7-zQ"
+    },
+    {
+      "data": "2026-12-30",
+      "origem": "aula_ao_vivo_2026_12_30",
+      "campanha": "Live Semanal 30/12 — Correção CFC 2026.3",
+      "tema": "Exame de Suficiência CFC 2026.3 — correção de Contabilidade Geral",
+      "ancora": "Exame de Suficiência CFC 2026.3 · FGV · prova de 13/12",
+      "titulo": "Exame de Suficiência CFC 2026.3: a correção ao vivo das <em>24 questões de Contabilidade Geral</em>.",
+      "sub": "Quarta, 30/12, às 20h, eu resolvo uma a uma as questões de Contabilidade Geral da prova aplicada pela FGV em 13/12. <strong>Pegue o caderno de questões, resolva antes e receba as resoluções por e-mail depois da aula.</strong>",
+      "questoes": 24,
+      "paginas": 26,
+      "pdf": "assets/aulas/folha-2026-12-30-0105da2f.pdf",
+      "capa_jpg": "assets/aulas/live-2026-12-30-capa-4003825d.jpg",
+      "capa_webp": "assets/aulas/live-2026-12-30-capa-4003825d.webp",
+      "youtube": null,
+      "ics": null,
+      "agenda_google": null
     }
   ]
 }
