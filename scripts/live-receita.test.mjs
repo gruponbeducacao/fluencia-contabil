@@ -1,0 +1,75 @@
+// Fiscal da /live-receita (relançamento Receita Federal, live de 23/12/2026).
+// Só lê arquivos do repositório: sem rede e sem navegador.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+const html = readFileSync(join(raiz, 'live-receita.html'), 'utf8');
+const semEstilo = html.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '');
+const script = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
+
+test('não fala de desconto, cupom nem carrinho, e não traz resto de homologação', () => {
+  for (const termo of [/cupom/i, /desconto/i, /carrinho/i, /homolog/i, /\bmock\b/i, /a aprovar/i, /espaço reservado/i]) {
+    assert.doesNotMatch(semEstilo, termo, `achou ${termo} na página`);
+  }
+});
+
+test('RECEITA FEDERAL por extenso no título e um só h1 no HTML', () => {
+  const h1 = semEstilo.slice(0, semEstilo.lastIndexOf('<script>\n')).match(/<h1[\s>][\s\S]*?<\/h1>/g) || [];
+  assert.equal(h1.length, 1);
+  assert.match(h1[0], /RECEITA FEDERAL/);
+});
+
+test('uma oferta, um checkout, com a etiqueta da campanha', () => {
+  const pagamentos = [...html.matchAll(/https:\/\/pay\.kiwify\.com\.br\/(\w+)/g)].map(m => m[1]);
+  assert.deepEqual([...new Set(pagamentos)], ['OQNM9IA']);
+  assert.match(script, /pay\.kiwify\.com\.br\/OQNM9IA\?[^'"]*utm_campaign=relancamento-receita-2312/);
+  assert.match(semEstilo, /R\$ 497,00/);
+  assert.match(semEstilo, /R\$ 51,40/);
+});
+
+test('o grupo é o Turbo, o mesmo em todos os botões', () => {
+  const grupos = [...html.matchAll(/https:\/\/chat\.whatsapp\.com\/(\w+)/g)].map(m => m[1]);
+  assert.ok(grupos.length >= 6);
+  assert.deepEqual([...new Set(grupos)], ['CROGP9MrSDA3NetmP6eXtm']);
+});
+
+test('estados: a live é em 23/12/2026, das 20h às 23h de Brasília, e ?estado= força', () => {
+  assert.match(script, /new Date\('2026-12-23T20:00:00-03:00'\)/);
+  assert.match(script, /new Date\('2026-12-23T23:00:00-03:00'\)/);
+  assert.match(script, /estado=\(antes\|ao-vivo\|depois\)/);
+});
+
+test('o formulário grava no mesmo Apps Script e na mesma origem da /receita-federal', () => {
+  const venda = readFileSync(join(raiz, 'receita-federal.html'), 'utf8');
+  const endpoint = (script.match(/const ENDPOINT='([^']+)'/) || [])[1];
+  assert.match(endpoint || '', /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/);
+  assert.ok(venda.includes(endpoint), 'o endereço do Apps Script não é o da /receita-federal');
+  assert.match(script, /const ORIGEM='aula_operacao_receita_2026_whatsapp'/);
+  assert.ok(venda.includes('aula_operacao_receita_2026_whatsapp'));
+  assert.match(script, /event:'lead_capturado'/);
+  assert.match(semEstilo, /portal\.fluenciacontabil\.com\.br\/privacidade/);
+});
+
+test('GTM e origem.js entram uma vez só', () => {
+  assert.equal((html.match(/googletagmanager\.com\/gtm\.js/g) || []).length, 1);
+  assert.equal((html.match(/<script src="assets\/origem\.js\?v=\d+" defer><\/script>/g) || []).length, 1);
+});
+
+test('toda imagem citada existe no repositório', () => {
+  const citadas = new Set([...html.matchAll(/assets\/(?:live-receita|depoimentos\/video)\/[\w.-]+\.(?:webp|jpg|png)/g)].map(m => m[0]));
+  for (const p of ['fc', 'jd']) for (const d of ['d', 'm']) for (let i = 0; i < 5; i++) citadas.add(`assets/live-receita/du-${p}-${d}-${i}.webp`);
+  citadas.add('assets/live-receita/rt-d-sim.webp'); citadas.add('assets/live-receita/rt-m-sim.webp');
+  assert.ok(citadas.size > 40);
+  for (const c of citadas) assert.ok(existsSync(join(raiz, c)), `falta ${c}`);
+});
+
+test('os depoimentos em vídeo são os da página de venda', () => {
+  const venda = readFileSync(join(raiz, 'receita-federal.html'), 'utf8');
+  const ids = [...semEstilo.matchAll(/data-panda="([0-9a-f-]{36})"/g)].map(m => m[1]);
+  assert.equal(ids.length, 5);
+  for (const id of ids) assert.ok(venda.includes(`data-panda="${id}"`), `vídeo ${id} não está na /receita-federal`);
+});
