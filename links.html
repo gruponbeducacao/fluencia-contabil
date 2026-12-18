@@ -43,6 +43,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   porque não há miniatura do YouTube.
   O `destaque` pode ser uma lista: vale a live que começa primeiro entre as que ainda
   não acabaram (a de quarta e, quando ela termina, a do lançamento, sem novo PR).
+  Live com página própria E transmissão (a do relançamento da Receita Federal, 23/12):
+  `url` é a página e `youtube` é a transmissão. O cartão ganha dois botões (o `cta` leva
+  à página; "Lembrete no YouTube" leva à transmissão) e a faixa mostra a miniatura do
+  YouTube. `mascotes` (duas imagens em assets/) e `selo` põem os mascotes espiando por
+  cima do cartão; `acima: true` deixa a live acima do cartão da campanha; `gravacao`
+  (data e hora) mantém a gravação dela no topo depois do fim, enquanto não houver aula
+  marcada na agenda.
   O campo `campanha` (id, kicker, titulo, cta, url de página do site, img quadrada e
   fim opcional) põe o cartão de um lançamento ACIMA do destaque, como o da Black
   fazia. Ele some sozinho quando o próprio destaque já leva à mesma página.
@@ -127,6 +134,22 @@ h1{font-size:17px;font-weight:800;letter-spacing:-.005em}
 .go{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800}
 .go svg{width:15px;height:15px}
 
+/* live com dois botões (campo `youtube` do destaque): o cartão deixa de ser um link só.
+   Com `mascotes`, os dois espiam por cima do cartão, e o selo da parceria fica entre eles. */
+.palco{position:relative}
+.palco.com-m{padding-top:66px}
+.palco .m{position:absolute;top:0;z-index:0;animation:espia 3.1s ease-in-out infinite alternate}
+.palco .m1{left:10px;width:114px}
+.palco .m2{right:14px;width:92px;animation-delay:-1.5s}
+.palco .selo{position:absolute;left:50%;top:21px;transform:translateX(-50%);width:auto;height:36px;z-index:0}
+.palco .dest{position:relative;z-index:1}
+@keyframes espia{from{transform:translateY(9px)}to{transform:translateY(0)}}
+.acoes{display:flex;flex-direction:column;gap:8px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 14px;border-radius:12px;font-size:14px;font-weight:800;line-height:1.15;white-space:nowrap;transition:filter .15s ease}
+.bt svg{width:18px;height:18px}
+.bt.p{background:#0E7C6B;color:#fff}
+.bt.s{background:#fff;color:var(--azul);box-shadow:inset 0 0 0 1.5px rgba(27,42,74,.3)}
+
 /* campanha: o cartão de um lançamento, acima do destaque (campo `campanha` do links.json) */
 .camp{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;padding:14px 16px;background:#0B1F3A;border:1.5px solid var(--dourado);border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
 .camp img{width:76px;height:76px;border-radius:10px;object-fit:cover}
@@ -161,13 +184,14 @@ h2{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   .t:hover{background:var(--azul-med)}
   .t.venda:hover{background:var(--cta-hover)}
   .mais a:hover,.nov:hover{background:rgba(255,255,255,.07)}
+  .bt:hover{filter:brightness(1.08)}
 }
 @media (min-width:560px){
   .pg{padding-top:44px;gap:16px}
 }
 @media (prefers-reduced-motion:reduce){
-  .pulso{animation:none}
-  .t,.mais a{transition:none}
+  .pulso,.palco .m{animation:none}
+  .t,.mais a,.bt{transition:none}
 }
 </style>
 <!-- Tema da Black: só vale de 24/10 a 27/11/2026 (ver assets/black/tema-black.js) -->
@@ -381,7 +405,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     // a põe no topo até a hora de fim, e depois a página volta sozinha ao de sempre.
     // Pode ser uma só ou uma lista: vale a que começa primeiro entre as que ainda não acabaram.
     var avs = links && links.destaque;
-    avs = (Array.isArray(avs) ? avs : (avs ? [avs] : [])).filter(function (x) {
+    var todas = Array.isArray(avs) ? avs : (avs ? [avs] : []);
+    avs = todas.filter(function (x) {
       var i = x && quando(x.inicio), f = x && quando(x.fim);
       return i && f && i.hora && f.hora && f.d > i.d && agora < f.d;
     }).sort(function (a, b) { return quando(a.inicio).d - quando(b.inicio).d; });
@@ -399,6 +424,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       };
       // Arte própria (live de outro canal): ela vai na faixa no lugar da miniatura.
       if (imagemOk(av.img)) destaque.img = av.img;
+      // Página do site com a transmissão em `youtube`: o cartão ganha o segundo botão, que leva
+      // à transmissão, e a miniatura dela vai na faixa.
+      if (pagina && video(av.youtube) && NOME.test(av.id + '-youtube')) {
+        destaque.video = video(av.youtube);
+        destaque.youtube = av.youtube;
+        destaque.cta2 = agora >= ini.d ? 'Assistir no YouTube' : 'Lembrete no YouTube';
+      }
+      // Dois mascotes espiando por cima do cartão, com o selo entre eles. Só imagem de assets/.
+      var ms = (Array.isArray(av.mascotes) ? av.mascotes : []).map(function (m) { return imagemOk(m); });
+      if (ms.length === 2 && ms[0] && ms[1]) {
+        destaque.mascotes = ms;
+        if (imagemOk(av.selo)) destaque.selo = av.selo;
+      }
+      // `acima: true`: a live fica acima do cartão da campanha, e não abaixo dele.
+      if (av.acima === true) destaque.acima = true;
+    }
+    // Gravação da live avulsa: com `gravacao` (até quando), depois do fim ela fica no topo no lugar
+    // da gravação da última aula, enquanto a agenda não tiver aula marcada.
+    if (!f && !(destaque && destaque.avulso)) {
+      var gv = todas.filter(function (x) {
+        var i = x && quando(x.inicio), t = x && quando(x.fim), ate = x && quando(x.gravacao);
+        return i && t && ate && i.hora && t.hora && t.d > i.d && agora >= t.d && agora < ate.d && (!g || i.d > g.d) &&
+          NOME.test(texto(x.id) + '-gravacao') && limpo(x.titulo) && (video(x.youtube) || video(x.url));
+      }).sort(function (a, b) { return quando(b.inicio).d - quando(a.inicio).d; })[0];
+      if (gv) {
+        var gurl = video(gv.youtube) ? gv.youtube : gv.url;
+        destaque = { botao: gv.id + '-gravacao', kicker: 'Gravação · live de ' + ddmm(quando(gv.inicio).d), titulo: limpo(gv.titulo),
+          cta: 'Assistir à gravação', url: gurl, video: video(gurl) };
+        if (gravacao) itens.push({ id: 'gravacao', tipo: 'gravacao', d: g.d, kicker: gravacao.kicker, titulo: gravacao.titulo, url: gravacao.url, img: '', video: gravacao.video });
+      }
     }
 
     var candidatos = [], jaTem = {};
@@ -409,6 +464,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // Item agendado espera a hora: link de vídeo programado ainda é privado. Só a
       // estreia, que já tem página pública no YouTube, aparece antes.
       if (falta > 0 && n.estreia !== true) return;
+      // O vídeo que já está no topo (a gravação da live) não se repete na lista.
+      if (destaque && destaque.video && !destaque.avulso && video(n.url) === destaque.video) return;
       var data = falta > 0
         ? 'estreia ' + DIAS[q.d.getDay()] + ', ' + ddmm(q.d) + (q.hora ? ', ' + q.d.getHours() + 'h' + (q.d.getMinutes() ? dois(q.d.getMinutes()) : '') : '')
         : ddmm(q.d);
@@ -471,6 +528,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
   var FOLHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9l3 3v14H6z"/><path d="M9 10h6M9 13.5h6M9 17h4"/></svg>';
   var YT = 'https://i.ytimg.com/';
+  var SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6.5 18 12l-5.5 5.5"/></svg>';
+  var TELA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="3.5"/><path d="M10.2 9.3v5.4l4.6-2.7z" fill="currentColor" stroke="none"/></svg>';
 
   /* Miniatura do YouTube. Quando o tamanho pedido não existe, ele não dá erro de
      imagem: responde com um cinza de 120×90. Por isso a conferência da largura. */
@@ -489,6 +548,41 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     s.className = 'nov-sem';
     s.innerHTML = tipo === 'artigo' ? FOLHA : PLAY;
     return s;
+  }
+
+  function botao(classe, url, nome, rotulo, icone, iconeAntes) {
+    var a = document.createElement('a'), t = document.createElement('span');
+    a.className = classe; a.href = url; a.setAttribute('data-bio', nome);
+    if (!daCasa(new URL(a.href))) { a.target = '_blank'; a.rel = 'noopener'; }
+    t.textContent = rotulo;
+    a.appendChild(t);
+    a.insertAdjacentHTML(iconeAntes ? 'afterbegin' : 'beforeend', icone);
+    return a;
+  }
+
+  /* Live com dois botões: o cartão deixa de ser um link só. A faixa e o botão principal levam
+     à página da live; o segundo botão, à transmissão. Os mascotes ficam atrás do cartão. */
+  function pintarDupla(d) {
+    var velho = el('dest'), palco = document.createElement('div'), cartao = document.createElement('div');
+    var faixa = document.createElement('a'), txt = document.createElement('div'), acoes = document.createElement('div');
+    palco.className = 'palco'; cartao.className = 'dest'; txt.className = 'dest-txt'; acoes.className = 'acoes';
+    faixa.className = 'dest-faixa'; faixa.href = d.url; faixa.setAttribute('data-bio', d.botao); faixa.setAttribute('aria-label', d.titulo);
+    faixa.appendChild(el('dest-img'));
+    txt.appendChild(el('dest-k')); txt.appendChild(el('dest-t'));
+    acoes.appendChild(botao('bt p', d.url, d.botao, d.cta, SETA, false));
+    acoes.appendChild(botao('bt s', d.youtube, d.botao + '-youtube', d.cta2, TELA, true));
+    txt.appendChild(acoes); cartao.appendChild(faixa); cartao.appendChild(txt);
+    if (d.mascotes) {
+      palco.className += ' com-m';
+      d.mascotes.concat(d.selo || []).forEach(function (src, i) {
+        var img = document.createElement('img');
+        img.className = i < 2 ? 'm m' + (i + 1) : 'selo'; img.src = src; img.alt = ''; img.decoding = 'async';
+        palco.appendChild(img);
+      });
+    }
+    palco.appendChild(cartao);
+    velho.parentNode.replaceChild(palco, velho);
+    cartao.id = 'dest';
   }
 
   function pintar(m) {
@@ -513,8 +607,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var fontes = d.img ? [d.img] : [];
       if (d.video) fontes.push(YT + 'vi_webp/' + d.video + '/maxresdefault.webp', YT + 'vi/' + d.video + '/hqdefault.jpg');
       if (fontes.length) carregar(el('dest-img'), fontes, function () {});
+      if (d.youtube) pintarDupla(d);
     }
     var c = m.campanha, topo = el('dest');
+    if (topo && topo.parentNode.className.indexOf('palco') === 0) topo = topo.parentNode;
     if (c && topo && !el('camp')) {
       var camp = document.createElement('a'), arte = document.createElement('img'), cx = document.createElement('span');
       camp.className = 'camp'; camp.id = 'camp'; camp.href = c.url; camp.setAttribute('data-bio', c.botao);
@@ -524,7 +620,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         var e = document.createElement(p[0]); e.textContent = p[1]; cx.appendChild(e);
       });
       camp.appendChild(arte); camp.appendChild(cx);
-      topo.parentNode.insertBefore(camp, topo);
+      // A campanha fica acima do destaque, salvo quando a live pede o topo (`acima`).
+      topo.parentNode.insertBefore(camp, d && d.acima ? topo.nextSibling : topo);
     }
     var lista = el('nov-lista');
     m.novidades.forEach(function (n) {

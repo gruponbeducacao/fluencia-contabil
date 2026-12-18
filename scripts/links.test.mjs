@@ -252,6 +252,68 @@ test('destaque avulso pode ser uma página do site (captação de lançamento), 
   }
 });
 
+test('live com página e transmissão: dois botões, miniatura do YouTube, mascotes e topo acima da campanha', () => {
+  const base = { id: 'live-receita-2312', titulo: 'Saiu o edital.', url: 'live-receita.html', cta: 'Participar da live',
+    youtube: 'https://youtu.be/h02aFYBvoQ0', mascotes: ['assets/links/flui-espia.webp', 'assets/links/jd-espia.webp'],
+    selo: 'assets/links/selo-fc-jd.webp', acima: true, inicio: '2026-10-13T20:00', fim: '2026-10-13T23:00' };
+  const antes = L.montar(agenda, { destaque: base, novidades: [] }, new Date(2026, 9, 12, 22, 0));
+  assert.deepEqual(copia(antes.destaque), {
+    botao: 'live-receita-2312', kicker: 'Ao vivo · ter, 13/10 · 20h', titulo: 'Saiu o edital', cta: 'Participar da live',
+    url: 'live-receita.html', video: 'h02aFYBvoQ0', avulso: true, youtube: 'https://youtu.be/h02aFYBvoQ0', cta2: 'Lembrete no YouTube',
+    mascotes: ['assets/links/flui-espia.webp', 'assets/links/jd-espia.webp'], selo: 'assets/links/selo-fc-jd.webp', acima: true,
+  });
+  // Na hora da live os dois botões mudam de texto; os destinos são os mesmos.
+  const durante = L.montar(agenda, { destaque: base, novidades: [] }, new Date(2026, 9, 13, 20, 30)).destaque;
+  assert.deepEqual([durante.cta, durante.cta2, durante.url, durante.youtube], ['Entrar na live', 'Assistir no YouTube', 'live-receita.html', 'https://youtu.be/h02aFYBvoQ0']);
+  const com = (extra) => L.montar(agenda, { destaque: { ...base, ...extra }, novidades: [] }, new Date(2026, 9, 12, 22, 0)).destaque;
+  // Transmissão que não é vídeo do YouTube, ou nome longo demais para o segundo botão: fica o cartão de um botão só.
+  for (const extra of [{ youtube: 'https://exemplo.com/live' }, { youtube: '' }, { id: 'live-com-um-nome-comprido-demais-2312' }]) {
+    const d = com(extra);
+    assert.equal(d.avulso, true, JSON.stringify(extra));
+    assert.equal(d.youtube, undefined, JSON.stringify(extra));
+    assert.equal(d.cta2, undefined, JSON.stringify(extra));
+  }
+  // Quando o endereço principal já é o vídeo, não há segundo botão.
+  assert.equal(com({ url: 'https://youtu.be/h02aFYBvoQ0' }).youtube, undefined);
+  // Mascotes: são dois, de assets/. Faltou um ou veio de fora, não entra nenhum, nem o selo.
+  for (const mascotes of [undefined, ['assets/links/flui-espia.webp'], ['assets/links/flui-espia.webp', 'https://exemplo.com/a.webp'], 'assets/links/flui-espia.webp']) {
+    const d = com({ mascotes });
+    assert.equal(d.mascotes, undefined, JSON.stringify(mascotes));
+    assert.equal(d.selo, undefined, JSON.stringify(mascotes));
+  }
+  assert.equal(com({ selo: 'https://exemplo.com/selo.webp' }).selo, undefined);
+  // Só `acima: true` sobe a live; qualquer outra coisa deixa a campanha em cima, como sempre.
+  assert.equal(com({ acima: 'sim' }).acima, undefined);
+});
+
+test('gravação da live avulsa fica no topo depois do fim, até a data marcada, se não houver aula na agenda', () => {
+  const live = { id: 'live-receita-2312', titulo: 'Saiu o edital', url: 'live-receita.html', youtube: 'https://youtu.be/h02aFYBvoQ0',
+    inicio: '2026-10-20T20:00', fim: '2026-10-20T23:00', gravacao: '2026-10-27T20:00' };
+  const video = { id: 'video-2026-10-20', tipo: 'video', data: '2026-10-20T23:00', titulo: 'A live', url: 'https://youtu.be/h02aFYBvoQ0' };
+  const links = { destaque: live, novidades: [video] };
+  const depois = L.montar(agenda, links, new Date(2026, 9, 20, 23, 30));
+  assert.deepEqual(copia(depois.destaque), {
+    botao: 'live-receita-2312-gravacao', kicker: 'Gravação · live de 20/10', titulo: 'Saiu o edital',
+    cta: 'Assistir à gravação', url: 'https://youtu.be/h02aFYBvoQ0', video: 'h02aFYBvoQ0',
+  });
+  // A gravação da última aula desce para a lista, e o vídeo que está no topo não aparece duas vezes.
+  assert.deepEqual(campo(depois.novidades, 'id'), ['gravacao']);
+  // Passada a data, o topo volta à gravação da última aula e o vídeo da live fica na lista.
+  const passou = L.montar(agenda, links, new Date(2026, 9, 27, 20, 1));
+  assert.equal(passou.destaque.botao, 'gravacao');
+  assert.deepEqual(campo(passou.novidades, 'id'), ['video-2026-10-20']);
+  // Aula marcada na agenda vale mais que a gravação.
+  const comAula = L.montar({ aulas: [...agenda.aulas, aula('2026-10-21')] }, links, new Date(2026, 9, 20, 23, 30));
+  assert.equal(comAula.destaque.botao, 'live');
+  // Sem o campo, ou com a live mais antiga que a última aula dada, nada muda.
+  assert.equal(L.montar(agenda, { destaque: { ...live, gravacao: undefined }, novidades: [] }, new Date(2026, 9, 20, 23, 30)).destaque.botao, 'gravacao');
+  const antiga = { ...live, inicio: '2026-10-10T20:00', fim: '2026-10-10T23:00' };
+  assert.equal(L.montar(agenda, { destaque: antiga, novidades: [] }, new Date(2026, 9, 20, 23, 30)).destaque.botao, 'gravacao');
+  // Live só de YouTube (sem página) também serve: a gravação é o próprio endereço.
+  const soVideo = { ...live, url: 'https://youtu.be/h02aFYBvoQ0', youtube: undefined };
+  assert.equal(L.montar(agenda, { destaque: soVideo, novidades: [] }, new Date(2026, 9, 20, 23, 30)).destaque.url, 'https://youtu.be/h02aFYBvoQ0');
+});
+
 test('live avulsa malformada é ignorada e o topo segue a agenda', () => {
   const agora = new Date(2026, 9, 12, 22, 0);
   const ok = { id: 'live-black', titulo: 'Live', url: 'https://youtu.be/h02aFYBvoQ0', inicio: '2026-10-13T20:00', fim: '2026-10-13T23:59' };
@@ -429,6 +491,19 @@ test('o que está publicado hoje monta sem erro e aponta para arquivo que existe
     if (d.img) {
       assert.equal(antes.destaque.img, d.img, `${d.id}: arte ${d.img} recusada pela página`);
       assert.ok(existsSync(new URL(d.img, raiz)), `${d.id}: arte ${d.img} não existe`);
+    }
+    if (!/^https:/.test(d.url)) assert.ok(existsSync(new URL(d.url, raiz)), `${d.id}: ${d.url} não existe`);
+    if (d.youtube) {
+      assert.equal(antes.destaque.youtube, d.youtube, `${d.id}: transmissão ${d.youtube} recusada pela página`);
+      assert.equal(fixos.has(`${d.id}-youtube`), false, `${d.id}-youtube: nome já usado por um botão fixo`);
+    }
+    for (const arte of [].concat(d.mascotes || [], d.selo || [])) {
+      assert.ok(copia(antes.destaque.mascotes || []).concat(antes.destaque.selo).includes(arte), `${d.id}: ${arte} recusada pela página`);
+      assert.ok(existsSync(new URL(arte, raiz)), `${d.id}: ${arte} não existe`);
+    }
+    if (d.gravacao) {
+      const depois = L.montar({ aulas: [] }, linksReal, new Date(new Date(d.fim).getTime() + 60 * 1000));
+      assert.equal(depois.destaque && depois.destaque.botao, `${d.id}-gravacao`, `${d.id}: gravação descartada pela página`);
     }
   }
   for (const n of m.novidades) assert.ok(n.kicker && n.titulo && n.url);

@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
-const html = readFileSync(join(raiz, 'live-receita.html'), 'utf8');
+// No Windows o git pode entregar o arquivo com CRLF: as regras abaixo contam com \n.
+const html = readFileSync(join(raiz, 'live-receita.html'), 'utf8').replace(/\r\n/g, '\n');
 const semEstilo = html.replace(/<style>[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '');
 const script = [...html.matchAll(/<script>\n([\s\S]*?)<\/script>/g)].map(m => m[1]).join('\n');
 
