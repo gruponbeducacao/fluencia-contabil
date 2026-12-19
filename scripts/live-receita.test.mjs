@@ -74,3 +74,62 @@ test('os depoimentos em vídeo são os da página de venda', () => {
   assert.equal(ids.length, 5);
   for (const id of ids) assert.ok(venda.includes(`data-panda="${id}"`), `vídeo ${id} não está na /receita-federal`);
 });
+
+// Roda o trecho de cliques da página com um navegador de mentira e devolve o que foi para o dataLayer.
+function pagina({ guardado = {}, semArmazenamento = false } = {}) {
+  const ini = script.indexOf('const ORIGEM_GRUPO='), fim = script.indexOf('/* ===== as plataformas por dentro');
+  assert.ok(ini > 0 && fim > ini, 'não achei o trecho de cliques');
+  const eventos = [], caixa = { ...guardado }, location = { href: '' };
+  let aoClicar;
+  const localStorage = {
+    getItem(k) { if (semArmazenamento) throw new Error('bloqueado'); return caixa[k] ?? null; },
+    setItem(k, v) { if (semArmazenamento) throw new Error('bloqueado'); caixa[k] = v; },
+  };
+  new Function('document', 'localStorage', 'location', 'push', 'setTimeout', 'GRUPO', 'E', 'CAMP', script.slice(ini, fim))(
+    { addEventListener: (_, f) => { aoClicar = f; } }, localStorage, location, o => eventos.push(o), () => {}, 'GRUPO', 'antes', 'camp');
+  const clica = (destino, extra = {}) => {
+    const a = { dataset: { destino, lugar: 'topo' } };
+    aoClicar({ target: { closest: () => a }, preventDefault() {}, ...extra });
+  };
+  return { clica, eventos, location, leads: () => eventos.filter(x => x.event === 'lead_capturado') };
+}
+
+test('o clique no botão do grupo conta como cadastro uma vez só, com origem própria', () => {
+  const p = pagina();
+  p.clica('grupo'); p.clica('grupo');
+  assert.equal(p.leads().length, 1);
+  assert.equal(p.leads()[0].origem, 'relancamento_receita_2312_grupo');
+  assert.equal(p.eventos.filter(x => x.event === 'live_click').length, 2);
+});
+
+test('o WhatsApp só abre depois que o GTM recebe o cadastro, e abre também no segundo clique', () => {
+  const p = pagina();
+  p.clica('grupo');
+  assert.equal(p.location.href, '');
+  p.leads()[0].eventCallback();
+  assert.equal(p.location.href, 'GRUPO');
+  p.location.href = '';
+  p.clica('grupo');
+  p.eventos.at(-1).eventCallback();
+  assert.equal(p.location.href, 'GRUPO');
+});
+
+test('o clique no grupo não conta de novo para quem já clicou antes ou já preencheu o formulário', () => {
+  for (const k of ['fc_live_receita_2312_grupo', 'fc_live_receita_2312']) {
+    const p = pagina({ guardado: { [k]: '1' } });
+    p.clica('grupo');
+    assert.equal(p.leads().length, 0, k);
+  }
+});
+
+test('conta com o armazenamento bloqueado e ao abrir em outra aba; o YouTube não conta', () => {
+  const a = pagina({ semArmazenamento: true });
+  a.clica('grupo'); a.clica('grupo');
+  assert.equal(a.leads().length, 1);
+  const b = pagina();
+  b.clica('grupo', { ctrlKey: true });
+  assert.equal(b.leads().length, 1);
+  const c = pagina();
+  c.clica('youtube');
+  assert.equal(c.leads().length, 0);
+});

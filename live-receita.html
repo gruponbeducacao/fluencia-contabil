@@ -26,7 +26,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   formulário rendeu 1 cadastro em 258 visitas pagas). O formulário é a segunda opção: grava na planilha LEADS (aba Aulas ao
   Vivo, a mesma origem da /receita-federal) e leva ao grupo.
   Medição: dataLayer live_click (destino grupo|youtube|formulario, lugar, estado), lead_capturado e depo_video_play;
-  o clique no checkout é do origem.js. Etiquetas: utm_campaign=relancamento-receita-2312; o lado da jD entra com src=jd.
+  o clique no checkout é do origem.js. O lead_capturado sai de dois lugares, separados pela origem: o primeiro clique no
+  botão do grupo (relancamento_receita_2312_grupo, desde 19/12) e o formulário preenchido (operacao_receita_2026). Etiquetas: utm_campaign=relancamento-receita-2312; o lado da jD entra com src=jd.
   Sem preço antes da live e sem menção a desconto em estado nenhum.
   A transmissão é a do YouTube (LIVE_VIDEO, no script do fim da página): "Entrar na live" e "Assistir à gravação" levam a ela.
 -->
@@ -945,12 +946,20 @@ const hoje=new Date(),diasProva=Math.max(0,Math.round((new Date(2027,2,21)-new D
 if(diasProva>0)$('#faltam').textContent=` · faltam ${diasProva} dias`;
 
 /* ===== cliques: dataLayer live_click {destino: grupo|youtube|formulario, lugar, estado}. O checkout é medido pelo origem.js (checkout_click).
-   O botão do grupo espera o GTM receber o clique (no máximo 0,7 s) e só então abre o WhatsApp, como na página de 09/12 ===== */
+   O botão do grupo também conta como cadastro (lead_capturado, que o GTM leva à Meta como Lead e ao GA4), uma vez por navegador:
+   é o sinal que a campanha usa para aprender. A origem própria (ORIGEM_GRUPO) separa o clique no grupo do formulário preenchido.
+   A página espera o GTM receber os eventos (no máximo 1,1 s) e só então abre o WhatsApp ===== */
+const ORIGEM_GRUPO='relancamento_receita_2312_grupo',GUARDA='fc_live_receita_2312_grupo';let contou=false;
+const leadGrupo=()=>{try{if(contou||localStorage.getItem(GUARDA)||localStorage.getItem('fc_live_receita_2312'))return null;localStorage.setItem(GUARDA,'1')}catch(_){}
+ contou=true;return {event:'lead_capturado',origem:ORIGEM_GRUPO,pagina:'live-receita'}};
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-destino]');if(!a)return;
  const ev={event:'live_click',destino:a.dataset.destino,lugar:a.dataset.lugar||'flutuante',estado:E,origem:CAMP};
- if(a.dataset.destino!=='grupo'||e.button||e.metaKey||e.ctrlKey||e.shiftKey){push(ev);return}
+ if(a.dataset.destino!=='grupo'){push(ev);return}
+ const ld=leadGrupo();
+ if(e.button||e.metaKey||e.ctrlKey||e.shiftKey){push(ev);if(ld)push(ld);return}
  e.preventDefault();let foi=false;const ir=()=>{if(foi)return;foi=true;location.href=GRUPO};
- push({...ev,eventCallback:ir,eventTimeout:600});setTimeout(ir,700)});
+ if(ld)push(ev);
+ push({...(ld||ev),eventCallback:ir,eventTimeout:1000});setTimeout(ir,1100)});
 
 /* ===== as plataformas por dentro: um botão alterna Fluência e jD; as abas e o menu lateral da tela trocam de tela.
    Fluência = telas do front real (5.1.3, aluna de demonstração); jD = telas da demonstração aberta no site deles ===== */
