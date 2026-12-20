@@ -3,15 +3,16 @@
  * LEADS Fluência Contábil — Endpoint Unificado (v3 — sync assíncrono)
  * ═══════════════════════════════════════════════════════════════════════
  *
- * doPost grava o lead na planilha em <2s e retorna.
- * Coluna "ML Sync" começa vazia (= pendente).
+ * doPost grava o lead na planilha em <2s e retorna. O e-mail sai pelo
+ * AWS SES (apps_script_ses_mailer.gs, trigger `syncPendingToSES`), e o
+ * WhatsApp pelo Mensageiro (triggers abaixo). Latência de API externa
+ * NUNCA afeta a captura de lead.
  *
- * Trigger temporal `syncPendingToMailerLite` roda a cada 1min, pega
- * pendentes em batch (5/run) e sincroniza com MailerLite. Latência da
- * API externa NUNCA afeta a captura de lead.
+ * As colunas "ML Sync" / "ML Sync At" das abas antigas são LEGADAS: não
+ * são mais preenchidas, mas continuam no schema porque o append é
+ * posicional (as colunas do SES vêm depois delas e o Gestão lê a planilha).
  *
  * ─── PRÉ-REQUISITO ────────────────────────────────────────────────────
- * Script Properties → MAILERLITE_API_KEY = (API key)
  * Script Properties → MENSAGEIRO_WEBHOOK_URL = (webhook dos demais fluxos)
  * Script Properties → MENSAGEIRO_WEBHOOK_SECRET = (secret dos demais fluxos)
  * Script Properties → MENSAGEIRO_LIVES_WEBHOOK_URL = (webhook exclusivo das Lives)
@@ -19,10 +20,9 @@
  *   (nunca hardcoded no código — este arquivo é público via GitHub Pages)
  *
  * ─── PÓS-DEPLOY (rodar 1× após cada deploy) ───────────────────────────
- *   • setupAfterDeploy()  — adiciona colunas ML/Mensageiro Sync + triggers 1min
+ *   • setupAfterDeploy()  — garante as colunas das abas + triggers 1min do Mensageiro
  *
  * ─── VALIDAÇÃO ────────────────────────────────────────────────────────
- *   • testMailerLiteAuth()   — checa API key
  *   • testNewsletterFlow()   — simula lead Newsletter (deve rodar <2s)
  *   • testListaFlow()        — simula lead Lista
  *   • testDicionarioFlow()   — simula lead LP Dicionário
@@ -34,7 +34,7 @@
  * ─── SYNC MENSAGEIRO (Dicionário + Lives) ─────────────────────────────
  * Todo novo lead com telefone das LPs Dicionário e Lives é encaminhado
  * via webhook pro Mensageiro (trigger `syncPendingToMensageiro`, 1min,
- * mesmo padrão assíncrono do sync com MailerLite). Leads sem telefone
+ * sync assíncrono por coluna de status). Leads sem telefone
  * ficam marcados 'skip:sem_telefone' — não há WhatsApp pra acionar.
  * ═══════════════════════════════════════════════════════════════════════
  */
@@ -50,19 +50,7 @@ const SHEETS = {
   ERRORS:      '_errors'
 };
 
-const ML_GROUPS = {
-  NEWSLETTER:  '185179968949454391',
-  LISTA:       '185179979081843871',
-  DICIONARIO:  '185179987559581196',
-  LIVES_LP:    '188077924412294920'  // group único — todas as 4 lives do replanejamento ago/2026
-};
-
-const ML_API_URL = 'https://connect.mailerlite.com/api/subscribers';
-
 // 5 × 60s timeout máx = 5min < 6min limite Apps Script. Seguro.
-const ML_BATCH_SIZE = 5;
-
-// Trigger separado do ML (própria janela de 6min) — só processa a aba Dicionário.
 const MENSAGEIRO_BATCH_SIZE = 5;
 
 
@@ -121,7 +109,7 @@ function routeByOrigin(p) {
 }
 
 
-// ══════════════════════ HANDLERS (sem MailerLite síncrono) ══════════════════════
+// ══════════════════════ HANDLERS (sem integração síncrona) ══════════════════════
 
 function handleNewsletter(p) {
   var sheet = ensureSheet(SHEETS.NEWSLETTER, NEWSLETTER_HEADERS, NEWSLETTER_NOTES);
@@ -131,7 +119,7 @@ function handleNewsletter(p) {
     safeCell_(p.pagina), safeCell_(p.referrer),
     safeCell_(p.utm_source), safeCell_(p.utm_medium), safeCell_(p.utm_campaign),
     safeCell_(p.dispositivo),
-    '', ''  // ML Sync, ML Sync At
+    '', ''  // ML Sync, ML Sync At — colunas legadas, vazias; ficam pela posição
   ]);
   return jsonResponse({ ok: true, aba: SHEETS.NEWSLETTER });
 }
@@ -165,7 +153,7 @@ function handleDicionario(p) {
 }
 
 function handleBolsao(p) {
-  // Aba pós-MailerLite: sem colunas ML Sync (SES/Seq/CRM são adicionadas pelo setupBolsao do ses_mailer.gs)
+  // Aba da era SES: sem as colunas legadas ML Sync (SES/Seq/CRM são adicionadas pelo setupBolsao do ses_mailer.gs)
   var sheet = ensureSheet(SHEETS.BOLSAO, BOLSAO_HEADERS, BOLSAO_NOTES);
   sheet.appendRow([
     new Date(), safeCell_(String(p.nome || '').trim()), p.email,
@@ -289,8 +277,8 @@ const NEWSLETTER_NOTES = [
   'Referrer do navegador',
   'UTM Source', 'UTM Medium', 'UTM Campaign',
   'Mobile (≤720px) ou Desktop',
-  'Status sync MailerLite: vazio=pendente, ok=enviado, err:...=falhou, migrated=lead anterior à arquitetura assíncrona',
-  'Timestamp do último sync com MailerLite'
+  'Coluna legada (sync desativado): não é mais preenchida — mantida só pela posição das colunas',
+  'Coluna legada (sync desativado): não é mais preenchida'
 ];
 
 const LISTA_HEADERS = [
@@ -305,8 +293,8 @@ const LISTA_NOTES = [
   'Onde foi capturado: blog_inline_cta, lista_espera, site_lista_espera',
   'Código de indicação', 'Pathname + query', 'Referrer do navegador',
   'UTM Source', 'UTM Medium', 'UTM Campaign', 'Mobile ou Desktop',
-  'Status sync MailerLite: vazio=pendente, ok=enviado, err:...=falhou, migrated=lead anterior à arquitetura assíncrona',
-  'Timestamp do último sync'
+  'Coluna legada (sync desativado): não é mais preenchida — mantida só pela posição das colunas',
+  'Coluna legada (sync desativado): não é mais preenchida'
 ];
 
 const DICIONARIO_HEADERS = [
@@ -323,8 +311,8 @@ const DICIONARIO_NOTES = [
   'Origem: dicionario_form_top | dicionario_form_bottom | dicionario_exit_intent | dicionario_sticky_bar',
   'Pathname + query da LP', 'Referrer do navegador',
   'UTM Source', 'UTM Medium', 'UTM Campaign', 'Mobile ou Desktop',
-  'Status sync MailerLite: vazio=pendente, ok=enviado, err:...=falhou, migrated=lead anterior à arquitetura assíncrona',
-  'Timestamp do último sync MailerLite',
+  'Coluna legada (sync desativado): não é mais preenchida — mantida só pela posição das colunas',
+  'Coluna legada (sync desativado): não é mais preenchida',
   'Status sync Mensageiro (WhatsApp): vazio=pendente, ok=enviado, err:...=falhou, skip:sem_telefone=sem WhatsApp pra acionar, migrated=lead anterior a esta integração',
   'Timestamp do último sync Mensageiro'
 ];
@@ -356,8 +344,8 @@ const LIVES_NOTES = [
   'Origem: lives_form_top | lives_form_bottom',
   'Código de indicação', 'Pathname + query (deve começar com /lives.html)', 'Referrer do navegador',
   'UTM Source', 'UTM Medium', 'UTM Campaign', 'Mobile ou Desktop',
-  'Status sync MailerLite: vazio=pendente, ok=enviado, err:...=falhou, migrated=lead anterior à arquitetura assíncrona',
-  'Timestamp do último sync MailerLite',
+  'Coluna legada (sync desativado): não é mais preenchida — mantida só pela posição das colunas',
+  'Coluna legada (sync desativado): não é mais preenchida',
   'Status sync CRM/Mensageiro: vazio=pendente, ok=enviado, skip:sem_telefone ou err:...=falhou',
   'Timestamp do último sync CRM/Mensageiro'
 ];
@@ -445,7 +433,7 @@ function ensureSheet(name, headers, notes) {
 
     // Marca leads existentes como "migrated" nas colunas de status REALMENTE
     // novas (padrão "* Sync" / "* Sync At") — não tentar re-sincronizar retroativo.
-    // Genérico de propósito: cobre ML Sync, Mensageiro Sync e futuras colunas
+    // Genérico de propósito: cobre Mensageiro Sync, CRM Sync e futuras colunas
     // de sync sem precisar tocar aqui de novo. (Se quiser forçar re-sync de um
     // lead específico, apague a célula de sync correspondente.)
     var lastRow = sheet.getLastRow();
@@ -511,138 +499,16 @@ function logError(err, e) {
 }
 
 
-// ══════════════════════ MAILERLITE — SYNC ASSÍNCRONO ══════════════════════
-
-/**
- * Trigger temporal: roda a cada 1min.
- * Processa até ML_BATCH_SIZE leads pendentes (ML Sync vazio) por execução.
- */
-function syncPendingToMailerLite() {
-  var lock = LockService.getScriptLock();
-  if (!lock.tryLock(1000)) {
-    console.log('Outro sync em andamento — pulando');
-    return;
-  }
-
-  try {
-    var configs = [
-      { name: SHEETS.NEWSLETTER,  headers: NEWSLETTER_HEADERS, group: ML_GROUPS.NEWSLETTER, hasNamePhone: false },
-      { name: SHEETS.LISTA,       headers: LISTA_HEADERS,      group: ML_GROUPS.LISTA,      hasNamePhone: true },
-      { name: SHEETS.DICIONARIO,  headers: DICIONARIO_HEADERS, group: ML_GROUPS.DICIONARIO, hasNamePhone: true },
-      { name: SHEETS.LIVES,       headers: LIVES_HEADERS,      group: ML_GROUPS.LIVES_LP,   hasNamePhone: true }
-    ];
-
-    var processed = 0;
-    var ss = SpreadsheetApp.getActiveSpreadsheet();
-
-    for (var c = 0; c < configs.length; c++) {
-      if (processed >= ML_BATCH_SIZE) break;
-      var cfg = configs[c];
-      var sheet = ss.getSheetByName(cfg.name);
-      if (!sheet) continue;
-
-      var lastRow = sheet.getLastRow();
-      if (lastRow < 2) continue;
-
-      var mlSyncCol   = cfg.headers.indexOf('ML Sync') + 1;
-      var mlSyncAtCol = cfg.headers.indexOf('ML Sync At') + 1;
-      var emailCol    = cfg.headers.indexOf('E-mail') + 1;
-
-      var syncCol = sheet.getRange(2, mlSyncCol, lastRow - 1, 1).getValues();
-
-      for (var r = 0; r < syncCol.length; r++) {
-        if (processed >= ML_BATCH_SIZE) break;
-        if (syncCol[r][0] !== '') continue;
-
-        var rowNum = r + 2;
-        var rowData = sheet.getRange(rowNum, 1, 1, cfg.headers.length).getValues()[0];
-
-        var email = String(rowData[emailCol - 1] || '').trim().toLowerCase();
-        if (!isValidEmail(email)) {
-          sheet.getRange(rowNum, mlSyncCol).setValue('err:invalid_email');
-          sheet.getRange(rowNum, mlSyncAtCol).setValue(new Date());
-          processed++;
-          continue;
-        }
-
-        var fields = buildMLFieldsFromRow(rowData, cfg.headers, cfg.hasNamePhone);
-
-        try {
-          pushToMailerLite(email, cfg.group, fields);
-          sheet.getRange(rowNum, mlSyncCol).setValue('ok');
-          sheet.getRange(rowNum, mlSyncAtCol).setValue(new Date());
-        } catch (err) {
-          var errStr = String(err).substring(0, 200);
-          sheet.getRange(rowNum, mlSyncCol).setValue('err:' + errStr);
-          sheet.getRange(rowNum, mlSyncAtCol).setValue(new Date());
-          logError('ML sync: ' + err, { parameter: { email: email, sheet: cfg.name } });
-        }
-        processed++;
-      }
-    }
-
-    if (processed > 0) console.log('ML sync run: ' + processed + ' leads processados');
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-function buildMLFieldsFromRow(row, headers, hasNamePhone) {
-  var get = function(name) {
-    var i = headers.indexOf(name);
-    return i >= 0 ? String(row[i] || '') : '';
-  };
-  var fields = {
-    origem:         get('Origem'),
-    pagina_captura: get('Página'),
-    referrer:       get('Referrer'),
-    utm_source:     get('UTM Source'),
-    utm_medium:     get('UTM Medium'),
-    utm_campaign:   get('UTM Campaign'),
-    dispositivo:    get('Dispositivo'),
-    ref_in:         get('Ref')
-  };
-  if (hasNamePhone) {
-    var nome = get('Nome');
-    if (nome) fields.name = nome;
-    var phone = get('WhatsApp');
-    if (phone) fields.phone = phone;
-  }
-  return fields;
-}
-
-function pushToMailerLite(email, groupId, fields) {
-  var apiKey = PropertiesService.getScriptProperties().getProperty('MAILERLITE_API_KEY');
-  if (!apiKey) throw new Error('MAILERLITE_API_KEY não configurada em Script Properties');
-
-  var body = { email: email, groups: [groupId], fields: fields || {} };
-
-  var response = UrlFetchApp.fetch(ML_API_URL, {
-    method: 'post',
-    contentType: 'application/json',
-    headers: { 'Authorization': 'Bearer ' + apiKey, 'Accept': 'application/json' },
-    payload: JSON.stringify(body),
-    muteHttpExceptions: true
-  });
-
-  var code = response.getResponseCode();
-  if (code < 200 || code >= 300) {
-    throw new Error('HTTP ' + code + ': ' + response.getContentText().substring(0, 300));
-  }
-  return JSON.parse(response.getContentText());
-}
-
-
 // ══════════════════════ MENSAGEIRO — SYNC ASSÍNCRONO (só Dicionário) ══════════════════════
 
 /**
- * Trigger temporal separado do ML: roda a cada 1min, só processa a aba
+ * Trigger temporal próprio: roda a cada 1min, só processa a aba
  * "Lead Magnet - Dicionário". Cada lead novo com telefone é encaminhado
  * ao webhook do Mensageiro (chatbot flow) — vira ponto de partida da
  * qualificação/reativação por WhatsApp descrita na spec-quiz-qualificacao.
  *
- * Usa o MESMO LockService.getScriptLock() do sync com MailerLite: se as
- * duas triggers colidirem no mesmo minuto, uma delas perde a corrida e
+ * Usa o MESMO LockService.getScriptLock() dos demais syncs: se duas
+ * triggers colidirem no mesmo minuto, uma delas perde a corrida e
  * tenta de novo no minuto seguinte (self-healing, sem duplicar envio).
  */
 function syncPendingToMensageiro() {
@@ -724,7 +590,7 @@ function syncPendingToMensageiro() {
 
 /**
  * Trigger temporal: sincroniza os leads da aba Lives com o Mensageiro.
- * Usa status separado para não misturar o resultado do MailerLite.
+ * Usa status próprio (CRM Sync) para não misturar com o resultado de outros syncs.
  */
 function syncPendingLivesToMensageiro() {
   var lock = LockService.getScriptLock();
@@ -840,8 +706,8 @@ function pushToMensageiro(payload) {
 
 /**
  * Roda 1× manualmente após deploy nessa estrutura.
- * 1. Garante colunas ML Sync nas 4 abas (marca leads existentes como "migrated")
- * 2. Cria/recria trigger temporal de sync (1 min)
+ * 1. Garante as colunas das abas (marca leads existentes como "migrated")
+ * 2. Cria/recria os triggers temporais do Mensageiro (1 min)
  */
 function setupAfterDeploy() {
   ensureSheet(SHEETS.NEWSLETTER,  NEWSLETTER_HEADERS, NEWSLETTER_NOTES);
@@ -849,21 +715,19 @@ function setupAfterDeploy() {
   ensureSheet(SHEETS.DICIONARIO,  DICIONARIO_HEADERS, DICIONARIO_NOTES);
   ensureSheet(SHEETS.LIVES,       LIVES_HEADERS,      LIVES_NOTES);
   ensureSheet(SHEETS.BOLSAO,      BOLSAO_HEADERS,     BOLSAO_NOTES);
-  Logger.log('✅ Colunas ML Sync + Mensageiro Sync garantidas (Bolsão não tem — era SES)');
+  Logger.log('✅ Colunas das abas garantidas (Bolsão não tem as legadas — era SES)');
 
   var triggers = ScriptApp.getProjectTriggers();
   var removed = 0;
   for (var i = 0; i < triggers.length; i++) {
     var fn = triggers[i].getHandlerFunction();
-    if (fn === 'syncPendingToMailerLite' || fn === 'syncPendingToMensageiro' || fn === 'syncPendingLivesToMensageiro') {
+    if (fn === 'syncPendingToMensageiro' || fn === 'syncPendingLivesToMensageiro') {
       ScriptApp.deleteTrigger(triggers[i]);
       removed++;
     }
   }
   if (removed > 0) Logger.log('Removeu ' + removed + ' trigger(s) antigo(s)');
 
-  ScriptApp.newTrigger('syncPendingToMailerLite').timeBased().everyMinutes(1).create();
-  Logger.log('✅ Trigger criado: syncPendingToMailerLite roda a cada 1 minuto');
   ScriptApp.newTrigger('syncPendingToMensageiro').timeBased().everyMinutes(1).create();
   Logger.log('✅ Trigger criado: syncPendingToMensageiro roda a cada 1 minuto (Dicionário)');
   ScriptApp.newTrigger('syncPendingLivesToMensageiro').timeBased().everyMinutes(1).create();
@@ -873,27 +737,12 @@ function setupAfterDeploy() {
   Logger.log('1. Ver triggers em "Acionadores" (menu lateral, 4º ícone)');
   Logger.log('2. Configurar Script Properties: MENSAGEIRO_WEBHOOK_URL e MENSAGEIRO_WEBHOOK_SECRET');
   Logger.log('3. Rodar testNewsletterFlow() — deve completar em <2s');
-  Logger.log('4. Aguardar 1min e ver "ML Sync = ok" no lead de teste');
+  Logger.log('4. Aguardar 1min e ver "SES Sync = ok" no lead de teste (trigger syncPendingToSES)');
   Logger.log('5. Rodar testMensageiroWebhook() (exige MENSAGEIRO_TEST_PHONE — dispara msg real)');
 }
 
 
 // ══════════════════════ FUNÇÕES DE TESTE ══════════════════════
-
-function testMailerLiteAuth() {
-  var apiKey = PropertiesService.getScriptProperties().getProperty('MAILERLITE_API_KEY');
-  if (!apiKey) { Logger.log('❌ MAILERLITE_API_KEY não está em Script Properties.'); return; }
-  try {
-    var response = UrlFetchApp.fetch('https://connect.mailerlite.com/api/subscribers?limit=1', {
-      method: 'get',
-      headers: { 'Authorization': 'Bearer ' + apiKey, 'Accept': 'application/json' },
-      muteHttpExceptions: true
-    });
-    var code = response.getResponseCode();
-    if (code === 200) Logger.log('✅ MailerLite auth OK (HTTP 200).');
-    else { Logger.log('❌ HTTP ' + code); Logger.log(response.getContentText().substring(0, 300)); }
-  } catch (err) { Logger.log('❌ Erro: ' + err); }
-}
 
 function testNewsletterFlow() {
   var fake = { parameter: {
@@ -904,7 +753,7 @@ function testNewsletterFlow() {
   }};
   var result = doPost(fake);
   Logger.log('Newsletter result: ' + result.getContent());
-  Logger.log('(Sync com MailerLite acontece via trigger em até 1min)');
+  Logger.log('(Sync com o SES acontece via trigger syncPendingToSES em até 1min)');
 }
 
 function testListaFlow() {
@@ -915,7 +764,7 @@ function testListaFlow() {
   }};
   var result = doPost(fake);
   Logger.log('Lista result: ' + result.getContent());
-  Logger.log('(Sync com MailerLite acontece via trigger em até 1min)');
+  Logger.log('(Sync com o SES acontece via trigger syncPendingToSES em até 1min)');
 }
 
 function testDicionarioFlow() {
@@ -928,7 +777,7 @@ function testDicionarioFlow() {
   }};
   var result = doPost(fake);
   Logger.log('Dicionário result: ' + result.getContent());
-  Logger.log('(Sync com MailerLite acontece via trigger em até 1min)');
+  Logger.log('(Sync com o SES acontece via trigger syncPendingToSES em até 1min)');
 }
 
 function testLivesFlow() {
@@ -941,7 +790,7 @@ function testLivesFlow() {
   }};
   var result = doPost(fake);
   Logger.log('Lives result: ' + result.getContent());
-  Logger.log('(Sync com MailerLite acontece via trigger em até 1min)');
+  Logger.log('(Sync com o SES acontece via trigger syncPendingToSES em até 1min)');
 }
 
 /**
@@ -1197,7 +1046,7 @@ function setupDashboard() {
     ['Origem (coluna)', 'De qual widget específico o lead veio. Permite saber qual ponto de captura converte mais.'],
     ['UTM Source/Medium/Campaign', 'Parâmetros de marketing na URL. Ex: ?utm_source=instagram&utm_medium=bio&utm_campaign=lancamento.'],
     ['Dispositivo', 'Mobile (celular, tela ≤720px) ou Desktop. Ajuda a dimensionar onde investir em UX/ads.'],
-    ['ML Sync', 'Status sync MailerLite: vazio=pendente, ok=enviado, err:...=falhou, migrated=lead anterior à arquitetura assíncrona.'],
+    ['ML Sync', 'Coluna legada (sync desativado): não é mais preenchida — mantida só pela posição das colunas. O status do e-mail está na coluna SES Sync.'],
     ['Atualização automática', 'Este dashboard recalcula sozinho a cada nova inscrição. Não precisa apertar nada — é só atualizar a página (F5) se quiser forçar.']
   ];
   glossario.forEach(function(g) {
