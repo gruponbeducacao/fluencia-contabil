@@ -454,7 +454,8 @@ html[data-estado=ao-vivo] .cena .placa i{background:#FF5A4A;animation:pisca 1.2s
 .pv h3,.th h3{font-size:27px}.pv p,.th p{color:var(--soft);font-size:15.5px;margin-top:9px}
 .pv .rk{margin-top:14px}.pv .rk div{grid-template-columns:84px minmax(0,1fr);padding:11px 0}.pv .rk b{font-size:28px}.pv .rk span{font-size:14.5px}
 .th{display:grid;grid-template-rows:auto 1fr;gap:16px;background:#E4F8EB!important}
-.th .ft2{border-radius:27px;background:repeating-linear-gradient(-45deg,rgba(48,200,96,.10) 0 10px,rgba(48,200,96,.22) 10px 20px),#fff;border:3px dashed var(--jd);min-height:200px;display:grid;place-items:center;text-align:center;font-weight:700;color:var(--jdx);font-size:14.5px;padding:16px}
+/* foto do Thiago (21/12): a mesma moldura da foto do professor, nas cores da jD */
+.th .ftj{background:var(--jv)}.th .ftj::before{background:var(--jvc)}.th .ftj::after{background:var(--jvm)}.th .ftj img{height:auto}
 .th>div:last-child{padding:0 14px 14px}
 @media(max-width:900px){.duo{grid-template-columns:1fr}}@media(max-width:520px){.pv{grid-template-columns:1fr}.pv>div:last-child{padding:0 12px 12px}}
 
@@ -520,9 +521,9 @@ h1 span::before{background:linear-gradient(100deg,var(--ouro) 0 58%,var(--jam) 7
 body[data-hero] #sec-plat{display:block}
 body:not([data-hero=c]) .soc{display:none}.soc{margin-bottom:clamp(50px,7vw,96px)}
 
-/* o mascote da jD e a foto do Thiago só aparecem marcados na revisão */
-.mjd,.th .ft2,.conf{display:none}
-.revendo .mjd,.revendo .th .ft2{display:grid}.revendo .conf{display:block}
+/* o mascote da jD só aparece marcado na revisão */
+.mjd,.conf{display:none}
+.revendo .mjd{display:grid}.revendo .conf{display:block}
 .conf{margin-top:14px;border:2px dashed #B8860B;background:#fff;border-radius:16px;padding:12px 14px;font-size:14.5px;line-height:1.45;color:#4A3600}
 .th .thl{height:46px;width:auto;margin:14px 14px 0;justify-self:start}
 .turma{grid-template-columns:repeat(4,minmax(0,1fr))}.turma>div{display:none}
@@ -840,7 +841,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="pv"><div class="ft"><img src="assets/live-receita/prof.webp" alt="Prof. Vinícius Ferraz Neves, de braços cruzados, com a camisa da Fluência" loading="lazy" decoding="async"></div>
       <div><h3>Prof. Vinícius Ferraz Neves</h3><p>Auditor Fiscal do Município do Rio de Janeiro, aprovado em três concursos da FGV. Mais de 3.000 alunos em 40 turmas ao longo da carreira.</p>
         <div class="rk"><div><b>17º</b><span>Fiscal de Rendas<small>Prefeitura do Rio de Janeiro, FGV</small></span></div><div><b>18º</b><span>Analista Legislativo, Contabilidade<small>Senado Federal, FGV</small></span></div><div><b style="font-size:19px">SEF/MG</b><span>Auditor Fiscal da Receita Estadual<small>Aprovado, FGV</small></span></div></div></div></div>
-    <div class="th"><img class="thl" src="assets/live-receita/jd-selo-o10.webp" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada"><div><h3>Thiago Telis</h3><p>Fundador da Jurisprudência Descomplicada. Entra ao vivo na live de 23/12.</p></div></div>
+    <div class="th"><img class="thl" src="assets/live-receita/jd-selo-o10.webp" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada"><div class="ft ftj"><img src="assets/live-receita/thiago.webp" width="691" height="900" alt="Thiago Telis, de braços cruzados, com a camisa da Jurisprudência Descomplicada" loading="lazy" decoding="async"></div><div><h3>Thiago Telis</h3><p>Fundador da Jurisprudência Descomplicada. Entra ao vivo na live de 23/12.</p></div></div>
   </div>
 </div></section>
 
