@@ -20,8 +20,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   Live na quarta, 23/12/2026, às 20h, com o Thiago Telis. Substitui o convite da live de 09/12 (PRs #222 e #223).
   Gerada por construir_site.py a partir do mock aprovado em 18/12 (pasta da campanha, relancamento_2026_12_23/lp_mock):
   para mudar texto ou desenho, mude lá e gere de novo.
-  Estados (Brasília): antes (até 23/12 20h: convite e grupo), ao-vivo (20h às 23h: botão da live), depois (oferta, R$ 497).
-  ?estado=antes|ao-vivo|depois força o estado.
+  Estados (Brasília): antes (até 23/12 19h45: convite e grupo), sala (19h45 às 20h: botão da transmissão, grupo como segunda opção), ao-vivo (20h às 23h: botão da live), depois (oferta, R$ 497).
+  ?estado=antes|sala|ao-vivo|depois força o estado.
   Ação principal: botão direto para o grupo "Operação Receita · Fluente em FGV Turbo" (escolha do Vinícius; em 09/12 o
   formulário rendeu 1 cadastro em 258 visitas pagas). O formulário é a segunda opção: grava na planilha LEADS (aba Aulas ao
   Vivo, a mesma origem da /receita-federal) e leva ao grupo.
@@ -308,6 +308,7 @@ h1{max-width:none;margin:0}
 
 /* só aparece no estado certo */
 html[data-estado=antes] [data-so]:not([data-so~=antes]),
+html[data-estado=sala] [data-so]:not([data-so~=sala]),
 html[data-estado=ao-vivo] [data-so]:not([data-so~=ao-vivo]),
 html[data-estado=depois] [data-so]:not([data-so~=depois]){display:none!important}
 body[data-hero=a] .hv:not(.ha),body[data-hero=b] .hv:not(.hb),body[data-hero=c] .hv:not(.hc){display:none}
@@ -708,7 +709,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <header><div class="w">
   <img class="selo2" src="assets/live-receita/jd-selo-o10.webp" width="600" height="247" alt="Fluência Contábil e Jurisprudência Descomplicada">
-  <nav aria-label="Principal"><a href="#edital">O edital</a><a href="#live" data-so="antes ao-vivo">A live</a><a href="#pacote">O pacote</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav aria-label="Principal"><a href="#edital">O edital</a><a href="#live" data-so="antes sala ao-vivo">A live</a><a href="#pacote">O pacote</a><a href="#duvidas">Dúvidas</a></nav>
   <span class="cta" data-lugar="menu" style="margin:0"><a class="b zapb" href="https://chat.whatsapp.com/CROGP9MrSDA3NetmP6eXtm" data-destino="grupo" data-lugar="menu" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>Entrar no grupo</a></span>
 </div></header>
 
@@ -759,7 +760,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="fonte">Edital nº 1/2026 RFB, Diário Oficial da União de 18/12/2026, seção 3, p. 139 a 154. O edital é a fonte oficial.</p>
 </div></div></section>
 
-<section id="live" data-so="antes ao-vivo"><div class="w lv">
+<section id="live" data-so="antes sala ao-vivo"><div class="w lv">
   <div><div class="par"><img src="assets/live-receita/p-lousa.webp" alt="Fluí apontando para uma lousa" loading="lazy" decoding="async"><img class="mj" src="assets/live-receita/jd-guia.webp" width="396" height="312" alt="Mascote da Jurisprudência Descomplicada de fones, acenando" loading="lazy" decoding="async"></div><h2>O que você leva da live</h2><p class="sub">Quarta, 23/12, às 20h. Ao vivo e gratuita.</p><div class="cta" data-lugar="live"><a class="b zapb g" href="https://chat.whatsapp.com/CROGP9MrSDA3NetmP6eXtm" data-destino="grupo" data-lugar="live" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>Entrar no grupo da live</a></div></div>
   <ol class="pauta">
     <li><span class="n">1</span><div><h3>O edital lido por quem resolve as provas da FGV</h3><p>Vagas, datas, etapas e o que muda no seu estudo a partir de agora.</p></div></li>
@@ -786,7 +787,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img class="mj" src="assets/live-receita/jd-pequeno.webp" width="494" height="640" alt="Mascote da Jurisprudência Descomplicada em cima de uma pilha de livros, de braços para cima" loading="lazy" decoding="async"><div class="apoio flui abr" style="--f:.778" role="img" aria-label="Fluí abraçando o cartão do pacote"><img class="baixo" src="assets/live-receita/abr-corpo.webp" alt="" loading="lazy" decoding="async"><div class="ar"><img class="cima" src="assets/live-receita/abr-corpo.webp" alt="" loading="lazy" decoding="async"><img class="olho" src="assets/live-receita/abr-olhos.webp" alt="" loading="lazy" decoding="async"></div></div>
       <span class="selo"><svg class="ic"><use href="#i-est"/></svg>Fluência + jD</span>
       <h3>O pacote completo para a Receita Federal</h3>
-      <div data-so="antes ao-vivo"><small style="margin-top:10px">Apresentado ao vivo na quarta, 23/12, às 20h.</small></div>
+      <div data-so="antes sala ao-vivo"><small style="margin-top:10px">Apresentado ao vivo na quarta, 23/12, às 20h.</small></div>
       <div data-so="depois"><small style="margin-top:12px">12× de</small><div class="v">R$ 51,40</div><small>ou R$ 497,00 à vista</small></div>
       <ul class="fatos">
         <li><span class="ck"><svg class="ic"><use href="#i-ok"/></svg></span>6 meses de acesso, contados da data da compra: cobre a data provável da prova, 21/03/2027</li>
@@ -858,8 +859,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="sec" id="duvidas" style="padding-top:0"><div class="w fq">
   <div><div class="par"><img src="assets/live-receita/p-duvida.webp" alt="Fluí pensativo, com um ponto de interrogação" loading="lazy" decoding="async"><img class="mj" src="assets/live-receita/jd-duvida.webp" width="640" height="577" alt="Mascote da Jurisprudência Descomplicada pensativo, com um ponto de interrogação" loading="lazy" decoding="async"></div><h2>Ainda com dúvida?</h2><p class="sub">Fale com a equipe pelo WhatsApp.</p><a class="b nev" href="https://wa.me/5521959042832" target="_blank" rel="noopener"><svg class="ic"><use href="#i-zap"/></svg>Chamar no WhatsApp</a></div>
   <div>
-    <details open data-so="antes ao-vivo"><summary>A live é gratuita?</summary><p>É. Acontece ao vivo na quarta, 23/12, às 20h, e o link chega no grupo do WhatsApp.</p></details>
-    <details data-so="antes ao-vivo"><summary>O que é o grupo do WhatsApp?</summary><p>É o grupo Operação Receita, da Fluência Contábil com a Jurisprudência Descomplicada. O link da live e as novidades do edital chegam por lá. Você sai quando quiser.</p></details>
+    <details open data-so="antes sala ao-vivo"><summary>A live é gratuita?</summary><p>É. Acontece ao vivo na quarta, 23/12, às 20h, e o link chega no grupo do WhatsApp.</p></details>
+    <details data-so="antes sala ao-vivo"><summary>O que é o grupo do WhatsApp?</summary><p>É o grupo Operação Receita, da Fluência Contábil com a Jurisprudência Descomplicada. O link da live e as novidades do edital chegam por lá. Você sai quando quiser.</p></details>
     <details data-so="depois" open><summary>Até quando eu tenho acesso?</summary><p>Por 6 meses, contados da data da compra. Comprando agora, o acesso cobre a data provável da prova, 21/03/2027.</p></details>
     <details><summary>Serve para o Auditor-Fiscal?</summary><p>Serve, e é o foco: a Contabilidade Geral e Avançada do Auditor-Fiscal, menos Análise das Demonstrações. O programa do Analista-Tributário é mais curto e cabe no mesmo curso.</p></details>
     <details><summary>O edital mudou a Contabilidade em relação à prévia?</summary><p>Não. O programa de Contabilidade do edital é o mesmo das versões provisórias que a Receita Federal divulgou em 27/11/2026, nos dois cargos.</p></details>
@@ -871,8 +872,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 
 <section class="fim"><div class="w">
-  <h2 data-so="antes">Te vejo na quarta,<br>23/12, às 20h.</h2><h2 data-so="ao-vivo">Estamos ao vivo.<br>Entre agora.</h2><h2 data-so="depois">A prova é em março.<br>Comece hoje.</h2>
-  <p class="sub" data-so="antes">Entre no grupo e receba o link da live.</p><p class="sub" data-so="ao-vivo">A live do edital da Receita Federal está acontecendo.</p><p class="sub" data-so="depois">Fluente em FGV + Jurisprudência Descomplicada, com 6 meses de acesso.</p>
+  <h2 data-so="antes">Te vejo na quarta,<br>23/12, às 20h.</h2><h2 data-so="sala">Começa às 20h.<br>Entre na sala.</h2><h2 data-so="ao-vivo">Estamos ao vivo.<br>Entre agora.</h2><h2 data-so="depois">A prova é em março.<br>Comece hoje.</h2>
+  <p class="sub" data-so="antes">Entre no grupo e receba o link da live.</p><p class="sub" data-so="sala">A transmissão já está aberta no YouTube.</p><p class="sub" data-so="ao-vivo">A live do edital da Receita Federal está acontecendo.</p><p class="sub" data-so="depois">Fluente em FGV + Jurisprudência Descomplicada, com 6 meses de acesso.</p>
   <div class="cta" data-lugar="final" style="margin-top:0"><a class="b zapb g" href="https://chat.whatsapp.com/CROGP9MrSDA3NetmP6eXtm" data-destino="grupo" data-lugar="final" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg>Entrar no grupo da live</a></div>
   <div class="turma"><img class="mj so-d" src="assets/live-receita/jd-leitor.webp" width="588" height="576" alt="Mascote da Jurisprudência Descomplicada lendo um livro" loading="lazy" decoding="async"><img class="gin" src="assets/live-receita/p-capelo.webp" alt="Fluí de capelo, com um diploma" loading="lazy" decoding="async"><img class="mj" src="assets/live-receita/jd-juiz.webp" width="640" height="626" alt="Mascote da Jurisprudência Descomplicada com um martelo de juiz" loading="lazy" decoding="async"><img class="gin so-d" style="animation-delay:-1.5s" src="assets/live-receita/p-prancheta.webp" alt="Fluí com a folha de respostas" loading="lazy" decoding="async"><img class="mj so-d" src="assets/live-receita/jd-senta.webp" width="558" height="699" alt="Mascote da Jurisprudência Descomplicada acenando" loading="lazy" decoding="async"><img class="gin" style="animation-delay:-3s" src="assets/live-receita/p-trofeu.webp" alt="Fluí com um troféu" loading="lazy" decoding="async"><img class="mj" src="assets/live-receita/jd-chega.webp" width="640" height="438" alt="Mascote da Jurisprudência Descomplicada com a bandeira de chegada" loading="lazy" decoding="async"></div>
 </div></section>
@@ -913,28 +914,30 @@ const CHECKOUT='https://pay.kiwify.com.br/OQNM9IA?src=lp-live-receita&utm_source
 const ATEND='https://wa.me/5521959042832';
 const LIVE_VIDEO='VlbPqb8o-uc';                                   /* id da transmissão de 23/12 no YouTube (canal Prof Vinícius Ferraz, agendada para 20h). Vazio = o botão leva à página /live do canal e o link da gravação não aparece */
 const LIVE_URL=LIVE_VIDEO?'https://www.youtube.com/watch?v='+LIVE_VIDEO:'https://www.youtube.com/@fluenciacontabil/live';
-const T_LIVE=new Date('2026-12-23T20:00:00-03:00').getTime(),T_FIM=new Date('2026-12-23T23:00:00-03:00').getTime();
+const T_SALA=new Date('2026-12-23T19:45:00-03:00').getTime(),T_LIVE=new Date('2026-12-23T20:00:00-03:00').getTime(),T_FIM=new Date('2026-12-23T23:00:00-03:00').getTime();
 const ENDPOINT='https://script.google.com/macros/s/AKfycbx8lWrX5F0IByv0JEJ0iBGPjtLto7f2VxDHIh0uT0gZtvoj8EDVx0NFiriou-Dt0cxh/exec';                                    /* o mesmo Apps Script da /receita-federal (planilha LEADS, aba Aulas ao Vivo) */
 const ORIGEM='aula_operacao_receita_2026_whatsapp';               /* a mesma origem da /receita-federal; o campo pagina e as UTMs separam */
 const CAMP='relancamento_receita_2312';
 const push=o=>{(window.dataLayer=window.dataLayer||[]).push(o)};
 
-/* ===== estados: antes (convite e grupo), ao-vivo (transmissão), depois (oferta). ?estado= força um deles ===== */
-const forcado=(location.search.match(/[?&]estado=(antes|ao-vivo|depois)(?:&|$)/)||[])[1]||'';
+/* ===== estados: antes (convite e grupo), sala (das 19h45 às 20h: o botão já abre a transmissão, o grupo vira a segunda opção), ao-vivo (transmissão), depois (oferta). ?estado= força um deles ===== */
+const forcado=(location.search.match(/[?&]estado=(antes|sala|ao-vivo|depois)(?:&|$)/)||[])[1]||'';
 let E='';
-const estado=()=>forcado||(Date.now()<T_LIVE?'antes':Date.now()<T_FIM?'ao-vivo':'depois');
+const estado=()=>forcado||(Date.now()<T_SALA?'antes':Date.now()<T_LIVE?'sala':Date.now()<T_FIM?'ao-vivo':'depois');
 const TX={
  antes:{e:'Edital publicado em 18/12 · banca FGV',h:'Saiu o edital da <span>RECEITA FEDERAL</span>',s:'Quarta, 23/12, às 20h, ao vivo e gratuito: o Prof. <b>Vinícius Ferraz Neves</b> e <b>Thiago Telis</b>, da <b class="jd">Jurisprudência Descomplicada</b>, mostram o que o edital cobra e como estudar até a prova. Para Auditor-Fiscal e Analista-Tributário.'},
+ sala:{e:'A sala está aberta · começa às 20h',h:'É hoje: o edital da <span>RECEITA FEDERAL</span>',s:'A live começa às 20h. Entre agora e deixe a sala aberta: o Prof. <b>Vinícius Ferraz Neves</b> e <b>Thiago Telis</b>, da <b class="jd">Jurisprudência Descomplicada</b>, mostram o que o edital cobra e como estudar até a prova.'},
  'ao-vivo':{e:'Estamos ao vivo agora',h:'Estamos ao vivo: o edital da <span>RECEITA FEDERAL</span>',s:'Entre agora. O Prof. <b>Vinícius Ferraz Neves</b> com <b>Thiago Telis</b>, da <b class="jd">Jurisprudência Descomplicada</b>.'},
  depois:{e:'Edital publicado · prova em 21/03/2027',h:'A Contabilidade da <span>RECEITA FEDERAL</span> do jeito que a FGV cobra',s:'<b>Fluente em FGV</b> + <b class="jd">Jurisprudência Descomplicada</b>: 39 aulas, 8 provas da FGV corrigidas e a jurisprudência do STF e do STJ comentada. Para Auditor-Fiscal e Analista-Tributário.'}};
 const cta=(lugar,form)=>{const g=lugar==='menu'?'':' g';
  if(E==='antes')return `<a class="b zapb${g}" href="${GRUPO}" data-destino="grupo" data-lugar="${lugar}" rel="noopener">${I('zap')}${g?'Entrar no grupo da live':'Entrar no grupo'}</a>`+(form?'<button type="button" class="lk" data-form>Prefiro receber o aviso por e-mail</button>':'');
+ if(E==='sala')return `<a class="b esc${g}" href="${LIVE_URL}" data-destino="youtube" data-lugar="${lugar}" target="_blank" rel="noopener">${I('pl')}${g?'Entrar na sala da live':'Entrar na sala'}</a>`+(form?`<a class="lk" href="${GRUPO}" data-destino="grupo" data-lugar="${lugar}" rel="noopener">Entrar no grupo do WhatsApp</a>`:'');
  if(E==='ao-vivo')return `<a class="b esc${g}" href="${LIVE_URL}" data-destino="youtube" data-lugar="${lugar}" target="_blank" rel="noopener">${I('pl')}${g?'Entrar na live agora':'Entrar na live'}</a>`;
  return `<a class="b ver${g}" href="${CHECKOUT+lugar}" target="_blank" rel="noopener">${g?'Quero o Fluente em FGV + jD':'Quero o pacote'}</a>`+(lugar==='topo'&&LIVE_VIDEO?`<a class="lk" href="${LIVE_URL}" data-destino="youtube" data-lugar="gravacao" target="_blank" rel="noopener">Assistir à gravação da live</a>`:'')};
 const topo=()=>{const t=TX[E];return `<span class="etq"><i></i>${t.e}</span><h1>${t.h}</h1><p class="sub">${t.s}</p>`
- +(E==='antes'?`<div><div class="cont" role="timer" aria-label="Tempo até a live">${[['d','dias'],['h','horas'],['m','min'],['s','seg']].map(([k,n])=>`<div><b data-c="${k}">--</b><small>${n}</small></div>`).join('')}</div></div>`:'')
+ +(E==='antes'||E==='sala'?`<div><div class="cont" role="timer" aria-label="Tempo até a live">${[['d','dias'],['h','horas'],['m','min'],['s','seg']].map(([k,n])=>`<div><b data-c="${k}">--</b><small>${n}</small></div>`).join('')}</div></div>`:'')
  +(E==='depois'?'<p class="preco">12× de <b>R$ 51,40</b> ou R$ 497,00 à vista<br>6 meses de acesso, contados da data da compra · Garantia de 7 dias</p>':'')
- +`<div class="cta" data-lugar="topo" data-comform></div>`+(E==='antes'?'<p class="nota">Gratuito. O link da live chega no grupo do WhatsApp.</p>':'')};
+ +`<div class="cta" data-lugar="topo" data-comform></div>`+(E==='antes'?'<p class="nota">Gratuito. O link da live chega no grupo do WhatsApp.</p>':E==='depois'?'':'<p class="nota">Gratuito, ao vivo no YouTube.</p>')};
 const dois=n=>(n<10?'0':'')+n;
 const relogio=()=>{const d=Math.max(0,Math.floor((T_LIVE-Date.now())/1000)),v={d:Math.floor(d/86400),h:dois(Math.floor(d%86400/3600)),m:dois(Math.floor(d%3600/60)),s:dois(d%60)};for(const k in v)$$(`[data-c="${k}"]`).forEach(x=>x.textContent=v[k])};
 const aplicar=()=>{const e=estado();if(e===E)return;E=e;document.documentElement.dataset.estado=E;
