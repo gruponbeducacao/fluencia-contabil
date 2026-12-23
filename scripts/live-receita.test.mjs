@@ -41,7 +41,16 @@ test('o grupo é o Turbo, o mesmo em todos os botões', () => {
 test('estados: a live é em 23/12/2026, das 20h às 23h de Brasília, e ?estado= força', () => {
   assert.match(script, /new Date\('2026-12-23T20:00:00-03:00'\)/);
   assert.match(script, /new Date\('2026-12-23T23:00:00-03:00'\)/);
-  assert.match(script, /estado=\(antes\|ao-vivo\|depois\)/);
+  assert.match(script, /estado=\(antes\|sala\|ao-vivo\|depois\)/);
+});
+
+test('a sala do YouTube abre às 19h45: cada horário dá o estado certo', () => {
+  const datas = script.match(/const T_SALA=[^\n]+;/)[0], regra = script.match(/const estado=\(\)=>[^\n]+;/)[0];
+  const em = (hora, forcado = '') => new Function('forcado', 'agora',
+    `${datas.replaceAll('new Date(', 'new globalThis.Date(')}const Date={now:()=>agora};${regra}return estado()`)(forcado, new Date(`2026-12-23T${hora}-03:00`).getTime());
+  for (const [hora, esperado] of [['19:44:59', 'antes'], ['19:45:00', 'sala'], ['19:59:59', 'sala'], ['20:00:00', 'ao-vivo'],
+    ['22:59:59', 'ao-vivo'], ['23:00:00', 'depois']]) assert.equal(em(hora), esperado, hora);
+  assert.equal(em('12:00:00', 'sala'), 'sala');
 });
 
 test('o formulário grava no mesmo Apps Script e na mesma origem da /receita-federal', () => {
