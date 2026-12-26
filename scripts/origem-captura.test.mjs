@@ -92,7 +92,7 @@ test('objeto inválido de origem usa a URL e não serializa objetos como parâme
 });
 
 const CAMPOS_DO_LEAD = ['pt_source', 'pt_medium', 'pt_campaign', 'pt_content', 'pt_term', 'pt_src',
-  'pt_pagina', 'pt_referrer', 'pt_em', 'entrada', 'ut_em', 'fbclid', 'gclid'];
+  'pt_pagina', 'pt_referrer', 'pt_em', 'entrada', 'ut_em', 'fbclid', 'gclid', 'gestos'];
 
 test('o formulário leva primeiro e último toque, id do clique e página de entrada', async () => {
   const storage = new Map(), local = new Map();

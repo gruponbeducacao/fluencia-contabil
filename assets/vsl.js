@@ -63,6 +63,8 @@
       vsl_version: version, video_id: video, video_duration: duration,
       video_position: Math.round(currentTime || 0), watched_seconds: Math.round(watched()),
       watched_percent: Math.min(100, Math.floor(watched() / duration * 100))});
+    // Metade do vídeo vai com o contato, se a pessoa deixar (assets/origem.js).
+    if (name === 'vsl_50' && window.FC_ORIGEM && window.FC_ORIGEM.anotarGesto) window.FC_ORIGEM.anotarGesto('video');
     save();
   }
   function resetSample() { previousTime = null; previousWall = null; }
