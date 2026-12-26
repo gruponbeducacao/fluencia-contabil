@@ -42,11 +42,12 @@ test('diz o prazo de acesso, a garantia e que o resto do curso abre 7 dias depoi
   assert.match(texto, /módulos 2 a 5 abrem 7 dias depois da compra/);
 });
 
-test('as fotos dos professores têm medidas (sem elas a do professor não carregava)', () => {
+test('as fotos dos professores têm medidas e carregam junto com a página (a do professor não aparecia)', () => {
   for (const f of ['prof', 'thiago']) {
     const tag = semEstilo.match(new RegExp(`<img[^>]*/${f}\\.webp"[^>]*>`));
     assert.ok(tag, `falta a foto ${f}`);
     assert.match(tag[0], /width="\d+" height="\d+"/, f);
+    assert.doesNotMatch(tag[0], /loading="lazy"/, `${f}: a foto tem de carregar junto com a página`);
   }
 });
 
