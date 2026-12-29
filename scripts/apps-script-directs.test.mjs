@@ -41,6 +41,14 @@ test('só o direct do Instagram toma o desvio', () => {
   for (const p of [{}, null, { origem: 'newsletter' }, { origem: 'lives_form' }]) assert.equal(ctx.ehDirectDoInstagram_(p), false);
 });
 
+test('lê o corpo em JSON; corpo torto vira nada, sem erro', () => {
+  const { ctx } = planilha();
+  const ler = (contents) => ({ ...ctx.corpoDoDirect_({ postData: { contents } }) });
+  assert.deepEqual(ler('{"email":"a+b@example.invalid"}'), { email: 'a+b@example.invalid' });
+  for (const torto of ['', 'null', '{"email":', 'email=a']) assert.deepEqual(ler(torto), {});
+  assert.deepEqual({ ...ctx.corpoDoDirect_({}) }, {});
+});
+
 test('grava data, e-mail, conta e gesto, e nada do que veio a mais', () => {
   const { ctx, abas } = planilha();
   assert.equal(mandar(ctx, { email: ' Pessoa@Example.invalid ', instagram: '@Pessoa.10', gesto: 'story', texto: 'segredo' }).ok, true);

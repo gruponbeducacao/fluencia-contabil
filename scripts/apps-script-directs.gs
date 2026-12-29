@@ -11,7 +11,10 @@
  * 1. O desvio, no `doPost` do Código.gs, ANTES da validação do e-mail (quem manda direct
  *    nem sempre deixou o e-mail no ManyChat):
  *
- *      if (ehDirectDoInstagram_(p)) return registrarDirect_(p);
+ *      if (ehDirectDoInstagram_(p)) return registrarDirect_(corpoDoDirect_(e));
+ *
+ *    No endereço vai só `?origem=instagram_direct`. O e-mail e a conta vêm no corpo, em
+ *    JSON: endereço fica em registro de servidor, e dado pessoal não pode estar nele.
  *
  *    Só vale depois de publicar uma versão nova na implantação ativa.
  *
@@ -24,6 +27,14 @@ var DIRECTS_DIAS_NA_PLANILHA_ = 7;
 
 function ehDirectDoInstagram_(p) {
   return String((p && p.origem) || '').trim().toLowerCase() === 'instagram_direct';
+}
+
+function corpoDoDirect_(e) {
+  try {
+    return JSON.parse(e.postData.contents) || {};
+  } catch (err) {
+    return {};
+  }
 }
 
 /** O endereço é público: só entra o que tem forma de e-mail ou de nome de usuário. */
