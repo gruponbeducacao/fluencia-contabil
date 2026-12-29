@@ -1,6 +1,6 @@
 {
-  "geradoEm": "2026-12-19T07:23:40.201Z",
-  "total": 35,
+  "geradoEm": "2026-12-29T07:24:29.587Z",
+  "total": 36,
   "editais": [
     {
       "concursoSlug": "secretaria-da-fazenda-do-estado-do-ceara-sefaz-ce",
@@ -36,19 +36,19 @@
       ]
     },
     {
-      "concursoSlug": "unificado-ma-2026",
-      "orgao": "Governo do Estado do Maranhão — Secretaria de Estado da Administração (SEAD) / Secretaria de Estado do Planejamento e Orçamento (SEPLAN)",
-      "cargo": "Analista de Planejamento e Finanças Públicas – Finanças e Controle (SEPLAN, código 30)",
-      "banca": "FCC",
-      "esfera": "ESTADUAL",
-      "uf": "MA",
-      "area": "ADMINISTRACAO_PUBLICA",
-      "dataProva": "2027-04-04",
-      "linkOficial": "https://www.concursosfcc.com.br/concursos/seadm226/",
+      "concursoSlug": "bacen-2026",
+      "orgao": "Banco Central do Brasil (BCB)",
+      "cargo": "Auditor – Perfil 1: Supervisão do Sistema Financeiro Nacional",
+      "banca": "FGV",
+      "esfera": "FEDERAL",
+      "uf": null,
+      "area": "REGULADORAS",
+      "dataProva": "2027-04-11",
+      "linkOficial": "https://conhecimento.fgv.br/concursos/bcb26",
       "disciplinas": [
         {
-          "rotulo": "Contabilidade geral",
-          "pct": 65
+          "rotulo": "Contabilidade de Instituições Financeiras",
+          "pct": 64
         }
       ]
     },
@@ -70,19 +70,19 @@
       ]
     },
     {
-      "concursoSlug": "receita-federal-2026",
-      "orgao": "Ministério da Fazenda — Secretaria Especial da Receita Federal do Brasil (RFB)",
-      "cargo": "Analista-Tributário",
-      "banca": "FGV",
-      "esfera": "FEDERAL",
-      "uf": null,
-      "area": "FISCAL",
-      "dataProva": "2027-03-21",
-      "linkOficial": "https://conhecimento.fgv.br/concursos/rfb26",
+      "concursoSlug": "unificado-ma-2026",
+      "orgao": "Governo do Estado do Maranhão — Secretaria de Estado da Administração (SEAD) / Secretaria de Estado do Planejamento e Orçamento (SEPLAN)",
+      "cargo": "Analista de Planejamento e Finanças Públicas – Finanças e Controle (SEPLAN, código 30)",
+      "banca": "FCC",
+      "esfera": "ESTADUAL",
+      "uf": "MA",
+      "area": "ADMINISTRACAO_PUBLICA",
+      "dataProva": "2027-04-04",
+      "linkOficial": "https://www.concursosfcc.com.br/concursos/seadm226/",
       "disciplinas": [
         {
-          "rotulo": "Contabilidade Geral",
-          "pct": 100
+          "rotulo": "Contabilidade geral",
+          "pct": 65
         }
       ]
     },
@@ -100,6 +100,23 @@
         {
           "rotulo": "Contabilidade Geral e Avançada",
           "pct": 97
+        }
+      ]
+    },
+    {
+      "concursoSlug": "receita-federal-2026",
+      "orgao": "Ministério da Fazenda — Secretaria Especial da Receita Federal do Brasil (RFB)",
+      "cargo": "Analista-Tributário",
+      "banca": "FGV",
+      "esfera": "FEDERAL",
+      "uf": null,
+      "area": "FISCAL",
+      "dataProva": "2027-03-21",
+      "linkOficial": "https://conhecimento.fgv.br/concursos/rfb26",
+      "disciplinas": [
+        {
+          "rotulo": "Contabilidade Geral",
+          "pct": 100
         }
       ]
     },
@@ -191,6 +208,23 @@
     {
       "concursoSlug": "petrobras-transporte-s-a-transpetro",
       "orgao": "Petrobras Transporte S.A. – TRANSPETRO",
+      "cargo": "Profissional Transpetro de Nível Superior – Júnior — Ênfase 1: Administração",
+      "banca": "CESGRANRIO",
+      "esfera": "FEDERAL",
+      "uf": "RJ",
+      "area": "EMPRESAS_PUBLICAS",
+      "dataProva": "2026-11-29",
+      "linkOficial": "https://concursos.cesgranrio.org.br/portal/avaliacoes/22",
+      "disciplinas": [
+        {
+          "rotulo": "CONTABILIDADE",
+          "pct": 100
+        }
+      ]
+    },
+    {
+      "concursoSlug": "petrobras-transporte-s-a-transpetro",
+      "orgao": "Petrobras Transporte S.A. – TRANSPETRO",
       "cargo": "Profissional Transpetro de Nível Superior – Júnior — Ênfase 13: Contabilidade",
       "banca": "CESGRANRIO",
       "esfera": "FEDERAL",
@@ -205,23 +239,6 @@
         },
         {
           "rotulo": "LEGISLAÇÃO SOCIETÁRIA",
-          "pct": 100
-        }
-      ]
-    },
-    {
-      "concursoSlug": "petrobras-transporte-s-a-transpetro",
-      "orgao": "Petrobras Transporte S.A. – TRANSPETRO",
-      "cargo": "Profissional Transpetro de Nível Superior – Júnior — Ênfase 1: Administração",
-      "banca": "CESGRANRIO",
-      "esfera": "FEDERAL",
-      "uf": "RJ",
-      "area": "EMPRESAS_PUBLICAS",
-      "dataProva": "2026-11-29",
-      "linkOficial": "https://concursos.cesgranrio.org.br/portal/avaliacoes/22",
-      "disciplinas": [
-        {
-          "rotulo": "CONTABILIDADE",
           "pct": 100
         }
       ]
