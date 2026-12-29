@@ -1,5 +1,5 @@
 /**
- * directs_do_instagram.gs — quem respondeu story ou mandou direct (ADR-125 do Gestão).
+ * directs_do_instagram.gs — quem respondeu story ou mandou direct (ADR-128 do Gestão).
  *
  * Arquivo AUTÔNOMO, para o projeto "Leads Capture — Unified". O ManyChat avisa por uma
  * Solicitação externa; o Gestão lê a aba `Directs` e liga ao cadastro da pessoa. Coberto
