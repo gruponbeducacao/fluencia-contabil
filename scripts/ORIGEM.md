@@ -124,7 +124,10 @@ interceptada), `aula-ao-vivo.html`, `aula-sefaz-sc.html`, `aula-transpetro.html`
 `toda página que posta no Apps Script manda os campos de toque` reprova página
 nova que poste sem eles.
 
-## Gestos nas páginas de venda — só publicar com a Política v2.1 no ar
+## Gestos nas páginas de venda (Política v2.2)
+
+Publicado por decisão do Vinícius em 29/12/2026, antes de o texto da v2.2 estar no ar.
+A v2.1 trata só das frases do Fluí e não cobre estes gestos.
 
 O `origem.js` guarda, em `localStorage` (`fc_gestos`), a data mais recente de quatro
 gestos: `video` (metade do vídeo da assinatura), `quiz` (chegou ao resultado),

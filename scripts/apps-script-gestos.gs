@@ -1,8 +1,8 @@
 /**
  * gestos_das_paginas.gs — o que a pessoa fez nas páginas de venda (ADR-100 do Gestão).
  *
- * Arquivo AUTÔNOMO, para o projeto "Leads Capture — Unified". SÓ PUBLICAR com a
- * Política de Privacidade v2.1 no ar. Não substitui nada do Código.gs.
+ * Arquivo AUTÔNOMO, para o projeto "Leads Capture — Unified". Coberto
+ * pela Política de Privacidade v2.2. Não substitui nada do Código.gs.
  *
  * Duas partes:
  *

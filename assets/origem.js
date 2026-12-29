@@ -7,7 +7,7 @@
    Desde 24/11/2026 também guarda o primeiro e o último toque da pessoa
    (localStorage `fc_toques`, 90 dias) para os formulários de captura. Isso
    não muda nada no checkout: a Kiwify continua recebendo a origem da sessão.
-   Desde a Política v2.1 guarda também o que a pessoa fez nas páginas de venda
+   Desde 29/12/2026 guarda também o que a pessoa fez nas páginas de venda
    (localStorage `fc_gestos`, 14 dias). Só sai do navegador se ela deixar o contato. */
 (function () {
   'use strict';
@@ -167,7 +167,7 @@
     }
   } catch (e) { toquesDaPagina = null; }
 
-  /* ---------- Gestos nas páginas de venda (Política v2.1) ----------
+  /* ---------- Gestos nas páginas de venda (Política v2.2) ----------
      Viu metade do vídeo, terminou o quiz, chegou ao preço, tocou em comprar.
      De cada um fica só a data mais recente, por 14 dias, neste navegador. Vai
      no corpo do formulário, no campo `gestos`: `video=<ISO>;preco=<ISO>`. Quem

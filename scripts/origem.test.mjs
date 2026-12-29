@@ -358,7 +358,7 @@ test('checkout continua igual: o registro de toques não entra no link da Kiwify
   }
 });
 
-// ---- Gestos nas páginas de venda (Política v2.1) ----
+// ---- Gestos nas páginas de venda (Política v2.2) ----
 const iso = (ms) => new Date(ms).toISOString();
 
 test('gestos: vão no formulário com a data de cada um, na ordem do contrato', () => {
