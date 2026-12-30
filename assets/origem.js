@@ -2,19 +2,20 @@
    Preserva a origem na sessão, entre páginas públicas e até a Kiwify.
    O GTM continua sendo o único emissor de tags: checkout_click é intenção
    de compra (ClicouComprar), não InitiateCheckout nem Purchase.
-   Não grava cookies nem chama serviços externos. Falha de storage/pixel
-   não pode impedir a navegação.
+   Não grava cookies. Falha de storage/pixel não pode impedir a navegação.
    Desde 24/11/2026 também guarda o primeiro e o último toque da pessoa
    (localStorage `fc_toques`, 90 dias) para os formulários de captura. Isso
    não muda nada no checkout: a Kiwify continua recebendo a origem da sessão.
    Desde 29/12/2026 guarda também o que a pessoa fez nas páginas de venda
-   (localStorage `fc_gestos`, 14 dias). Só sai do navegador se ela deixar o contato. */
+   (localStorage `fc_gestos`, 14 dias). Só sai do navegador se ela deixar o contato.
+   Desde 30/12/2026 conta o primeiro toque no botão do grupo de cada lançamento: é a
+   única coisa que sai daqui sozinha, e não diz quem tocou. */
 (function () {
   'use strict';
 
   if (window.FC_ORIGEM && window.FC_ORIGEM.instalada) return;
   var CHAVE = 'fc_origem';
-  var VERSAO = 'origem-js-2026-12-26';
+  var VERSAO = 'origem-js-2026-12-30';
   var GUARDAR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
                  'src', 'sck', 'fbclid', 'gclid'];
   var HERDA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'src', 'sck', 'fbclid', 'gclid'];
@@ -231,6 +232,60 @@
     } catch (e) {}
   }
 
+  /* ---------- Toque no botão do grupo (ADR-133 do Gestão) ----------
+     Uma vez por navegador e por lançamento, vai para a planilha: a etiqueta da
+     campanha e a origem (utm_source). Nada que identifique a pessoa. A página de um
+     lançamento diz de qual ela é em <meta name="fc-campanha" content="etiqueta">:
+     assim conta também quem chegou pelo e-mail ou pela bio. */
+  var CHAVE_GRUPO = 'fc_grupo';
+  var VALIDADE_GRUPO = 90 * 24 * 60 * 60 * 1000;
+  var CONTAGEM = 'https://script.google.com/macros/s/AKfycbx8lWrX5F0IByv0JEJ0iBGPjtLto7f2VxDHIh0uT0gZtvoj8EDVx0NFiriou-Dt0cxh/exec';
+  var gruposDaPagina = {};
+
+  // A mesma grafia que o Gestão aceita: minúsculas, números, ponto, hífen e sublinhado.
+  function etiquetaLimpa(v) {
+    return /^[a-z0-9][a-z0-9._-]{0,119}$/.test(String(v || '')) ? String(v) : '';
+  }
+
+  function gruposValidos(bruto, agora) {
+    var limpo = {};
+    if (!bruto || typeof bruto !== 'object') return limpo;
+    Object.keys(bruto).forEach(function (k) {
+      var em = bruto[k];
+      if (etiquetaLimpa(k) && typeof em === 'number' && em <= agora + 86400000 && agora - em <= VALIDADE_GRUPO) limpo[k] = em;
+    });
+    return limpo;
+  }
+
+  function toqueNoGrupo() {
+    try {
+      if (PUBLICOS.indexOf(window.location.hostname) === -1) return;
+      var meta = document.querySelector('meta[name="fc-campanha"]');
+      var daPagina = etiquetaLimpa(meta && meta.getAttribute('content'));
+      var daVisita = etiquetaLimpa(origem.utm_campaign);
+      var lancamento = daPagina || daVisita;
+      if (!lancamento || gruposDaPagina[lancamento]) return;
+      var agora = Date.now(), contados = {};
+      try { contados = gruposValidos(JSON.parse(window.localStorage.getItem(CHAVE_GRUPO) || 'null'), agora); } catch (e) {}
+      if (contados[lancamento]) return;
+      gruposDaPagina[lancamento] = contados[lancamento] = agora;
+      try { window.localStorage.setItem(CHAVE_GRUPO, JSON.stringify(contados)); } catch (e) {}
+      // A frente do anúncio (`etiqueta-quente`) é do mesmo lançamento, e diz mais.
+      var frente = daVisita.indexOf(lancamento + '-') === 0;
+      // keepalive: a página troca de endereço logo em seguida.
+      window.fetch(CONTAGEM, {
+        method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true,
+        body: new URLSearchParams({
+          origem: 'toque_no_grupo', campanha: frente ? daVisita : lancamento, utm_source: valorLimpo(origem.utm_source)
+        })
+      })['catch'](function () {});
+    } catch (e) {}
+  }
+
+  function ehDoGrupo(a) {
+    try { return new URL(a.href, window.location.href).hostname === 'chat.whatsapp.com'; } catch (e) { return false; }
+  }
+
   function emIso(ms) {
     try { return new Date(ms).toISOString(); } catch (e) { return ''; }
   }
@@ -350,7 +405,9 @@
     try {
       if (ev.type === 'auxclick' ? ev.button !== 1 : ev.button !== undefined && ev.button !== 0) return;
       var alvo = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-      if (!alvo || !reescrever(alvo)) return;
+      if (!alvo) return;
+      if (ehDoGrupo(alvo)) { if (ev.isTrusted !== false) toqueNoGrupo(); return; }
+      if (!reescrever(alvo)) return;
       anotarGesto('comprar');
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'checkout_click', cta_location: posicao(alvo), pagina: window.location.pathname });
@@ -383,7 +440,7 @@
   window.FC_ORIGEM = {
     origem: origem, versao: VERSAO, instalada: true,
     camposDoLead: camposDoLead, anexarCamposDoLead: anexarCamposDoLead, contextoDoLead: contextoDoLead,
-    anotarGesto: anotarGesto, observarPreco: observarPreco
+    anotarGesto: anotarGesto, observarPreco: observarPreco, toqueNoGrupo: toqueNoGrupo
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aoCarregar, { once: true });
   else aoCarregar();

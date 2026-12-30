@@ -143,3 +143,27 @@ gestos: `video` (metade do vídeo da assinatura), `quiz` (chegou ao resultado),
 - Página de venda nova: basta a seção do preço ter `id="oferta"`.
 - O Dicionário segue com a cópia de 24/11/2026. Ele não tem quiz nem vídeo de venda, e
   o que fica guardado num domínio não chega ao outro.
+
+## Toque no botão do grupo (30/12/2026)
+
+O `origem.js` conta o primeiro toque de cada navegador num link de `chat.whatsapp.com`
+e manda ao mesmo Apps Script dos formulários. É a única coisa que ele envia sozinho, e
+não diz quem tocou: só a etiqueta da campanha e a `utm_source`.
+
+- **Página de lançamento novo:** declarar a etiqueta da campanha do Gestão no `<head>`:
+  `<meta name="fc-campanha" content="relancamento-receita-2312">`. Sem ela, só conta quem
+  chegou com a `utm_campaign` do lançamento; quem veio do e-mail, da bio ou direto fica fora.
+  O teste `origem.test.mjs` reprova página nova com botão do grupo e sem a declaração.
+- Uma vez por lançamento, por 90 dias (`localStorage` `fc_grupo`). A frente do anúncio
+  (`etiqueta-quente`) vai como veio, e conta para o mesmo lançamento. Na página sem a
+  declaração, a conta é por etiqueta: quem volta por outra frente conta de novo.
+- Página que abre o grupo sozinha depois do formulário chama `FC_ORIGEM.toqueNoGrupo()`.
+- Só no site oficial. Sem etiqueta nenhuma, nada é enviado.
+- **Publicar o Apps Script antes do site.** O navegador guarda que já contou antes de saber se
+  chegou: se o endereço ainda não aceitar o toque, aquela pessoa fica 90 dias sem contar.
+- Toque de teste sem gerar Lead na Meta: na página publicada, pelo console,
+  `FC_ORIGEM.toqueNoGrupo()`. O clique no botão também dispara o `lead_capturado`.
+- A planilha grava na aba `Toques no grupo` (`scripts/apps-script-toques-no-grupo.gs`), uma
+  linha por toque, e o Gestão soma (ADR-133 de lá).
+- O endereço é público, como o dos formulários: dá para forjar toque. O número serve para
+  comparar canais, e o lead da campanha continua sendo o da Meta.

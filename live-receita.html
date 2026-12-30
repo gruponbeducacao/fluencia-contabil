@@ -10,6 +10,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-MGQFHR5J');</script>
 <!-- End Google Tag Manager -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="fc-campanha" content="relancamento-receita-2312">
 <meta name="theme-color" content="#0A1634">
 <title>Saiu o edital da Receita Federal · Live gratuita na quarta, 23/12, às 20h · Fluência Contábil + Jurisprudência Descomplicada</title>
 <meta name="description" content="Live gratuita na quarta, 23/12, às 20h: o que o edital da Receita Federal (banca FGV) cobra em Contabilidade e como estudar até a prova. Fluência Contábil e Jurisprudência Descomplicada, para Auditor-Fiscal e Analista-Tributário.">
@@ -1032,6 +1033,7 @@ const marcar=(c,v)=>{c.setAttribute('aria-invalid',v?'false':'true');return v};
 const falhar=(msg,campo)=>{erro.textContent=msg;erro.hidden=false;enviar.disabled=false;enviar.textContent=ROTULO;[nome,tel,email].forEach(c=>{c.readOnly=false});(campo||enviar).focus()};
 const confirmado=()=>{try{localStorage.setItem('fc_live_receita_2312','1')}catch(_){}
  enviar.textContent='Pronto! Abrindo o grupo…';
+ try{window.FC_ORIGEM.toqueNoGrupo()}catch(_){}   /* quem se cadastra vai para o grupo sem tocar no botão */
  /* o lead sai pelo GTM (gatilho lead_capturado); depois vai para o grupo. Sem GTM, 1,6 s */
  let foi=false;const ir=()=>{if(foi)return;foi=true;location.href=GRUPO};
  try{if(window.dataLayer&&window.google_tag_manager)push({event:'lead_capturado',origem:'operacao_receita_2026',pagina:'live-receita',eventCallback:ir,eventTimeout:1500});
@@ -1058,6 +1060,6 @@ form.addEventListener('submit',ev=>{ev.preventDefault();if(ocupado)return;erro.h
   .finally(()=>clearTimeout(limite))});
 })();
 </script>
-<script src="assets/origem.js?v=20261226" defer></script>
+<script src="assets/origem.js?v=20261230" defer></script>
 </body>
 </html>

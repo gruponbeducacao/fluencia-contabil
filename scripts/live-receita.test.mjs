@@ -142,3 +142,10 @@ test('conta com o armazenamento bloqueado e ao abrir em outra aba; o YouTube nã
   c.clica('youtube');
   assert.equal(c.leads().length, 0);
 });
+
+test('o toque no grupo conta para o lançamento, venha a pessoa de onde vier', () => {
+  const declarada = html.match(/<meta name="fc-campanha" content="([^"]+)">/)?.[1];
+  assert.equal(declarada, html.match(/pay\.kiwify\.com\.br\/OQNM9IA\?[^'"]*utm_campaign=([\w-]+)/)[1]);
+  // Quem se cadastra é levado ao grupo pela página, sem tocar no botão.
+  assert.match(script, /const confirmado=[\s\S]*?FC_ORIGEM\.toqueNoGrupo\(\)[\s\S]*?location\.href=GRUPO/);
+});
