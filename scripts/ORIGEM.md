@@ -2,7 +2,7 @@
 
 `assets/origem.js` captura a campanha na entrada, mantém a origem na sessão e
 prepara os links para o checkout. Todas as páginas públicas com GTM devem carregar
-uma única cópia, com caminho relativo e a versão atual (`?v=20261124`). Isso inclui
+uma única cópia, com caminho relativo e a versão atual (`?v=20261226`). Isso inclui
 páginas sem botão de compra: uma visita ao blog pode continuar até uma oferta.
 
 ## Contrato
@@ -123,3 +123,23 @@ interceptada), `aula-ao-vivo.html`, `aula-sefaz-sc.html`, `aula-transpetro.html`
 `subscribeNewsletter()` de `blog.html` e dos posts. O teste
 `toda página que posta no Apps Script manda os campos de toque` reprova página
 nova que poste sem eles.
+
+## Gestos nas páginas de venda (Política v2.2)
+
+Publicado por decisão do Vinícius em 29/12/2026, antes de o texto da v2.2 estar no ar.
+A v2.1 trata só das frases do Fluí e não cobre estes gestos.
+
+O `origem.js` guarda, em `localStorage` (`fc_gestos`), a data mais recente de quatro
+gestos: `video` (metade do vídeo da assinatura), `quiz` (chegou ao resultado),
+`preco` (a seção `#oferta`, ou o preço no quiz, apareceu na tela) e `comprar`
+(tocou num link de checkout). Vencem em 14 dias.
+
+- Vão no campo `gestos` do formulário: `video=<ISO>;preco=<ISO>`. Vazio quando não há.
+- Quem não deixa o contato nunca tem isto enviado. O checkout, o `dataLayer` e a
+  Meta não recebem nada novo.
+- A planilha grava na coluna `Gestos` (`scripts/apps-script-gestos.gs`), que é
+  apagada depois de 7 dias. O Gestão guarda por 90 dias e só lê com a chave
+  `COLETA_DA_POLITICA_2_1` ligada (ADR-100 de lá).
+- Página de venda nova: basta a seção do preço ter `id="oferta"`.
+- O Dicionário segue com a cópia de 24/11/2026. Ele não tem quiz nem vídeo de venda, e
+  o que fica guardado num domínio não chega ao outro.

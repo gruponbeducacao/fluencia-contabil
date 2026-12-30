@@ -192,7 +192,7 @@ test('todas as páginas públicas com GTM carregam uma única cópia atual do sc
     const referencias = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']*assets\/origem\.js[^"']*)["'][^>]*>/g)];
     assert.equal(referencias.length, 1, `${arquivo}: uma única inclusão`);
     const referencia = referencias[0][1];
-    assert.equal(referencia.split('?')[1], 'v=20261124', `${arquivo}: cache atualizado`);
+    assert.equal(referencia.split('?')[1], 'v=20261226', `${arquivo}: cache atualizado`);
     assert.equal(path.resolve(raiz, path.dirname(arquivo), referencia.split('?')[0]), path.join(raiz, 'assets', 'origem.js'));
   }
   assert.ok(conferidas > 0);
@@ -201,7 +201,7 @@ test('todas as páginas públicas com GTM carregam uma única cópia atual do sc
 /* ---------- Primeiro e último toque (contrato de 24/11/2026) ---------- */
 const DIA = 24 * 60 * 60 * 1000;
 const CAMPOS_DO_LEAD = ['pt_source', 'pt_medium', 'pt_campaign', 'pt_content', 'pt_term', 'pt_src',
-  'pt_pagina', 'pt_referrer', 'pt_em', 'entrada', 'ut_em', 'fbclid', 'gclid'];
+  'pt_pagina', 'pt_referrer', 'pt_em', 'entrada', 'ut_em', 'fbclid', 'gclid', 'gestos'];
 const site = 'https://fluenciacontabil.com.br';
 // Cada página é um carregamento novo do script, com o mesmo localStorage.
 const visita = (local, agora, url, extra = {}) => ensaio({ local, agoraInicial: agora, url, hrefs: [], ...extra });
@@ -356,4 +356,79 @@ test('checkout continua igual: o registro de toques não entra no link da Kiwify
     assert.equal(b.links[0].href, a.links[0].href, url);
     assert.equal(JSON.stringify(b.window.dataLayer), JSON.stringify(a.window.dataLayer));
   }
+});
+
+// ---- Gestos nas páginas de venda (Política v2.2) ----
+const iso = (ms) => new Date(ms).toISOString();
+
+test('gestos: vão no formulário com a data de cada um, na ordem do contrato', () => {
+  const local = new Map();
+  const e = visita(local, INSTANTE, `${site}/assinatura.html`, { hrefs: [checkout] });
+  assert.equal(e.window.FC_ORIGEM.camposDoLead().gestos, '', 'sem gesto, vai vazio');
+  e.window.FC_ORIGEM.anotarGesto('preco');
+  e.tempo(1000);
+  e.window.FC_ORIGEM.anotarGesto('video');
+  e.window.FC_ORIGEM.anotarGesto('inventado');
+  e.tempo(1000);
+  e.clicar();
+  const esperado = `video=${iso(INSTANTE + 1000)};preco=${iso(INSTANTE)};comprar=${iso(INSTANTE + 2000)}`;
+  assert.equal(e.window.FC_ORIGEM.camposDoLead().gestos, esperado);
+  // Outra página, dias depois, com o formulário.
+  const depois = visita(local, INSTANTE + 3 * DIA, `${site}/blog/dre.html`);
+  assert.equal(depois.window.FC_ORIGEM.anexarCamposDoLead(new URLSearchParams()).get('gestos'), esperado);
+  // O gesto repetido vale pela data mais nova.
+  depois.window.FC_ORIGEM.anotarGesto('preco');
+  assert.match(depois.window.FC_ORIGEM.camposDoLead().gestos, new RegExp(`preco=${iso(INSTANTE + 3 * DIA)}`));
+});
+
+test('gestos: vencem em 14 dias e saem do navegador só com a visita', () => {
+  const local = new Map([['fc_gestos', JSON.stringify({ video: INSTANTE, preco: INSTANTE + DIA })]]);
+  const e = visita(local, INSTANTE + 14 * DIA + 1, `${site}/blog/dre.html`);
+  assert.equal(e.window.FC_ORIGEM.camposDoLead().gestos, `preco=${iso(INSTANTE + DIA)}`);
+  assert.deepEqual(JSON.parse(local.get('fc_gestos')), { preco: INSTANTE + DIA });
+  visita(local, INSTANTE + 30 * DIA, `${site}/blog/dre.html`);
+  assert.equal(local.has('fc_gestos'), false);
+});
+
+test('gestos: registro estragado ou storage bloqueado não lança', () => {
+  for (const lixo of ['{', '[]', '42', '"x"', JSON.stringify({ video: 'ontem', preco: -1, quiz: INSTANTE + 5 * DIA, outro: INSTANTE })]) {
+    const e = visita(new Map([['fc_gestos', lixo]]), INSTANTE, `${site}/`);
+    assert.equal(e.window.FC_ORIGEM.camposDoLead().gestos, '', lixo);
+  }
+  const bloqueado = visita(new Map(), INSTANTE, `${site}/`, { localBloqueado: true });
+  bloqueado.window.FC_ORIGEM.anotarGesto('quiz');
+  assert.equal(bloqueado.window.FC_ORIGEM.camposDoLead().gestos, `quiz=${iso(INSTANTE)}`);
+});
+
+test('gestos: o preço conta uma vez, quando aparece na tela', () => {
+  const e = visita(new Map(), INSTANTE, `${site}/black.html`);
+  const olhos = [];
+  e.window.IntersectionObserver = class {
+    constructor(aviso, opcoes) { Object.assign(this, { aviso, opcoes, ligado: true }); olhos.push(this); }
+    observe(alvo) { this.alvo = alvo; }
+    disconnect() { this.ligado = false; }
+  };
+  e.window.FC_ORIGEM.observarPreco(null);
+  assert.equal(olhos.length, 0);
+  e.window.FC_ORIGEM.observarPreco({ id: 'oferta' });
+  assert.equal(olhos[0].opcoes.rootMargin, '0px 0px -40% 0px');
+  olhos[0].aviso([{ isIntersecting: false }]);
+  assert.equal(e.window.FC_ORIGEM.camposDoLead().gestos, '');
+  olhos[0].aviso([{ isIntersecting: true }]);
+  assert.equal(e.window.FC_ORIGEM.camposDoLead().gestos, `preco=${iso(INSTANTE)}`);
+  assert.equal(olhos[0].ligado, false);
+});
+
+test('gestos: não entram no link do checkout nem no dataLayer', () => {
+  const e = visita(new Map(), INSTANTE, `${site}/assinatura.html`, { hrefs: [checkout] });
+  e.window.FC_ORIGEM.anotarGesto('video');
+  e.clicar();
+  assert.doesNotMatch(e.links[0].href, /gesto|video/);
+  assert.deepEqual(e.window.dataLayer.map((x) => Object.keys(x).join()), ['event,cta_location,pagina']);
+});
+
+test('gestos: o quiz avisa o fim e procura um preço que existe na tela', () => {
+  const quiz = readFileSync(new URL('../quiz.html', import.meta.url), 'utf8');
+  assert.match(quiz, /if \(id === 'oferta'\) \{[\s\S]{0,400}anotarGesto\('quiz'\);\s+window\.FC_ORIGEM\.observarPreco\(box\.querySelector\('\.plano \.valor'\)\)/);
+  assert.match(quiz, /<div class="plano">[\s\S]{0,300}<div class="valor">/);
 });

@@ -907,7 +907,14 @@ function ir(id, semHistorico) {
   $('irPara').value = id;
   window.scrollTo({ top: 0, behavior: 'smooth' });
   fixoMonta();
-  if (id === 'oferta') track('quiz_oferta_vista', { plano_indicado: planoFinal(), prazo: DADOS.prazos[R.prazo].id });
+  if (id === 'oferta') {
+    track('quiz_oferta_vista', { plano_indicado: planoFinal(), prazo: DADOS.prazos[R.prazo].id });
+    // Vão com o contato, se a pessoa deixar (assets/origem.js).
+    if (window.FC_ORIGEM && window.FC_ORIGEM.anotarGesto) {
+      window.FC_ORIGEM.anotarGesto('quiz');
+      window.FC_ORIGEM.observarPreco(box.querySelector('.plano .valor'));
+    }
+  }
 }
 /* plano que a página indica: pelo prazo; se a trava é o preço, o anual desce para o semestral */
 function planoFinal() {
@@ -1031,6 +1038,6 @@ function aula01Fechar() { $('capOv').hidden = true; if (capFoco && capFoco.focus
   ir('abertura', true);
 })();
 </script>
-<script src="assets/origem.js?v=20261124" defer></script>
+<script src="assets/origem.js?v=20261226" defer></script>
 </body>
 </html>

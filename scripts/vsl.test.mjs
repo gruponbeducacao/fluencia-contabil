@@ -166,3 +166,9 @@ test('content_name diz qual oferta o vídeo vende, e a assinatura é o padrão',
   dicionario.send('panda_play', 0);
   assert.equal(dicionario.window.dataLayer[0].content_name, 'dicionario_2026_09');
 });
+test('metade assistida vira gesto uma vez; antes da metade, não', () => {
+  const r = run(), gestos = [];
+  r.window.FC_ORIGEM = { anotarGesto: g => gestos.push(g) };
+  r.send('panda_play', 0); r.watch(1, 45); assert.deepEqual(gestos, []);
+  r.watch(46, 90); assert.deepEqual(gestos, ['video']);
+});

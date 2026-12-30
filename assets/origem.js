@@ -6,13 +6,15 @@
    não pode impedir a navegação.
    Desde 24/11/2026 também guarda o primeiro e o último toque da pessoa
    (localStorage `fc_toques`, 90 dias) para os formulários de captura. Isso
-   não muda nada no checkout: a Kiwify continua recebendo a origem da sessão. */
+   não muda nada no checkout: a Kiwify continua recebendo a origem da sessão.
+   Desde 29/12/2026 guarda também o que a pessoa fez nas páginas de venda
+   (localStorage `fc_gestos`, 14 dias). Só sai do navegador se ela deixar o contato. */
 (function () {
   'use strict';
 
   if (window.FC_ORIGEM && window.FC_ORIGEM.instalada) return;
   var CHAVE = 'fc_origem';
-  var VERSAO = 'origem-js-2026-11-24';
+  var VERSAO = 'origem-js-2026-12-26';
   var GUARDAR = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
                  'src', 'sck', 'fbclid', 'gclid'];
   var HERDA = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'src', 'sck', 'fbclid', 'gclid'];
@@ -165,6 +167,70 @@
     }
   } catch (e) { toquesDaPagina = null; }
 
+  /* ---------- Gestos nas páginas de venda (Política v2.2) ----------
+     Viu metade do vídeo, terminou o quiz, chegou ao preço, tocou em comprar.
+     De cada um fica só a data mais recente, por 14 dias, neste navegador. Vai
+     no corpo do formulário, no campo `gestos`: `video=<ISO>;preco=<ISO>`. Quem
+     não deixa o contato nunca tem isto enviado. O Gestão lê estes nomes. */
+  var CHAVE_GESTOS = 'fc_gestos';
+  var VALIDADE_GESTOS = 14 * 24 * 60 * 60 * 1000;
+  var GESTOS = ['video', 'quiz', 'preco', 'comprar'];
+
+  function gestosValidos(bruto, agora) {
+    var limpo = {};
+    if (!bruto || typeof bruto !== 'object') return limpo;
+    GESTOS.forEach(function (g) {
+      var em = bruto[g];
+      if (typeof em === 'number' && isFinite(em) && em > 0 && em <= agora + 86400000 && agora - em <= VALIDADE_GESTOS) limpo[g] = em;
+    });
+    return limpo;
+  }
+
+  function guardarGestos(gestos) {
+    try {
+      if (Object.keys(gestos).length) window.localStorage.setItem(CHAVE_GESTOS, JSON.stringify(gestos));
+      else window.localStorage.removeItem(CHAVE_GESTOS);
+    } catch (e) {}
+  }
+
+  function gestosGuardados() {
+    try { return JSON.parse(window.localStorage.getItem(CHAVE_GESTOS) || 'null'); } catch (e) { return null; }
+  }
+
+  // Cópia em memória: com o storage bloqueado, vale o que foi feito nesta página.
+  var gestosDaPagina = {};
+  function lerGestos(agora) {
+    var g = gestosValidos(gestosGuardados(), agora), daqui = gestosValidos(gestosDaPagina, agora);
+    Object.keys(daqui).forEach(function (k) { if (!(g[k] > daqui[k])) g[k] = daqui[k]; });
+    return g;
+  }
+
+  function anotarGesto(nome) {
+    try {
+      if (GESTOS.indexOf(nome) === -1) return;
+      var agora = Date.now();
+      gestosDaPagina[nome] = agora;
+      guardarGestos(lerGestos(agora));
+    } catch (e) {}
+  }
+
+  // Tira o que venceu, mesmo que a pessoa só passe pelo blog.
+  try { if (gestosGuardados()) guardarGestos(lerGestos(Date.now())); } catch (e) {}
+
+  // Preço visto = o alvo passou da linha de 40% da tela, contada de baixo. É a
+  // mesma medida do `visualizou_oferta` da assinatura.html.
+  function observarPreco(alvo) {
+    try {
+      if (!alvo || !window.IntersectionObserver) return;
+      var olho = new window.IntersectionObserver(function (vistos) {
+        if (!vistos.some(function (v) { return v.isIntersecting; })) return;
+        olho.disconnect();
+        anotarGesto('preco');
+      }, { rootMargin: '0px 0px -40% 0px' });
+      olho.observe(alvo);
+    } catch (e) {}
+  }
+
   function emIso(ms) {
     try { return new Date(ms).toISOString(); } catch (e) { return ''; }
   }
@@ -173,10 +239,12 @@
   function camposDoLead() {
     var c = {
       pt_source: '', pt_medium: '', pt_campaign: '', pt_content: '', pt_term: '', pt_src: '',
-      pt_pagina: '', pt_referrer: '', pt_em: '', entrada: '', ut_em: '', fbclid: '', gclid: ''
+      pt_pagina: '', pt_referrer: '', pt_em: '', entrada: '', ut_em: '', fbclid: '', gclid: '', gestos: ''
     };
     try {
       var agora = Date.now();
+      var g = lerGestos(agora);
+      c.gestos = GESTOS.filter(function (k) { return g[k]; }).map(function (k) { return k + '=' + emIso(g[k]); }).join(';');
       var t = lerToques(agora) || registroValido(toquesDaPagina, agora);
       if (!t) return c;
       var p = t.primeiro, u = t.ultimo;
@@ -283,6 +351,7 @@
       if (ev.type === 'auxclick' ? ev.button !== 1 : ev.button !== undefined && ev.button !== 0) return;
       var alvo = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
       if (!alvo || !reescrever(alvo)) return;
+      anotarGesto('comprar');
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'checkout_click', cta_location: posicao(alvo), pagina: window.location.pathname });
     } catch (e) {}
@@ -293,6 +362,7 @@
     if (iniciou) return;
     iniciou = true;
     reescreverTodos();
+    try { observarPreco(document.getElementById('oferta')); } catch (e) {}
     // Só espera pelo cookie se a página tiver checkout. Os links novos são
     // cobertos pelo listener delegado, que também atualiza cookies tardios.
     if (Array.prototype.some.call(document.querySelectorAll('a[href]'), function (a) {
@@ -312,7 +382,8 @@
   // mesmo se o asset entrar duas vezes antes de DOMContentLoaded.
   window.FC_ORIGEM = {
     origem: origem, versao: VERSAO, instalada: true,
-    camposDoLead: camposDoLead, anexarCamposDoLead: anexarCamposDoLead, contextoDoLead: contextoDoLead
+    camposDoLead: camposDoLead, anexarCamposDoLead: anexarCamposDoLead, contextoDoLead: contextoDoLead,
+    anotarGesto: anotarGesto, observarPreco: observarPreco
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', aoCarregar, { once: true });
   else aoCarregar();
