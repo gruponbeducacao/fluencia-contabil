@@ -10,7 +10,7 @@ const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const fonte = readFileSync(new URL('../assets/origem.js', import.meta.url), 'utf8');
 const INSTANTE = 1788955200000;
 const checkout = 'https://pay.kiwify.com.br/oferta-sintetica?utm_source=site&utm_content=oferta';
-function ensaio({ url = 'https://fluenciacontabil.com.br/cursos.html', hrefs = [checkout], storage = new Map(), cookie = '', bloqueado = false, carregando = false, agoraInicial = INSTANTE, local = new Map(), localBloqueado = false, referrer = '' } = {}) {
+function ensaio({ url = 'https://fluenciacontabil.com.br/cursos.html', hrefs = [checkout], storage = new Map(), cookie = '', bloqueado = false, carregando = false, agoraInicial = INSTANTE, local = new Map(), localBloqueado = false, referrer = '', campanha = null, fetch: rede } = {}) {
   let agora = agoraInicial;
   const listeners = new Map();
   const timers = new Map();
@@ -20,13 +20,16 @@ function ensaio({ url = 'https://fluenciacontabil.com.br/cursos.html', hrefs = [
     referrer,
     readyState: carregando ? 'loading' : 'complete',
     querySelectorAll: () => links,
+    querySelector: (s) => (campanha && s === 'meta[name="fc-campanha"]' ? { getAttribute: () => campanha } : null),
     addEventListener(tipo, fn) {
       listeners.set(tipo, [...(listeners.get(tipo) || []), fn]);
     },
   };
   const falhaLocal = () => { if (localBloqueado) throw Error('localStorage bloqueado'); };
+  const enviados = [];
   const window = {
     location: new URL(url), dataLayer: [],
+    fetch: rede === undefined ? (para, opcoes) => { enviados.push({ para, ...opcoes, body: Object.fromEntries(opcoes.body) }); return Promise.reject(Error('sem rede')); } : rede,
     matchMedia: () => ({ matches: false }),
     localStorage: {
       getItem(k) { falhaLocal(); return local.get(k) ?? null; },
@@ -50,12 +53,12 @@ function ensaio({ url = 'https://fluenciacontabil.com.br/cursos.html', hrefs = [
   };
   carregar();
   return {
-    window, document, links, storage, local, timers, carregar,
+    window, document, links, storage, local, timers, carregar, enviados,
     tempo(ms) { agora += ms; },
     pronto() { emitir('DOMContentLoaded'); },
-    clicar(i = 0, tipo = 'click', button = 0) {
+    clicar(i = 0, tipo = 'click', button = 0, isTrusted = true) {
       let bloqueou = false;
-      emitir(tipo, { button, target: { closest: () => links[i] }, preventDefault() { bloqueou = true; } });
+      emitir(tipo, { button, isTrusted, target: { closest: () => links[i] }, preventDefault() { bloqueou = true; } });
       assert.equal(bloqueou, false, 'atribuição não deve bloquear navegação');
     },
     parametros(i = 0) { return new URL(links[i].href).searchParams; },
@@ -192,7 +195,7 @@ test('todas as páginas públicas com GTM carregam uma única cópia atual do sc
     const referencias = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']*assets\/origem\.js[^"']*)["'][^>]*>/g)];
     assert.equal(referencias.length, 1, `${arquivo}: uma única inclusão`);
     const referencia = referencias[0][1];
-    assert.equal(referencia.split('?')[1], 'v=20261226', `${arquivo}: cache atualizado`);
+    assert.equal(referencia.split('?')[1], 'v=20261230', `${arquivo}: cache atualizado`);
     assert.equal(path.resolve(raiz, path.dirname(arquivo), referencia.split('?')[0]), path.join(raiz, 'assets', 'origem.js'));
   }
   assert.ok(conferidas > 0);
@@ -431,4 +434,94 @@ test('gestos: o quiz avisa o fim e procura um preço que existe na tela', () => 
   const quiz = readFileSync(new URL('../quiz.html', import.meta.url), 'utf8');
   assert.match(quiz, /if \(id === 'oferta'\) \{[\s\S]{0,400}anotarGesto\('quiz'\);\s+window\.FC_ORIGEM\.observarPreco\(box\.querySelector\('\.plano \.valor'\)\)/);
   assert.match(quiz, /<div class="plano">[\s\S]{0,300}<div class="valor">/);
+});
+
+/* ---------- Toque no botão do grupo (ADR-133 do Gestão) ---------- */
+const grupo = 'https://chat.whatsapp.com/CodigoSintetico?mode=gi_t';
+const noGrupo = (extra = {}) => ensaio({ url: `${site}/live.html?utm_source=meta&utm_campaign=turma-2027`, hrefs: [grupo], ...extra });
+
+test('o toque no grupo manda a campanha e a origem, e nada que diga quem é a pessoa', () => {
+  const e = noGrupo({ cookie: '_fbp=fb.1.1.navegador', referrer: 'https://l.instagram.com/' });
+  e.clicar();
+  assert.equal(e.enviados.length, 1);
+  const { para, body, ...resto } = e.enviados[0];
+  assert.match(para, /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/);
+  assert.deepEqual(body, { origem: 'toque_no_grupo', campanha: 'turma-2027', utm_source: 'meta' });
+  // keepalive: a página troca de endereço logo em seguida.
+  assert.deepEqual(resto, { method: 'POST', mode: 'no-cors', credentials: 'omit', keepalive: true });
+  assert.equal(e.links[0].href, grupo);
+  assert.equal(e.window.dataLayer.length, 0, 'não é clique no checkout');
+});
+
+test('o endereço da contagem é o mesmo dos formulários', () => {
+  const dosFormularios = readFileSync(path.join(raiz, 'assets', 'email-capture.js'), 'utf8').match(/ENDPOINT = '([^']+)'/)[1];
+  const e = noGrupo(); e.clicar();
+  assert.equal(e.enviados[0].para, dosFormularios);
+});
+
+test('conta uma vez por navegador e por lançamento, por 90 dias', () => {
+  const local = new Map(), e = noGrupo({ local });
+  e.clicar(); e.clicar(); e.clicar(0, 'auxclick', 1);
+  assert.equal(e.enviados.length, 1);
+  const outraVisita = (dias, extra) => { const v = noGrupo({ local, agoraInicial: INSTANTE + dias * DIA, ...extra }); v.clicar(); return v.enviados.length; };
+  assert.equal(outraVisita(89), 0);
+  assert.equal(outraVisita(1, { url: `${site}/live.html?utm_source=meta&utm_campaign=outra-turma` }), 1);
+  assert.equal(outraVisita(91), 1);
+});
+
+test('a página de um lançamento conta também quem veio de outro lugar', () => {
+  const mandou = (query, extra = {}) => { const e = noGrupo({ url: `${site}/live.html${query}`, campanha: 'turma-2027', ...extra }); e.clicar(); return e.enviados.map((x) => [x.body.campanha, x.body.utm_source]); };
+  assert.deepEqual(mandou(''), [['turma-2027', '']]);
+  assert.deepEqual(mandou('?utm_source=email&utm_campaign=convite'), [['turma-2027', 'email']]);
+  assert.deepEqual(mandou('?utm_source=meta&utm_campaign=turma-2027-quente'), [['turma-2027-quente', 'meta']]);
+  assert.deepEqual(mandou('?utm_source=meta&utm_campaign=turma-20270'), [['turma-2027', 'meta']]);
+  const local = new Map();
+  mandou('?utm_source=meta&utm_campaign=turma-2027-quente', { local });
+  assert.deepEqual(mandou('?utm_source=email&utm_campaign=turma-2027-email', { local }), []);
+});
+
+test('sem etiqueta, fora do site oficial ou sem um toque de verdade, nada sai', () => {
+  const nada = (extra, ...clique) => { const e = noGrupo(extra); e.clicar(...clique); assert.equal(e.enviados.length, 0); };
+  nada({ url: `${site}/live.html` });
+  nada({ url: `${site}/live.html?utm_campaign={{campaign.name}}` });
+  nada({ url: `${site}/live.html?utm_campaign==1%2B1` });
+  for (const host of ['http://localhost:8080', 'https://dev.fluenciacontabil.com.br', 'https://copia.example.invalid']) nada({ url: `${host}/live.html?utm_campaign=turma-2027` });
+  nada({}, 0, 'click', 0, false);
+  nada({}, 0, 'auxclick', 2);
+  nada({ hrefs: ['https://wa.me/5500000000000'] });
+});
+
+test('contagem que falha não atrapalha: sem fetch, com fetch que lança e com storage bloqueado', () => {
+  noGrupo({ fetch: null }).clicar();
+  noGrupo({ fetch() { throw Error('bloqueado'); } }).clicar();
+  const e = noGrupo({ localBloqueado: true });
+  e.clicar(); e.clicar();
+  assert.equal(e.enviados.length, 1);
+  const torto = noGrupo({ local: new Map([['fc_grupo', '{"turma-2027":"ontem"}']]) });
+  torto.clicar();
+  assert.equal(torto.enviados.length, 1);
+  assert.deepEqual(JSON.parse(torto.local.get('fc_grupo')), { 'turma-2027': INSTANTE });
+});
+
+test('e-mail no lugar da origem não sai', () => {
+  const e = noGrupo({ url: `${site}/live.html?utm_source=pessoa%40example.invalid&utm_campaign=turma-2027` });
+  e.clicar();
+  assert.equal(e.enviados[0].body.utm_source, '');
+});
+
+test('a página que leva ao grupo sozinha usa a mesma contagem', () => {
+  const e = noGrupo();
+  e.window.FC_ORIGEM.toqueNoGrupo(); e.clicar();
+  assert.equal(e.enviados.length, 1);
+});
+
+test('página com botão do grupo diz de que lançamento ela é', () => {
+  // As duas são da Black de 2026, encerrada antes de a contagem existir.
+  const encerradas = ['black.html', 'black-obrigado.html'];
+  const paginas = execFileSync('git', ['ls-files', '*.html'], { cwd: raiz, encoding: 'utf8' }).split('\n').filter(Boolean);
+  for (const pagina of paginas) {
+    const html = readFileSync(path.join(raiz, pagina), 'utf8');
+    if (!/chat\.whatsapp\.com\/[A-Za-z0-9]/.test(html) || encerradas.includes(pagina)) continue;
+    assert.match(html, /<meta name="fc-campanha" content="[a-z0-9][a-z0-9._-]{2,59}">/, pagina);
+  }
 });
